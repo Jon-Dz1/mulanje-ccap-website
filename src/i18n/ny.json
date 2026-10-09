@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Kunyumba",
+    "news": "Nkhani",
+    "sermons": "Maulaliki",
+    "events": "Zochitika",
+    "contact": "Lumikizanani nafe"
+  },
+  "common": {
+    "readMore": "Werengani zambiri",
+    "language": "Chilankhulo"
+  },
+  "language": {
+    "label": "Chilankhulo",
+    "english": "English",
+    "chichewa": "Chichewa",
+    "lomwe": "Lomwe",
+    "translationError": "Kumasulira sikukupezeka panopa.",
+    "translationNotConfigured": "Kumasulira sikunakonzedwe. Khazikitsani OPENAI_API_KEY pa seva ya API.",
+    "translationCreditsExhausted": "Akaunti ya OpenAI API ilibe ndalama zogwiritsira ntchito. Onjezani ndalama pa akaunti ya API, kenako yesaninso.",
+    "translationRetry": "Yesaninso"
+  }
+}

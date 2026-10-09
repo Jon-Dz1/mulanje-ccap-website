@@ -4,6 +4,10 @@ dist/
 *.log
 .env
 .env.local
+server/prisma/*.db
+server/prisma/*.db-journal
+server/dist/
+server/uploads/
 .idea/
 *.local
 Thumbs.db

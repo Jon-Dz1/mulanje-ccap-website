@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: mulanje-ccap-website
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run db:generate && npm run build
+    startCommand: npm run db:push:deploy && npm run db:bootstrap-admin && npm run server:start
+    healthCheckPath: /api/health
+    disk:
+      name: mulanje-ccap-data
+      mountPath: /var/data
+      sizeGB: 20
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        value: file:/var/data/mulanje-ccap.db
+      - key: MEDIA_STORAGE_DIR
+        value: /var/data/uploads
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_ADMIN_NAME
+        value: Jon Dziwani
+      - key: SECURITY_ALERT_EMAIL
+        sync: false
+      - key: SECURITY_ALERT_THRESHOLD
+        value: "3"
+      - key: SECURITY_ALERT_WINDOW_MINUTES
+        value: "7"

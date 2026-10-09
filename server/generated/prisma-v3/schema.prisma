@@ -1,0 +1,319 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma-v3"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  displayName  String    @default("")
+  passwordHash String
+  role         Role      @default(ADMIN)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  adminId   String
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  ip        String?
+  userAgent String?
+}
+
+model SermonRecording {
+  id             String   @id @default(cuid())
+  title          String
+  preacher       String
+  dateLabel      String
+  series         String   @default("")
+  description    String   @default("")
+  postedBy       String   @default("Parish admin")
+  audioUrl       String   @default("")
+  mediaType      String   @default("audio")
+  videoKind      String   @default("")
+  videoSourceUrl String   @default("")
+  video480pUrl   String   @default("")
+  video720pUrl   String   @default("")
+  video1080pUrl  String   @default("")
+  videoSizeBytes String   @default("0")
+  fileSizeLabel  String   @default("")
+  durationLabel  String   @default("")
+  published      Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ChurchEvent {
+  id          String   @id @default(cuid())
+  title       String
+  date        String
+  time        String
+  location    String
+  description String
+  category    String
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model LeadershipPerson {
+  id           String   @id @default(cuid())
+  name         String   @default("")
+  title        String
+  position     String
+  category     String   @default("Spiritual & Governing Leadership")
+  imageUrl     String   @default("")
+  bio          String   @default("")
+  contactEmail String   @default("")
+  contactPhone String   @default("")
+  published    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PrayerSubmission {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String?
+  phone        String?
+  message      String
+  confidential Boolean  @default(false)
+  isRead       Boolean  @default(false)
+  ip           String?
+  createdAt    DateTime @default(now())
+}
+
+model PrayerTestimony {
+  id             String                    @id @default(cuid())
+  authorName     String                    @default("Anonymous")
+  message        String
+  ownerTokenHash String                    @unique
+  createdAt      DateTime                  @default(now())
+  replies        PrayerTestimonyReply[]
+  reactions      PrayerTestimonyReaction[]
+
+  @@index([createdAt])
+}
+
+model PrayerTestimonyReply {
+  id          String          @id @default(cuid())
+  testimonyId String
+  testimony   PrayerTestimony @relation(fields: [testimonyId], references: [id], onDelete: Cascade)
+  authorName  String          @default("Anonymous")
+  message     String
+  createdAt   DateTime        @default(now())
+
+  @@index([testimonyId, createdAt])
+}
+
+model PrayerTestimonyReaction {
+  id               String          @id @default(cuid())
+  testimonyId      String
+  testimony        PrayerTestimony @relation(fields: [testimonyId], references: [id], onDelete: Cascade)
+  visitorTokenHash String
+  kind             String
+  createdAt        DateTime        @default(now())
+
+  @@unique([testimonyId, visitorTokenHash])
+  @@index([testimonyId, kind])
+}
+
+model Ministry {
+  id              String         @id @default(cuid())
+  slug            String         @unique
+  name            String
+  icon            String         @default("Users")
+  description     String
+  details         String
+  activities      String         @default("")
+  teamLeadName    String         @default("")
+  teamLeadEmail   String         @default("")
+  teamLeadPhone   String         @default("")
+  published       Boolean        @default(true)
+  sortOrder       Int            @default(0)
+  rolesCustomized Boolean        @default(false)
+  roles           MinistryRole[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model MinistryRole {
+  id         String   @id @default(cuid())
+  ministryId String
+  ministry   Ministry @relation(fields: [ministryId], references: [id], onDelete: Cascade)
+  key        String   @default("")
+  name       String   @default("")
+  title      String
+  position   String   @default("")
+  bio        String   @default("")
+  imageUrl   String   @default("")
+  published  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([ministryId, sortOrder])
+}
+
+model Institution {
+  id          String                  @id @default(cuid())
+  slug        String                  @unique
+  name        String
+  category    String
+  description String
+  details     String
+  imageUrl    String                  @default("")
+  officeEmail String                  @default("")
+  officePhone String                  @default("")
+  published   Boolean                 @default(true)
+  sortOrder   Int                     @default(0)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  leadership  InstitutionLeadership[]
+}
+
+model InstitutionLeadership {
+  id            String      @id @default(cuid())
+  institutionId String
+  institution   Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  name          String      @default("")
+  title         String
+  position      String      @default("")
+  bio           String      @default("")
+  contactEmail  String      @default("")
+  contactPhone  String      @default("")
+  imageUrl      String      @default("")
+  published     Boolean     @default(true)
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model GalleryFolder {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  description String
+  coverUrl    String
+  published   Boolean       @default(true)
+  sortOrder   Int           @default(0)
+  items       GalleryItem[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model GalleryItem {
+  id        String        @id @default(cuid())
+  folderId  String
+  folder    GalleryFolder @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  kind      String
+  url       String
+  thumbUrl  String        @default("")
+  caption   String        @default("")
+  published Boolean       @default(true)
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model PageContent {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  content   String
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  teamSlug  String   @default("")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model NewsItem {
+  id                 String   @id @default(cuid())
+  title              String
+  slug               String   @unique
+  authorName         String   @default("")
+  authorRole         String   @default("")
+  authorImageUrl     String   @default("")
+  publishedBy        String   @default("")
+  excerpt            String
+  content            String
+  imageUrl           String   @default("")
+  mediaType          String   @default("")
+  mediaUrl           String   @default("")
+  inlineMedia        String   @default("[]")
+  tags               String   @default("[]")
+  serviceTitle       String   @default("")
+  serviceDate        String   @default("")
+  serviceWhatToBring String   @default("")
+  serviceLocation    String   @default("")
+  ministrySlug       String   @default("")
+  published          Boolean  @default(true)
+  publishedAt        DateTime @default(now())
+  sortOrder          Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Announcement {
+  id           String    @id @default(cuid())
+  title        String
+  message      String
+  mediaType    String    @default("")
+  mediaUrl     String    @default("")
+  linkUrl      String    @default("")
+  linkLabel    String    @default("")
+  ministrySlug String    @default("")
+  published    Boolean   @default(true)
+  publishedAt  DateTime  @default(now())
+  expiresAt    DateTime?
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String?
+  action    String
+  entity    String
+  entityId  String?
+  meta      String?
+  ip        String?
+  createdAt DateTime @default(now())
+}

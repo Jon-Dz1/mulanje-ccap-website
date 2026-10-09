@@ -1,22 +1,30 @@
-import { Heart, CreditCard, Building, Smartphone, TrendingUp } from "lucide-react";
-import { SITE } from "../site";
+import { Heart, Building, Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useSiteSettings } from "../site";
+import { apiUrl } from "@/lib/apiBase";
+import PageHeader from "../components/PageHeader";
+import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 
 export default function Give() {
+  const SITE = useSiteSettings();
+  const hasConfirmedPostalAddress = SITE.addressLines.length > 0 && SITE.addressLines.every((line) => !/\[[^\]]+\]/.test(line));
+  const [pageCopy, setPageCopy] = useState<{ title: string; content: string } | null>(null);
+  useEffect(() => { fetch(apiUrl("/api/public/pages/give")).then((response) => response.ok ? response.json() : Promise.reject(new Error("page"))).then(setPageCopy).catch(() => undefined); }, []);
+
   return (
     <div>
-      {/* Page Header */}
-      <section className="bg-blue-600 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl mb-4">Give</h1>
-          <p className="text-xl text-blue-100">Supporting God's work through generous giving</p>
-        </div>
-      </section>
+      <PageHeader
+        title="Give"
+        subtitle="Supporting God&apos;s work through generous giving"
+        imageUrl={PAGE_HEADER_IMAGES.give}
+      />
+      {pageCopy?.content ? <section className="bg-amber-50 py-8"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><h2 className="text-2xl mb-3">{pageCopy.title}</h2><p className="whitespace-pre-wrap text-slate-700">{pageCopy.content}</p></div></section> : null}
 
       {/* Why Give */}
       <section className="bg-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <Heart className="w-16 h-16 text-blue-600 mx-auto mb-4" />
+            <Heart className="w-16 h-16 text-orange-700 mx-auto mb-4" />
             <h2 className="text-3xl mb-4">Why We Give</h2>
             <p className="text-lg text-slate-700">
               Giving is an act of worship and gratitude for what God has done in our lives. Your generosity helps us fulfill our mission to reach our community and the world with the gospel.
@@ -25,21 +33,21 @@ export default function Give() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="bg-orange-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🏛️</span>
               </div>
               <h3 className="text-xl mb-2">Local Ministry</h3>
               <p className="text-slate-600 text-sm">Supporting worship services, programs, and church operations</p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="bg-orange-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🌍</span>
               </div>
               <h3 className="text-xl mb-2">Global Missions</h3>
               <p className="text-slate-600 text-sm">Reaching people around the world with the gospel message</p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="bg-orange-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🤝</span>
               </div>
               <h3 className="text-xl mb-2">Community Outreach</h3>
@@ -52,117 +60,42 @@ export default function Give() {
       {/* Ways to Give */}
       <section className="bg-slate-50 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl mb-12 text-center">Ways to Give</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <CreditCard className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl mb-2">Online</h3>
-              <p className="text-slate-600 text-sm mb-4">Give securely online using your credit or debit card</p>
-              <button className="bg-blue-600 text-white px-4 py-2 rounded w-full hover:bg-blue-700 transition-colors">
-                Give Now
-              </button>
+          <h2 className="mb-4 text-center text-3xl">How to Give</h2>
+          <p className="mx-auto mb-10 max-w-3xl text-center leading-relaxed text-slate-600">To arrange a contribution by transfer or mobile money, contact the parish office for current verified payment details.</p>
+          <div className="grid grid-cols-1 gap-8 border-y border-slate-200 py-8 md:grid-cols-3">
+            <div>
+              <Building className="mb-4 size-9 text-orange-700" aria-hidden />
+              <h3 className="mb-2 text-xl text-slate-900">During services</h3>
+              <p className="leading-relaxed text-slate-600">Offerings can be given during Sunday worship services.</p>
+              <p className="mt-3 text-sm text-slate-600"><span className="font-medium text-slate-800">Service times:</span> {SITE.sundayMorning}</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <Smartphone className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl mb-2">Text to Give</h3>
-              <p className="text-slate-600 text-sm mb-4">Text GIVE to (555) 123-4567 to give via mobile</p>
-              <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded w-full hover:bg-slate-200 transition-colors">
-                Learn More
-              </button>
+            <div>
+              <Mail className="mb-4 size-9 text-orange-700" aria-hidden />
+              <h3 className="mb-2 text-xl text-slate-900">Contact the parish office</h3>
+              <p className="mb-4 leading-relaxed text-slate-600">Ask the church treasurer about giving options and confirm current transfer details.</p>
+              <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 text-orange-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-950">{SITE.email}</a>
+              <a href={`tel:${SITE.phoneTel}`} className="mt-2 flex items-center gap-2 text-orange-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-950"><Phone className="size-4" aria-hidden />{SITE.phoneDisplay}</a>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <Building className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl mb-2">In Person</h3>
-              <p className="text-slate-600 text-sm mb-4">Place your offering in the collection during Sunday services</p>
-              <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded w-full hover:bg-slate-200 transition-colors">
-                Service Times
-              </button>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <TrendingUp className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-xl mb-2">Recurring</h3>
-              <p className="text-slate-600 text-sm mb-4">Set up automatic recurring donations online</p>
-              <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded w-full hover:bg-slate-200 transition-colors">
-                Set Up
-              </button>
+            <div>
+              <MapPin className="mb-4 size-9 text-orange-700" aria-hidden />
+              <h3 className="mb-2 text-xl text-slate-900">In-person giving</h3>
+              <p className="leading-relaxed text-slate-600">You can give during Sunday worship. Contact the parish office to arrange an in-person contribution at another time.</p>
+              {hasConfirmedPostalAddress ? <address className="mt-3 not-italic leading-relaxed text-slate-800">{SITE.addressLines.map((line) => <span key={line} className="block">{line}</span>)}</address> : null}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Online Giving Form */}
-      <section className="bg-white py-16">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-50 p-8 rounded-lg">
-            <h2 className="text-3xl mb-6 text-center">Give Online</h2>
-            <form className="space-y-6">
-              <div>
-                <label className="block text-sm mb-2 text-slate-700">Select Amount</label>
-                <div className="grid grid-cols-3 gap-3 mb-3">
-                  <button type="button" className="border-2 border-slate-300 rounded-lg py-3 hover:border-blue-600 hover:bg-blue-50 transition-colors">
-                    $25
-                  </button>
-                  <button type="button" className="border-2 border-slate-300 rounded-lg py-3 hover:border-blue-600 hover:bg-blue-50 transition-colors">
-                    $50
-                  </button>
-                  <button type="button" className="border-2 border-slate-300 rounded-lg py-3 hover:border-blue-600 hover:bg-blue-50 transition-colors">
-                    $100
-                  </button>
-                </div>
-                <input
-                  type="number"
-                  placeholder="Other amount"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm mb-2 text-slate-700">Giving Frequency</label>
-                <select className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                  <option>One-time</option>
-                  <option>Weekly</option>
-                  <option>Monthly</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm mb-2 text-slate-700">Designation (Optional)</label>
-                <select className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                  <option>General Fund</option>
-                  <option>Missions</option>
-                  <option>Building Fund</option>
-                  <option>Youth Ministry</option>
-                  <option>Children's Ministry</option>
-                  <option>Benevolence</option>
-                </select>
-              </div>
-
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <p className="text-sm text-slate-700">
-                  <strong>Note:</strong> This is a demonstration form. To set up real online giving, you would integrate with a payment processor like Stripe, PayPal, or a church management system like Planning Center Giving or Pushpay.
-                </p>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                Continue to Payment
-              </button>
-            </form>
-          </div>
+          <p className="mt-6 text-center text-sm leading-relaxed text-slate-500">For your security, confirm bank or mobile-money details directly with the parish office before sending a contribution.</p>
         </div>
       </section>
 
       {/* Impact Statement */}
-      <section className="bg-blue-600 text-white py-16">
+      <section className="bg-gradient-to-br from-orange-600 via-orange-700 to-amber-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl mb-4">Your Impact</h2>
-          <p className="text-xl text-blue-100 mb-8">
+          <p className="text-xl text-amber-100 mb-8">
             Offerings fuel Word and sacrament each Sunday, pastoral care throughout the week, training for elders and lay leaders,
             Christian education, building upkeep, mercy work in {SITE.city}, and commitments made through wider CCAP structures.
           </p>
-          <p className="text-blue-100">
+          <p className="text-amber-100">
             Thank you for supporting Christ&apos;s work through {SITE.shortName}.
           </p>
         </div>

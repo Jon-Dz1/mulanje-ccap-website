@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Home",
+    "news": "News",
+    "sermons": "Sermons",
+    "events": "Events",
+    "contact": "Contact"
+  },
+  "common": {
+    "readMore": "Read more",
+    "language": "Language"
+  },
+  "language": {
+    "label": "Language",
+    "english": "English",
+    "chichewa": "Chichewa",
+    "lomwe": "Lomwe",
+    "translationError": "Automatic translation is temporarily unavailable.",
+    "translationNotConfigured": "Automatic translation needs OPENAI_API_KEY configured on the API server.",
+    "translationCreditsExhausted": "The OpenAI API account has no credits available. Add API billing credits, then retry.",
+    "translationRetry": "Retry"
+  }
+}
