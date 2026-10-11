@@ -302,6 +302,7 @@ export default function AdminGallery() {
         <h1 className="text-3xl font-semibold text-white">Gallery</h1>
         <p className="mt-1 text-sm text-amber-200/75">Manage gallery folders and the media items stored in each folder.</p>
       </div>
+      {msg ? <p role="status" className="rounded-md border border-orange-900/40 bg-black/30 p-3 text-sm text-amber-200/90">{msg}</p> : null}
 
       <form onSubmit={saveFolder} className="space-y-4 rounded-xl border border-orange-900/40 bg-black/25 p-6">
         <h2 className="text-lg font-medium text-white">{editingFolder ? "Edit folder" : "New folder"}</h2>
@@ -435,7 +436,6 @@ export default function AdminGallery() {
           </section>
         ))}
       </div>
-      {msg ? <p role="status" className="text-sm text-amber-200/90">{msg}</p> : null}
     </div>
   );
 }

@@ -26,6 +26,7 @@ const MIN_PAN_RANGE = 0.12;
 
 export default function ImageUploadEditor({ accept, ariaLabel, className, disabled, onFileReady }: ImageUploadEditorProps) {
   const [source, setSource] = useState<ImageSource | null>(null);
+  const [editing, setEditing] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState<Pan>({ x: 0, y: 0 });
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 });
@@ -60,6 +61,7 @@ export default function ImageUploadEditor({ accept, ariaLabel, className, disabl
 
   const openFile = (file: File) => {
     setError(null);
+    setEditing(false);
     if (!file.type.startsWith("image/")) {
       void Promise.resolve(onFileReady(file)).catch((cause: unknown) => {
         setError(cause instanceof Error ? cause.message : "The file could not be uploaded.");
@@ -81,6 +83,20 @@ export default function ImageUploadEditor({ accept, ariaLabel, className, disabl
       setError("This image could not be opened. Try a different image file.");
     };
     image.src = url;
+  };
+
+  const uploadOriginal = async () => {
+    if (!source) return;
+    setProcessing(true);
+    setError(null);
+    try {
+      await onFileReady(source.file);
+      setSource(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The image could not be uploaded.");
+    } finally {
+      setProcessing(false);
+    }
   };
 
   const coverScale = source && viewportSize.width && viewportSize.height
@@ -179,69 +195,87 @@ export default function ImageUploadEditor({ accept, ariaLabel, className, disabl
       }}
     />
     {error && !source ? <p role="alert" className="text-sm text-red-300">{error}</p> : null}
-    <Dialog open={!!source} onOpenChange={(open) => { if (!open && !processing) { setSource(null); setError(null); } }}>
+    <Dialog open={!!source} onOpenChange={(open) => { if (!open && !processing) { setSource(null); setEditing(false); setError(null); } }}>
       <DialogContent className="max-h-[90vh] overflow-y-auto border-orange-900/50 bg-stone-950 text-white sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Edit image before upload</DialogTitle>
-          <DialogDescription className="text-amber-100/70">Drag to reposition, then adjust the zoom. Position controls zoom in automatically when needed. The preview shows exactly what will be uploaded.</DialogDescription>
+          <DialogTitle>{editing ? "Edit image before upload" : "Upload image"}</DialogTitle>
+          <DialogDescription className="text-amber-100/70">
+            {editing
+              ? "Drag to reposition, then adjust the zoom. Position controls zoom in automatically when needed. The preview shows exactly what will be uploaded."
+              : "Would you like to edit this image before uploading, or upload the original as it is?"}
+          </DialogDescription>
         </DialogHeader>
-        <div
-          ref={viewportRef}
-          className="relative mx-auto aspect-[4/3] w-full max-w-xl touch-none cursor-move overflow-hidden rounded-md border border-orange-900/50 bg-black"
-          onPointerDown={startDrag}
-          onPointerMove={moveDrag}
-          onPointerUp={(event) => { if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null; }}
-          onLostPointerCapture={() => { dragRef.current = null; }}
-          onPointerCancel={() => { dragRef.current = null; }}
-        >
-          {source ? <img
-            src={source.url}
-            alt="Image crop preview"
-            draggable={false}
-            className="pointer-events-none absolute max-w-none select-none"
-            style={{ width: imageWidth || "100%", height: imageHeight || "100%", left: imageLeft, top: imageTop, objectFit: "cover" }}
-            onError={() => setError("The selected image preview could not be displayed. Please try a different image.")}
-          /> : null}
-        </div>
-        <div className="grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 text-sm text-amber-100/90">
-          <span>Zoom</span>
-          <input
-            type="range"
-            min="1"
-            max="3"
-            step="0.01"
-            value={zoom}
-            onChange={(event) => setZoom(Number(event.target.value))}
-            aria-label="Image zoom"
-            className="accent-orange-500"
-          />
-          <span className="min-w-10 text-right">{Math.round(zoom * 100)}%</span>
-          <Button type="button" variant="outline" size="sm" disabled={zoom <= 1} aria-label="Zoom out" onClick={() => setZoom((value) => Math.max(1, value - 0.25))}>−</Button>
-          <Button type="button" variant="outline" size="sm" disabled={zoom >= 3} aria-label="Zoom in" onClick={() => setZoom((value) => Math.min(3, value + 0.25))}>+</Button>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="grid grid-cols-[auto_1fr] items-center gap-3 text-sm text-amber-100/90">
-            <span>Horizontal position</span>
-            <input type="range" min="-1" max="1" step="0.01" value={pan.x} onChange={(event) => changePan("x", Number(event.target.value))} aria-label="Horizontal image position" className="accent-orange-500" />
-          </label>
-          <label className="grid grid-cols-[auto_1fr] items-center gap-3 text-sm text-amber-100/90">
-            <span>Vertical position</span>
-            <input type="range" min="-1" max="1" step="0.01" value={pan.y} onChange={(event) => changePan("y", Number(event.target.value))} aria-label="Vertical image position" className="accent-orange-500" />
-          </label>
-        </div>
-        <div className="flex justify-end">
-          <Button type="button" variant="outline" size="sm" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>
-            Reset crop
-          </Button>
-        </div>
-        <p className="text-xs text-amber-200/60">The edited crop is saved as a high-quality JPEG.</p>
-        {error ? <p role="alert" className="text-sm text-red-300">{error}</p> : null}
-        <DialogFooter>
-          <Button type="button" variant="outline" disabled={processing} onClick={() => { setSource(null); setError(null); }}>Cancel</Button>
-          <Button type="button" disabled={processing || !viewportSize.width} className="bg-orange-600 text-white hover:bg-orange-500" onClick={() => void cropAndUpload()}>
-            {processing ? "Preparing image..." : "Use edited image"}
-          </Button>
-        </DialogFooter>
+        {editing ? <>
+          <div
+            ref={viewportRef}
+            className="relative mx-auto aspect-[4/3] w-full max-w-xl touch-none cursor-move overflow-hidden rounded-md border border-orange-900/50 bg-black"
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={(event) => { if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null; }}
+            onLostPointerCapture={() => { dragRef.current = null; }}
+            onPointerCancel={() => { dragRef.current = null; }}
+          >
+            {source ? <img
+              src={source.url}
+              alt="Image crop preview"
+              draggable={false}
+              className="pointer-events-none absolute max-w-none select-none"
+              style={{ width: imageWidth || "100%", height: imageHeight || "100%", left: imageLeft, top: imageTop, objectFit: "cover" }}
+              onError={() => setError("The selected image preview could not be displayed. Please try a different image.")}
+            /> : null}
+          </div>
+          <div className="grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 text-sm text-amber-100/90">
+            <span>Zoom</span>
+            <input
+              type="range"
+              min="1"
+              max="3"
+              step="0.01"
+              value={zoom}
+              onChange={(event) => setZoom(Number(event.target.value))}
+              aria-label="Image zoom"
+              className="accent-orange-500"
+            />
+            <span className="min-w-10 text-right">{Math.round(zoom * 100)}%</span>
+            <Button type="button" variant="outline" size="sm" disabled={zoom <= 1} aria-label="Zoom out" onClick={() => setZoom((value) => Math.max(1, value - 0.25))}>−</Button>
+            <Button type="button" variant="outline" size="sm" disabled={zoom >= 3} aria-label="Zoom in" onClick={() => setZoom((value) => Math.min(3, value + 0.25))}>+</Button>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="grid grid-cols-[auto_1fr] items-center gap-3 text-sm text-amber-100/90">
+              <span>Horizontal position</span>
+              <input type="range" min="-1" max="1" step="0.01" value={pan.x} onChange={(event) => changePan("x", Number(event.target.value))} aria-label="Horizontal image position" className="accent-orange-500" />
+            </label>
+            <label className="grid grid-cols-[auto_1fr] items-center gap-3 text-sm text-amber-100/90">
+              <span>Vertical position</span>
+              <input type="range" min="-1" max="1" step="0.01" value={pan.y} onChange={(event) => changePan("y", Number(event.target.value))} aria-label="Vertical image position" className="accent-orange-500" />
+            </label>
+          </div>
+          <div className="flex justify-end">
+            <Button type="button" variant="outline" size="sm" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>
+              Reset crop
+            </Button>
+          </div>
+          <p className="text-xs text-amber-200/60">The edited crop is saved as a high-quality JPEG.</p>
+          {error ? <p role="alert" className="text-sm text-red-300">{error}</p> : null}
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={processing} onClick={() => { setEditing(false); setError(null); }}>Back</Button>
+            <Button type="button" disabled={processing || !viewportSize.width} className="bg-orange-600 text-white hover:bg-orange-500" onClick={() => void cropAndUpload()}>
+              {processing ? "Uploading image..." : "Upload edited image"}
+            </Button>
+          </DialogFooter>
+        </> : <>
+          {source ? <img src={source.url} alt="Selected image preview" className="mx-auto max-h-[55vh] max-w-full rounded-md object-contain" /> : null}
+          {error ? <p role="alert" className="text-sm text-red-300">{error}</p> : null}
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={processing} onClick={() => { setSource(null); setError(null); }}>Cancel</Button>
+            <Button type="button" variant="outline" disabled={processing} onClick={() => { setEditing(true); setError(null); }}>
+              Edit image
+            </Button>
+            <Button type="button" disabled={processing} className="bg-orange-600 text-white hover:bg-orange-500" onClick={() => void uploadOriginal()}>
+              {processing ? "Uploading image..." : "Upload original"}
+            </Button>
+          </DialogFooter>
+        </>}
       </DialogContent>
     </Dialog>
   </>;
