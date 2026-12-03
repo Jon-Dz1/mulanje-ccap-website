@@ -4,6 +4,7 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().default(4000),
   DATABASE_URL: z.string().min(1),
+  MAIN_ADMIN_EMAIL: z.string().trim().transform((value) => value.toLowerCase()).default(process.env.BOOTSTRAP_ADMIN_EMAIL?.trim().toLowerCase() ?? ""),
   /** Comma-separated browser origins allowed to call the API with credentials */
   FRONTEND_ORIGINS: z.string().default("http://localhost:5173"),
   /** Minimum 32 characters in production */

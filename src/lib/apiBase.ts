@@ -6,3 +6,7 @@ export function apiUrl(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${base}${p}`;
 }
+
+export function mediaUrl(path: string): string {
+  return path.startsWith("/media/") ? apiUrl(path) : path;
+}

@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 import { ArrowLeft, ArrowRight, CalendarDays, Facebook, MessageCircle, Music2, UsersRound } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
+import { formatLeaderName } from "../data/leadership";
 import { apiUrl } from "@/lib/apiBase";
+import { useSiteSettings } from "../site";
 
-type InlineMedia = { id?: string; url: string; mediaType: "image" | "video"; caption: string; afterParagraph?: number };
-type NewsItem = { title: string; authorName: string; authorRole: string; authorImageUrl: string; publishedBy: string; content: string; imageUrl: string; mediaType: "" | "image" | "video"; mediaUrl: string; inlineMedia: string; tags: string; serviceTitle: string; serviceDate: string; serviceWhatToBring: string; serviceLocation: string; publishedAt: string };
+type InlineMedia = { id?: string; url: string; mediaType: "image" | "video" | "audio"; caption: string; afterParagraph?: number };
+type NewsItem = { title: string; authorName: string; authorRole: string; authorImageUrl: string; content: string; imageUrl: string; imageAlt: string; mediaType: "" | "image" | "video"; mediaUrl: string; inlineMedia: string; tags: string; serviceTitle: string; serviceDate: string; serviceWhatToBring: string; serviceLocation: string; publishedAt: string };
 type DiscoveryStory = { id: string; title: string; slug: string; publishedAt: string; imageUrl: string; mediaType: "" | "image" | "video"; mediaUrl: string };
 type NewsDiscovery = { relatedMinistryTag: string | null; relatedItems: DiscoveryStory[]; previousItem: DiscoveryStory | null; nextItem: DiscoveryStory | null };
 const ministryDetails = {
@@ -38,9 +40,11 @@ function daysUntilConfirmedDate(value: string): number | null {
 }
 
 export default function NewsDetail() {
-  const { slug } = useParams();
+  const site = useSiteSettings();
+  const { slug, programmeSlug } = useParams();
   const location = useLocation();
-  const isProgrammeNews = location.pathname.startsWith("/programmes/disability-inclusive-livelihoods/news/");
+  const isProgrammeNews = Boolean(programmeSlug);
+  const programmePath = `/programmes/${programmeSlug}`;
   const [item, setItem] = useState<NewsItem | null>(null);
   const [missing, setMissing] = useState(false);
   const [discovery, setDiscovery] = useState<NewsDiscovery | null>(null);
@@ -49,7 +53,7 @@ export default function NewsDetail() {
     if (!slug) return;
     setItem(null);
     setMissing(false);
-    const endpoint = isProgrammeNews ? `/api/public/programme-news/${slug}` : `/api/public/news/${slug}`;
+    const endpoint = isProgrammeNews ? `/api/public/programme-news/${programmeSlug}/${slug}` : `/api/public/news/${slug}`;
     fetch(apiUrl(endpoint))
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("news")))
       .then((data: NewsItem) => setItem(data))
@@ -72,7 +76,7 @@ export default function NewsDetail() {
       });
     return () => controller.abort();
   }, [isProgrammeNews, slug]);
-  if (missing) return <Navigate to={isProgrammeNews ? "/programmes/disability-inclusive-livelihoods" : "/news"} replace />;
+  if (missing) return <Navigate to={isProgrammeNews ? `/programmes/${programmeSlug}` : "/news"} replace />;
   if (!item) return <div className="min-h-[40vh] flex items-center justify-center text-slate-600">Loading news...</div>;
   const coverUrl = item.mediaUrl || item.imageUrl;
   const ministryTag = parseTags(item.tags).find((tag) => tag in ministryDetails);
@@ -94,8 +98,55 @@ export default function NewsDetail() {
   </aside> : null;
   const mediaById = new Map(inlineMedia.filter((media) => media.id).map((media) => [media.id, media]));
   const mediaForPosition = (position: number) => inlineMedia.filter((media) => (media.afterParagraph ?? 0) === position);
-  const renderMedia = (media: InlineMedia) => { const caption = visibleCaption(media.caption); return <figure key={media.url}>{media.mediaType === "video" ? <video src={media.url} controls className="w-full" /> : <img src={media.url} alt={caption} className="w-full" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />} {caption ? <figcaption className="mt-2 text-sm text-slate-500">{caption}</figcaption> : null}</figure>; };
+  const renderMedia = (media: InlineMedia) => {
+    const caption = visibleCaption(media.caption);
+    return (
+      <figure key={media.url}>
+        {media.mediaType === "video"
+          ? <video src={media.url} controls className="w-full" />
+          : media.mediaType === "audio"
+            ? <audio src={media.url} controls preload="metadata" className="w-full" />
+            : <img src={media.url} alt={caption} className="w-full" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
+        {caption ? <figcaption className="mt-2 text-sm text-slate-500">{caption}</figcaption> : null}
+      </figure>
+    );
+  };
   const renderContent = () => {
+    if (/<(?:p|h[2-4]|strong|b|em|i|u|ul|ol|li|a|img|br|blockquote)\b/i.test(item.content)) {
+      const parsed = new DOMParser().parseFromString(item.content, "text/html");
+      const allowedTags = new Set(["P", "H2", "H3", "H4", "STRONG", "B", "EM", "I", "U", "UL", "OL", "LI", "A", "IMG", "BR", "BLOCKQUOTE"]);
+      const renderNode = (node: Node, key: string): ReactNode => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const parts = (node.textContent ?? "").split(/(\[\[media:[a-zA-Z0-9-]+\]\])/g);
+          return parts.map((part, index) => {
+            const marker = /^\[\[media:([a-zA-Z0-9-]+)\]\]$/.exec(part);
+            if (!marker) return part;
+            const media = mediaById.get(marker[1]);
+            return media ? <div key={`${key}-${index}`} className="my-8">{renderMedia(media)}</div> : null;
+          });
+        }
+        if (!(node instanceof HTMLElement)) return null;
+        if (["SCRIPT", "STYLE", "IFRAME", "OBJECT", "SVG"].includes(node.tagName)) return null;
+        const children = Array.from(node.childNodes).map((child, index) => renderNode(child, `${key}-${index}`));
+        if (!allowedTags.has(node.tagName)) return children;
+        if (node.tagName === "IMG") {
+          const src = node.getAttribute("src") ?? "";
+          return /^(https?:|\/)/i.test(src)
+            ? <img key={key} src={src} alt={node.getAttribute("alt") ?? ""} className="my-6 max-h-[36rem] max-w-full object-contain" loading="lazy" />
+            : null;
+        }
+        const props: Record<string, string> = {};
+        if (node.tagName === "A") {
+          const href = node.getAttribute("href") ?? "";
+          if (/^(https?:|mailto:)/i.test(href)) props.href = href;
+        }
+        return createElement(node.tagName.toLowerCase(), { ...props, key }, ...children);
+      };
+      return <>
+        {Array.from(parsed.body.childNodes).map((node, index) => renderNode(node, `rich-${index}`))}
+        {hasServiceDetails ? serviceDetails : null}
+      </>;
+    }
     const parts = item.content.split(/(\[\[media:[a-zA-Z0-9-]+\]\])/g);
     let detailsInserted = false;
     return parts.flatMap((part, index) => {
@@ -129,17 +180,17 @@ export default function NewsDetail() {
     </Link>;
   };
   return <div>
-    <PageHeader title={item.title} subtitle={item.publishedBy ? `Published by ${item.publishedBy}` : "Parish news"} imageUrl={PAGE_HEADER_IMAGES.about} eyebrow={<Link to={isProgrammeNews ? "/programmes/disability-inclusive-livelihoods#programme-updates" : "/news"} className="inline-flex items-center gap-2 text-amber-100 hover:text-white"><ArrowLeft className="size-4" aria-hidden /> {isProgrammeNews ? "Programme updates" : "All news"}</Link>} />
+    <PageHeader title={item.title} subtitle={`Published by ${site.shortName}`} imageUrl={PAGE_HEADER_IMAGES.about} eyebrow={<Link to={isProgrammeNews ? programmePath : "/news"} className="inline-flex items-center gap-2 text-amber-100 hover:text-white"><ArrowLeft className="size-4" aria-hidden /> {isProgrammeNews ? "Programme page" : "All news"}</Link>} />
     <article className="bg-white py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="mb-6 text-sm text-orange-700">{new Date(item.publishedAt).toLocaleDateString()}</p>
-        {coverUrl ? item.mediaType === "video" ? <video src={coverUrl} controls className="mb-10 max-h-[36rem] w-full bg-slate-950 object-contain" /> : <img src={coverUrl} alt="" className="mb-10 max-h-[36rem] w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}
+        {coverUrl ? item.mediaType === "video" ? <video src={coverUrl} controls className="mb-10 max-h-[36rem] w-full bg-slate-950 object-contain" /> : <img src={coverUrl} alt={item.imageAlt || item.title} className="mb-10 max-h-[36rem] w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}
         <section className="mb-8 flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-label="Article author">
           {item.authorImageUrl ? <img src={item.authorImageUrl} alt="" className="size-14 shrink-0 rounded-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-full bg-orange-100 text-lg font-semibold text-orange-800">{(item.authorName || "Parish team").split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</div>}
           <div>
-            <p className="font-semibold text-slate-900">{item.authorName || "Parish team"}</p>
+            <p className="font-semibold text-slate-900">{item.authorName ? formatLeaderName(item.authorName, item.authorRole) : "Parish team"}</p>
             {item.authorRole ? <p className="text-sm text-slate-600">{item.authorRole}</p> : null}
-            {item.publishedBy ? <p className="mt-1 text-xs text-slate-500">Published by {item.publishedBy}</p> : null}
+            <p className="mt-1 text-xs text-slate-500">Published by {site.shortName}</p>
           </div>
         </section>
         <div className="text-lg leading-8 text-slate-700">

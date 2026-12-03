@@ -7,7 +7,6 @@ export type LeadershipRole = {
   position: string;
   category?: string;
   imageUrl: string;
-  bio: string;
 };
 
 export function isModeratorRole(person: Pick<LeadershipRole, "title" | "position">): boolean {
@@ -18,60 +17,98 @@ export function isDeaconRole(person: Pick<LeadershipRole, "title" | "position"> 
   return /\bdeacon(?:s|ate)?\b/i.test(`${person.title} ${person.position} ${person.category ?? ""}`);
 }
 
+export function formatLeaderName(name: string, title = "", position = ""): string {
+  const trimmed = name.trim();
+  if (!trimmed) return "";
+
+  const prefixed = trimmed.match(/^((?:Rev(?:erend)?|Dr|Mr|Mrs|Ms|Miss|Prof(?:essor)?))\.?\s+(.+)$/i);
+  const bareName = prefixed ? prefixed[2].trim() : trimmed;
+  const prefix = prefixed?.[1]?.toLowerCase();
+
+  if (/^rev(?:erend)?$/i.test(prefix ?? "")) return `Rev ${bareName}`;
+  if (/^mr$/i.test(prefix ?? "")) return `Mr ${bareName}`;
+  if (/^mrs$/i.test(prefix ?? "")) return `Mrs ${bareName}`;
+  if (/^ms$/i.test(prefix ?? "")) return `Ms ${bareName}`;
+  if (/^miss$/i.test(prefix ?? "")) return `Miss ${bareName}`;
+  if (/^dr$/i.test(prefix ?? "")) return `Dr ${bareName}`;
+  if (/^prof(?:essor)?$/i.test(prefix ?? "")) return `Prof ${bareName}`;
+
+  if (/\bminister\b|\bmoderator\b/i.test(`${title} ${position}`)) return `Rev ${bareName}`;
+  if (/^(elder|ruling elder|deacon|deacon convener|parish treasurer|treasurer|clerk|clerk of session)$/i.test(title.trim())) {
+    return bareName;
+  }
+  return bareName;
+}
+
+export function getLeadershipDisplayTitle(title: string): string {
+  if (/^Choir Leader\(s\)$/i.test(title)) return "Choir leaders";
+  if (/^Elders$/i.test(title)) return "Elder";
+  if (/^Deacons$/i.test(title)) return "Deacon";
+  return title;
+}
+
+export function getLeaderPhotoPositionClass(name?: string): string {
+  if (name && /\bkasonga\b/i.test(name)) return "object-[center_30%]";
+  if (name && /\b(jajaire|fafa|jalama|pauline)\b/i.test(name)) return "object-[center_22%]";
+  return "object-top";
+}
+
 export function getAboutLeadership(people: LeadershipRole[]): LeadershipRole[] {
-  const visiblePeople = people.filter((person) => !isModeratorRole(person));
+  const visiblePeople = people.filter((person) => !isModeratorRole(person) && !isMinistryLeader(person));
   const deacons = visiblePeople.filter(isDeaconRole);
   const otherLeaders = visiblePeople.filter((person) => !isDeaconRole(person));
   return [...otherLeaders.slice(0, 3), ...deacons];
 }
 
-export function getAdditionalLeadership(people: LeadershipRole[]): LeadershipRole[] {
+export function isMinistryLeader(person: Pick<LeadershipRole, "category">): boolean {
+  return /^Ministry\s*&\s*Fellowship Leaders$/i.test(person.category ?? "");
+}
+
+export function getLeadershipPagePeople<T extends LeadershipRole>(people: T[]): T[] {
   const aboutIds = new Set(getAboutLeadership(people).map((person) => person.id));
-  return people.filter((person) => !isModeratorRole(person) && !aboutIds.has(person.id));
+  return people.filter((person) => !isModeratorRole(person) && !isMinistryLeader(person) && !aboutIds.has(person.id));
+}
+
+export function getMinistryLeadership<T extends LeadershipRole>(people: T[]): T[] {
+  return people.filter(isMinistryLeader);
 }
 
 export const LEADERSHIP_ROLES: LeadershipRole[] = [
   {
     id: "minister",
-    title: "Parish minister",
+    title: "Parish Minister",
     position: "Moderator of session · Minister of Word and sacrament",
-    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&q=80",
-    bio: "Preaching, pastoral care, and oversight of worship and teaching in line with CCAP order.",
+    imageUrl: "",
   },
   {
     id: "clerk",
     title: "Clerk of session",
     position: "Session · Records and correspondence",
-    imageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&q=80",
-    bio: "Maintains session records, prepares minutes, and coordinates communication with presbytery.",
+    imageUrl: "",
   },
   {
     id: "elder1",
     title: "Ruling elder",
     position: "Session · Worship and discipline",
-    imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&q=80",
-    bio: "Shepherding members, visiting families, and supporting the parish’s spiritual oversight.",
+    imageUrl: "",
   },
   {
     id: "elder2",
     title: "Ruling elder",
     position: "Session · Youth and Christian education",
-    imageUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&q=80",
-    bio: "Supports Sunday school, youth teaching, and safe recruitment in line with session policy.",
+    imageUrl: "",
   },
   {
     id: "deacon",
     title: "Deacon convener",
     position: "Diaconate · Mercy and care",
-    imageUrl: "https://images.unsplash.com/photo-1519345182560-3f291a0c1b8f?w=400&h=400&fit=crop&q=80",
-    bio: "Coordinates practical help for those in need and works with the treasurer on designated offerings.",
+    imageUrl: "",
   },
   {
     id: "treasurer",
     title: "Parish treasurer",
     position: "Finance · Stewardship",
-    imageUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&q=80",
-    bio: "Faithful administration of the Lord’s gifts, budgets, and reporting to session and congregation.",
+    imageUrl: "",
   },
 ];
 

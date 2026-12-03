@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Send, Users } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
+import { formatMalawiPhone, isValidMalawiPhone } from "../lib/malawiPhone";
 import PageHeader from "../components/PageHeader";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 
-type MinistryContact = { slug: string; name: string; description: string; teamLeadName: string; teamContactConfigured: boolean };
+type MinistryContact = { slug: string; name: string; description: string; teamLeadName?: string; teamContactConfigured: boolean; showJoinButton: boolean };
 
 export default function JoinMinistry() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -13,13 +14,15 @@ export default function JoinMinistry() {
   const [loaded, setLoaded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [applicationMessage, setApplicationMessage] = useState<string | null>(null);
+  const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const selectedSlug = searchParams.get("team") ?? "";
   const selected = ministries.find((ministry) => ministry.slug === selectedSlug);
 
   useEffect(() => {
     fetch(apiUrl("/api/public/ministries"))
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("ministries")))
-      .then((data: { items: MinistryContact[] }) => setMinistries(data.items))
+      .then((data: { items: MinistryContact[] }) => setMinistries(data.items.filter((ministry) => ministry.showJoinButton)))
       .catch(() => setMinistries([]))
       .finally(() => setLoaded(true));
   }, []);
@@ -31,14 +34,18 @@ export default function JoinMinistry() {
     const values = new FormData(form);
     const name = String(values.get("name") ?? "").trim();
     const email = String(values.get("email") ?? "").trim();
-    const phone = String(values.get("phone") ?? "").trim();
+    const phoneValue = String(values.get("phone") ?? "").trim();
+    if (!isValidMalawiPhone(phoneValue)) {
+      setPhoneError("Enter a valid Malawi phone number with 10 digits.");
+      return;
+    }
     const reason = String(values.get("reason") ?? "").trim();
     const availability = String(values.get("availability") ?? "").trim();
     const message = [
       `Ministry: ${selected.name}`,
       `Applicant: ${name}`,
       `Applicant email: ${email}`,
-      `WhatsApp / phone: ${phone}`,
+      `WhatsApp / phone: ${phoneValue}`,
       `Why they would like to join / relevant skills or experience: ${reason || "Not provided"}`,
       `Availability: ${availability || "Not provided"}`,
     ].join("\n\n");
@@ -49,11 +56,13 @@ export default function JoinMinistry() {
       const response = await fetch(apiUrl("/api/public/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, subject: `Ministry Team Application: ${selected.name}`.slice(0, 200), message, teamSlug: selected.slug }),
+        body: JSON.stringify({ name, email, phone: phoneValue, subject: `Ministry Team Application: ${selected.name}`.slice(0, 200), message, teamSlug: selected.slug }),
       });
       if (!response.ok) throw new Error("application");
       const result = await response.json() as { emailSent?: boolean };
       form.reset();
+      setPhone("");
+      setPhoneError("");
       setApplicationMessage(result.emailSent
         ? "Your application has been emailed to the team leader. They can reply directly to your email address."
         : "Your application has been saved, but email routing is not configured yet. The parish team will need to forward it to the ministry leader.");
@@ -82,7 +91,7 @@ export default function JoinMinistry() {
               <option value="">{loaded ? "Select a ministry team" : "Loading ministry teams..."}</option>
               {ministries.map((ministry) => <option key={ministry.slug} value={ministry.slug}>{ministry.name}</option>)}
             </select>
-            {loaded && ministries.length === 0 ? <p className="mt-3 text-sm text-slate-600">Ministry teams are temporarily unavailable.</p> : null}
+            {loaded && ministries.length === 0 ? <p className="mt-3 text-sm text-slate-600">There are no ministries currently accepting applications.</p> : null}
           </section>
 
           <section className="mt-10" aria-labelledby="step-leader-contact">
@@ -117,8 +126,33 @@ export default function JoinMinistry() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="applicant-phone" className="mb-2 block text-sm font-medium text-slate-700">WhatsApp / Phone Number *</label>
-                  <input id="applicant-phone" name="phone" type="tel" required maxLength={40} autoComplete="tel" placeholder="+265 99 XXX XXXX" aria-describedby="applicant-phone-hint" className="h-11 w-full rounded-md border border-slate-300 px-3 text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" />
-                  <p id="applicant-phone-hint" className="mt-1 text-xs text-slate-500">Format example: +265 99 XXX XXXX</p>
+                  <input
+                    id="applicant-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    maxLength={40}
+                    autoComplete="tel"
+                    placeholder="0997 219 958"
+                    value={phone}
+                    aria-describedby={phoneError ? "applicant-phone-error" : "applicant-phone-hint"}
+                    aria-invalid={Boolean(phoneError)}
+                    onChange={(event) => {
+                      setPhone(event.target.value);
+                      if (phoneError) setPhoneError(event.target.value.trim() && !isValidMalawiPhone(event.target.value)
+                        ? "Enter a valid Malawi phone number with 10 digits."
+                        : "");
+                    }}
+                    onBlur={() => {
+                      const valid = isValidMalawiPhone(phone);
+                      setPhoneError(valid ? "" : "Enter a valid Malawi phone number with 10 digits.");
+                      if (valid) setPhone(formatMalawiPhone(phone));
+                    }}
+                    className={`h-11 w-full rounded-md border px-3 text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200 ${phoneError ? "border-red-500" : "border-slate-300"}`}
+                  />
+                  {phoneError
+                    ? <p id="applicant-phone-error" className="mt-1 text-sm text-red-600" role="alert">{phoneError}</p>
+                    : <p id="applicant-phone-hint" className="mt-1 text-xs text-slate-500">Enter all 10 digits, for example 0997 219 958.</p>}
                 </div>
                 <div>
                   <label htmlFor="application-ministry" className="mb-2 block text-sm font-medium text-slate-700">Ministry</label>

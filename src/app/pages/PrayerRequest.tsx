@@ -1,16 +1,19 @@
 import { Heart, Users, Lock, Send } from "lucide-react";
 import { useState } from "react";
 import PageHeader from "../components/PageHeader";
-import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import PrayerTestimonies from "../components/PrayerTestimonies";
 import { apiUrl } from "@/lib/apiBase";
+import { Link } from "react-router";
 
 export default function PrayerRequest() {
   const [isConfidential, setIsConfidential] = useState(false);
+  const [mayContact, setMayContact] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [category, setCategory] = useState("");
+  const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
   const [submitErr, setSubmitErr] = useState<string | null>(null);
@@ -19,17 +22,28 @@ export default function PrayerRequest() {
     e.preventDefault();
     setSubmitMsg(null);
     setSubmitErr(null);
+    if (mayContact && !name.trim()) {
+      setSubmitErr("Please enter your name so the pastoral team knows who may be contacted.");
+      return;
+    }
+    if (mayContact && !email.trim() && !phone.trim()) {
+      setSubmitErr("Please enter an email address or phone number for follow-up.");
+      return;
+    }
     setSubmitting(true);
     try {
       const r = await fetch(apiUrl("/api/public/prayer"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim() || undefined,
-          email: email.trim() || undefined,
-          phone: phone.trim() || undefined,
+          name: mayContact ? name.trim() || undefined : undefined,
+          email: mayContact ? email.trim() || undefined : undefined,
+          phone: mayContact ? phone.trim() || undefined : undefined,
+          category: category || undefined,
           message: message.trim(),
           confidential: isConfidential,
+          mayContact,
+          website,
         }),
       });
       const data = (await r.json().catch(() => ({}))) as { error?: string; ok?: boolean };
@@ -37,8 +51,15 @@ export default function PrayerRequest() {
         setSubmitErr(data.error ?? "Could not submit. Try again later.");
         return;
       }
-      setSubmitMsg("Thank you — your request was received securely.");
+      setSubmitMsg("Thank you for sharing. Your request has been received privately by the pastoral team.");
       setMessage("");
+      setCategory("");
+      setName("");
+      setEmail("");
+      setPhone("");
+      setWebsite("");
+      setMayContact(false);
+      setIsConfidential(false);
     } catch {
       setSubmitErr("Network error — is the parish API running?");
     } finally {
@@ -50,81 +71,116 @@ export default function PrayerRequest() {
     <div>
       <PageHeader
         title="Prayer requests"
-        subtitle="We believe in the power of prayer — share your needs with the parish prayer team"
-        imageUrl={PAGE_HEADER_IMAGES.prayer}
+        subtitle="Share a need, celebration or prayer for encouragement"
+        imageUrl=""
+        className="text-center [&_h1]:mx-auto [&_p]:mx-auto"
       />
 
       {/* Introduction */}
       <section className="bg-white py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Heart className="w-16 h-16 text-orange-700 mx-auto mb-4" />
-          <h2 className="text-3xl mb-4">How Can We Pray for You?</h2>
-          <p className="text-lg text-slate-700 mb-6">
-            We consider it an honor to pray for you. Whether you're facing a challenge, celebrating a blessing, or simply need encouragement, our prayer team is here to lift you up in prayer.
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="mb-2 text-base font-semibold uppercase tracking-[0.14em] text-orange-800">Pray with us</p>
+          <h2 className="text-3xl mb-4">How can we pray for you?</h2>
+          <p className="mx-auto mb-6 max-w-4xl text-lg text-slate-700">
+            We consider it an honour to pray with you through challenges and celebrations, whether you need quiet encouragement or shared intercession.
           </p>
           <p className="text-slate-600">
-            "The prayer of a righteous person is powerful and effective." - James 5:16
+            "The prayer of a righteous person is powerful and effective." — James 5:16
           </p>
         </div>
       </section>
 
       {/* Prayer Request Form */}
-      <section className="bg-slate-50 py-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white p-8 rounded-lg shadow-sm">
-            <h2 className="text-3xl mb-6">Submit a Prayer Request</h2>
+      <section className="bg-[#FFF7ED] py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl rounded-lg bg-white p-8 shadow-sm">
+            <p className="mb-2 text-center text-base font-semibold uppercase tracking-[0.14em] text-orange-800">Share</p>
+            <h2 className="text-3xl mb-6 text-center">Submit a prayer request</h2>
             <form className="space-y-6" onSubmit={handleSubmit}>
               {submitMsg ? <p className="text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">{submitMsg}</p> : null}
               {submitErr ? <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{submitErr}</p> : null}
-              <div>
-                <label htmlFor="name" className="block text-sm mb-2 text-slate-700">
-                  Your name (optional)
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  placeholder="John Doe"
-                />
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[10000px] h-px w-px overflow-hidden"
+              />
+
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="may-contact"
+                    checked={mayContact}
+                    onChange={(event) => {
+                      setMayContact(event.target.checked);
+                      if (!event.target.checked) {
+                        setName("");
+                        setEmail("");
+                        setPhone("");
+                      }
+                    }}
+                    className="mt-1"
+                  />
+                  <label htmlFor="may-contact" className="text-sm text-slate-700 cursor-pointer">
+                    May we contact you?
+                    <span className="mt-1 block text-xs text-slate-600">This is optional. Leave it unchecked to send your request anonymously.</span>
+                  </label>
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="email" className="block text-sm mb-2 text-slate-700">
-                  Email (optional)
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  placeholder="john@example.com"
-                />
-                <p className="text-xs text-slate-500 mt-1">If provided, office staff may reply privately.</p>
-              </div>
-
-              <div>
-                <label htmlFor="phone" className="block text-sm mb-2 text-slate-700">
-                  Phone (optional)
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  placeholder="+265 …"
-                />
-              </div>
+              {mayContact ? (
+                <div className="space-y-4 rounded-lg border border-slate-200 p-4">
+                  <p className="text-sm font-medium text-slate-800">How can we reach you?</p>
+                  <div>
+                    <label htmlFor="name" className="block text-sm mb-2 text-slate-700">Your name *</label>
+                    <input
+                      type="text"
+                      id="name"
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                      required
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm mb-2 text-slate-700">Email</label>
+                    <input
+                      type="email"
+                      id="email"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="block text-sm mb-2 text-slate-700">Phone</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      value={phone}
+                      onChange={(event) => setPhone(event.target.value)}
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      placeholder="+265 …"
+                    />
+                  </div>
+                </div>
+              ) : null}
 
               <div>
                 <label htmlFor="category" className="block text-sm mb-2 text-slate-700">
-                  Prayer Category
+                  Prayer category
                 </label>
                 <select
                   id="category"
+                  value={category}
+                  onChange={(event) => setCategory(event.target.value)}
                   className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                 >
                   <option value="">Select a category (optional)</option>
@@ -142,7 +198,7 @@ export default function PrayerRequest() {
 
               <div>
                 <label htmlFor="request" className="block text-sm mb-2 text-slate-700">
-                  Prayer Request *
+                  Prayer request *
                 </label>
                 <textarea
                   id="request"
@@ -168,31 +224,23 @@ export default function PrayerRequest() {
                     <label htmlFor="confidential" className="text-sm text-slate-700 cursor-pointer">
                       <div className="flex items-center gap-2 mb-1">
                         <Lock size={16} />
-                        <span>Make this request confidential</span>
+                        <span>Keep this confidential</span>
                       </div>
                       <p className="text-xs text-slate-600">
-                        Confidential requests will only be shared with our pastoral prayer team. Otherwise, your request may be shared with our congregation for corporate prayer.
+                        Your confidential request is visible only to the pastor and selected pastoral team members.
                       </p>
+                      {mayContact && isConfidential ? (
+                        <p className="mt-2 text-xs font-medium text-slate-700">Only the pastor will contact you.</p>
+                      ) : null}
                     </label>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="updates"
-                  className="mt-1"
-                />
-                <label htmlFor="updates" className="text-sm text-slate-700 cursor-pointer">
-                  I would like to receive prayer updates and encouragement via email
-                </label>
-              </div>
-
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-orange-700 px-5 py-3 font-medium text-white transition-colors hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Send size={20} />
                 {submitting ? "Sending…" : "Submit prayer request"}
@@ -202,34 +250,26 @@ export default function PrayerRequest() {
         </div>
       </section>
 
-      {/* Our Prayer Commitment */}
+      {/* Our prayer commitment */}
       <section className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl mb-8 text-center">Our Prayer Commitment</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <p className="mb-2 text-center text-base font-semibold uppercase tracking-[0.14em] text-orange-800">Care</p>
+          <h2 className="text-3xl mb-8 text-center">Our prayer commitment</h2>
+          <div className="mx-auto grid max-w-xl grid-cols-1 gap-8 md:grid-cols-2">
             <div className="text-center">
               <div className="bg-orange-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-orange-700" />
               </div>
-              <h3 className="text-xl mb-2">Dedicated Prayer Team</h3>
+              <h3 className="text-xl mb-2">Dedicated prayer team</h3>
               <p className="text-slate-600">
                 Our trained prayer team commits to praying for every request we receive
               </p>
             </div>
             <div className="text-center">
               <div className="bg-orange-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Lock className="w-8 h-8 text-orange-700" />
-              </div>
-              <h3 className="text-xl mb-2">Confidentiality</h3>
-              <p className="text-slate-600">
-                All prayer requests are handled with care and discretion
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-orange-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Heart className="w-8 h-8 text-orange-700" />
               </div>
-              <h3 className="text-xl mb-2">Follow-Up Care</h3>
+              <h3 className="text-xl mb-2">Follow-up care</h3>
               <p className="text-slate-600">
                 We'll check in with you and continue praying until God answers
               </p>
@@ -239,21 +279,34 @@ export default function PrayerRequest() {
       </section>
 
       {/* Additional Prayer Opportunities */}
-      <section className="bg-orange-600 text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl mb-8 text-center">More Ways to Connect in Prayer</h2>
+      <section className="bg-[#FFF7ED] py-16 text-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="mb-2 text-center text-base font-semibold uppercase tracking-[0.14em] text-orange-800">Connect</p>
+          <h2 className="text-3xl mb-8 text-center text-slate-900">More ways to connect in prayer</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-orange-800 p-6 rounded-lg">
-              <h3 className="text-xl mb-2">Prayer Chain</h3>
-              <p className="text-amber-100 mb-4">
-                Join our prayer chain to receive urgent prayer requests via text or email and lift them up immediately.
+            <div className="rounded-lg border border-orange-100 bg-white p-6 shadow-sm">
+              <h3 className="text-xl mb-2 text-slate-900">Prayer chain</h3>
+              <p className="mb-4 text-slate-600">
+                Ask to join our prayer chain and receive urgent prayer requests by text or email.
               </p>
+              <Link
+                to="/contact"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-orange-700 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-800"
+              >
+                Ask about joining
+              </Link>
             </div>
-            <div className="bg-orange-800 p-6 rounded-lg">
-              <h3 className="text-xl mb-2">Wednesday Prayer Meeting</h3>
-              <p className="text-amber-100 mb-4">
-                Join us every Wednesday at 7:00 PM for corporate prayer in the church sanctuary.
+            <div className="rounded-lg border border-orange-100 bg-white p-6 shadow-sm">
+              <h3 className="text-xl mb-2 text-slate-900">Wednesday prayer meeting</h3>
+              <p className="mb-4 text-slate-600">
+                Wednesday corporate prayer is held at a time announced by the parish.
               </p>
+              <Link
+                to="/events"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-orange-700 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-800"
+              >
+                View parish events
+              </Link>
             </div>
           </div>
         </div>

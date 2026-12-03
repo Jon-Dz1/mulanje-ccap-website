@@ -7,7 +7,8 @@ import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 
 export default function Give() {
   const SITE = useSiteSettings();
-  const hasConfirmedPostalAddress = SITE.addressLines.length > 0 && SITE.addressLines.every((line) => !/\[[^\]]+\]/.test(line));
+  const hasConfirmedPostalAddress = SITE.addressLines.length > 0
+    && SITE.addressLines.every((line) => !/\[[^\]]+\]/.test(line) && !/^Mulanje,\s*Malawi$/i.test(line.trim()));
   const [pageCopy, setPageCopy] = useState<{ title: string; content: string } | null>(null);
   useEffect(() => { fetch(apiUrl("/api/public/pages/give")).then((response) => response.ok ? response.json() : Promise.reject(new Error("page"))).then(setPageCopy).catch(() => undefined); }, []);
 
@@ -18,11 +19,11 @@ export default function Give() {
         subtitle="Supporting God&apos;s work through generous giving"
         imageUrl={PAGE_HEADER_IMAGES.give}
       />
-      {pageCopy?.content ? <section className="bg-amber-50 py-8"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><h2 className="text-2xl mb-3">{pageCopy.title}</h2><p className="whitespace-pre-wrap text-slate-700">{pageCopy.content}</p></div></section> : null}
+      {pageCopy?.content ? <section className="bg-amber-50 py-8"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><h2 className="text-2xl mb-3">{pageCopy.title}</h2><p className="whitespace-pre-wrap text-slate-700">{pageCopy.content}</p></div></section> : null}
 
       {/* Why Give */}
       <section className="bg-white py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <Heart className="w-16 h-16 text-orange-700 mx-auto mb-4" />
             <h2 className="text-3xl mb-4">Why We Give</h2>
@@ -66,8 +67,7 @@ export default function Give() {
             <div>
               <Building className="mb-4 size-9 text-orange-700" aria-hidden />
               <h3 className="mb-2 text-xl text-slate-900">During services</h3>
-              <p className="leading-relaxed text-slate-600">Offerings can be given during Sunday worship services.</p>
-              <p className="mt-3 text-sm text-slate-600"><span className="font-medium text-slate-800">Service times:</span> {SITE.sundayMorning}</p>
+              <p className="leading-relaxed text-slate-600">Offerings are received during Sunday worship.</p>
             </div>
             <div>
               <Mail className="mb-4 size-9 text-orange-700" aria-hidden />
@@ -89,7 +89,7 @@ export default function Give() {
 
       {/* Impact Statement */}
       <section className="bg-gradient-to-br from-orange-600 via-orange-700 to-amber-900 text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl mb-4">Your Impact</h2>
           <p className="text-xl text-amber-100 mb-8">
             Offerings fuel Word and sacrament each Sunday, pastoral care throughout the week, training for elders and lay leaders,
@@ -103,7 +103,7 @@ export default function Give() {
 
       {/* Records */}
       <section className="bg-white py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-50 p-6 rounded-lg">
             <h3 className="text-xl mb-3">Statements and receipts</h3>
             <p className="text-slate-700 text-sm">

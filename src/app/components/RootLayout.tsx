@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from "react-router";
-import { ChevronDown, Menu, X, Facebook, Youtube, Megaphone } from "lucide-react";
+import { ChevronDown, Menu, X, Facebook, Youtube, Megaphone, Phone, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiBase";
 import { getAnnouncementKeyMessage } from "../lib/announcementSummary";
@@ -7,10 +7,20 @@ import { useSiteSettings } from "../site";
 import EventAlertButton from "./EventAlertButton";
 import ScrollToTop from "./ScrollToTop";
 
-type Announcement = { id: string; title: string; message: string };
+type Announcement = {
+  id: string;
+  title: string;
+  shortMessage: string;
+  message: string;
+  eventDate?: string | null;
+  expiresAt?: string | null;
+};
 
 export default function RootLayout() {
   const SITE = useSiteSettings();
+  const logoSrc = SITE.logoUrl.startsWith("/") || /^https?:\/\//i.test(SITE.logoUrl)
+    ? SITE.logoUrl
+    : `${import.meta.env.BASE_URL}${SITE.logoUrl}`;
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [announcementsUnavailable, setAnnouncementsUnavailable] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,6 +32,12 @@ export default function RootLayout() {
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
+  const today = new Date().toISOString().slice(0, 10);
+  const currentAnnouncements = announcements.filter((announcement) =>
+    announcement.title !== "Synod Historical Tour, 23 October" &&
+    (!announcement.expiresAt || new Date(announcement.expiresAt).getTime() > Date.now()) &&
+    (!announcement.eventDate || announcement.eventDate.slice(0, 10) >= today),
+  );
 
   const closeMenus = () => {
     setMobileMenuOpen(false);
@@ -103,7 +119,7 @@ export default function RootLayout() {
   const updatesLinks = [
     { path: "/events", label: "Events" },
     { path: "/news", label: "News" },
-    { path: "/updates", label: "Updates & Announcements" },
+    { path: "/updates", label: "Announcements" },
     { path: "/gallery", label: "Gallery" },
   ] as const;
 
@@ -115,6 +131,7 @@ export default function RootLayout() {
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
+    if (path === "/about" && location.pathname === "/leadership") return true;
     return location.pathname.startsWith(path);
   };
 
@@ -131,17 +148,17 @@ export default function RootLayout() {
   ] as const;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-white">
       <ScrollToTop />
       <div className="bg-gradient-to-r from-stone-900 via-orange-950 to-stone-900 text-amber-50/95 text-xs sm:text-sm border-b border-orange-900/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-x-10">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {SITE.social.facebook || SITE.social.youtube ? <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-medium text-white">Let&apos;s connect through social media</span>
             <span className="hidden sm:inline text-slate-500" aria-hidden>
               |
             </span>
             <div className="flex items-center gap-2">
-              <a
+              {SITE.social.facebook ? <a
                 href={SITE.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -149,8 +166,8 @@ export default function RootLayout() {
                 aria-label="Facebook"
               >
                 <Facebook className="size-4" />
-              </a>
-              <a
+              </a> : null}
+              {SITE.social.youtube ? <a
                 href={SITE.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -158,23 +175,35 @@ export default function RootLayout() {
                 aria-label="YouTube"
               >
                 <Youtube className="size-4" />
-              </a>
+              </a> : null}
             </div>
-          </div>
+          </div> : null}
           <div className="flex min-w-0 items-center border-y border-orange-200/15 py-2 lg:flex-[2] lg:border-y-0 lg:px-2">
             <Megaphone className="mr-4 size-5 shrink-0 text-amber-300 sm:mr-5 sm:size-6" aria-hidden />
             <div className="announcement-ticker min-w-0 flex-1 overflow-hidden" role="region" aria-label="Parish announcements">
-              {announcements.length > 0 ? (
+              {currentAnnouncements.length > 0 ? (
                 <div className="announcement-ticker-track flex w-max items-center">
                   {[0, 1].map((copy) => (
                     <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
-                      {announcements.map((announcement) => (
-                        <Link key={`${copy}-${announcement.id}`} to="/updates" tabIndex={copy === 1 ? -1 : undefined} className="inline-flex items-center gap-6 px-14 py-2 text-base text-amber-50 hover:text-amber-200 sm:gap-8 sm:px-16 sm:text-lg">
-                          <span className="font-bold tracking-wide [word-spacing:0.2em]">{announcement.title}</span>
-                          {announcement.message ? <span className="font-medium tracking-wider text-amber-100/90 [word-spacing:0.3em]">{getAnnouncementKeyMessage(announcement.message, announcement.title)}</span> : null}
-                          <span className="text-amber-300/70" aria-hidden>•</span>
-                        </Link>
-                      ))}
+                      {currentAnnouncements.map((announcement) => {
+                        const summary = announcement.shortMessage === "consider supporting its work if you are able."
+                          ? "Please consider supporting Mulanje Mission Hospital's work."
+                          : announcement.shortMessage || getAnnouncementKeyMessage(announcement.message, announcement.title);
+                        return (
+                          <Link
+                            key={`${copy}-${announcement.id}`}
+                            to={`/updates#announcement-${announcement.id}`}
+                            tabIndex={copy === 1 ? -1 : undefined}
+                            aria-label={`Read announcement: ${announcement.title}${summary ? `. ${summary}` : ""}`}
+                            className="inline-flex items-center gap-6 px-14 py-2 text-base text-amber-50 hover:text-amber-200 sm:gap-8 sm:px-16 sm:text-lg"
+                          >
+                            <span className="font-bold tracking-wide [word-spacing:0.2em]">{announcement.title}</span>
+                            {summary ? <span className="font-medium tracking-wider text-amber-100/90 [word-spacing:0.3em]">{summary}</span> : null}
+                            <span className="shrink-0 text-sm font-semibold text-amber-200 underline underline-offset-2">Read more</span>
+                            <span className="text-amber-300/70" aria-hidden>•</span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   ))}
                 </div>
@@ -200,33 +229,34 @@ export default function RootLayout() {
       {/* Header */}
       <header ref={headerRef} className={`sticky top-0 z-50 border-b border-orange-100/80 bg-white/95 backdrop-blur-sm transition-shadow ${headerScrolled ? "shadow-md shadow-orange-900/10" : "shadow-sm shadow-orange-900/5"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex min-h-[64px] items-center justify-between py-2">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 min-w-0">
+            <Link to="/" className="flex min-w-0 max-w-full items-center gap-3 sm:gap-4">
               <img
-                src={`${import.meta.env.BASE_URL}mulanje-mission-hospital-logo.jpg`}
+                src={logoSrc}
                 alt="Church of Central Africa Presbyterian emblem"
-                className="size-11 shrink-0 rounded-full object-contain sm:size-[50px]"
-                width={50}
-                height={50}
+                className="size-14 shrink-0 rounded-full object-contain sm:size-16 lg:size-[72px]"
+                width={72}
+                height={72}
               />
-              <div className="sm:hidden font-bold text-slate-900 truncate">{SITE.shortName}</div>
-              <div className="hidden sm:block min-w-max">
-                <div className="font-bold text-lg text-slate-900 leading-tight">{SITE.shortName}</div>
-                <div className="hidden text-base text-slate-600 leading-tight whitespace-nowrap xl:block">
-                  {SITE.legalName}
-                </div>
+              <div className="min-w-0 flex max-w-[calc(100vw-7rem)] flex-col gap-1 sm:max-w-[18rem] sm:gap-1.5 lg:max-w-[22rem]">
+                <span className="text-base font-bold leading-tight tracking-tight text-slate-800 sm:text-xl lg:text-2xl">
+                  Mulanje Mission
+                </span>
+                <span className="text-[10px] font-medium leading-snug tracking-[0.06em] text-slate-500 sm:text-xs lg:text-[13px]">
+                  Church of Central Africa Presbyterian
+                </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
-              <nav aria-label="Main" className="flex items-center gap-0 text-sm xl:gap-1 xl:text-base">
+              <nav aria-label="Main" className="flex items-center gap-0 text-base xl:gap-1 xl:text-lg">
                 {navLinks.map((link) => (
                   link.path === "/updates" ? (
                     <div key={link.path} className="relative" onMouseEnter={() => setUpdatesOpen(true)} onMouseLeave={() => setUpdatesOpen(false)}>
-                      <button type="button" aria-expanded={updatesOpen} onClick={() => setUpdatesOpen((value) => !value)} className={`relative inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isUpdatesActive() ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
-                        {link.label}<ChevronDown className="size-4" aria-hidden />
+                      <button type="button" aria-expanded={updatesOpen} onClick={() => setUpdatesOpen((value) => !value)} className={`relative inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isUpdatesActive() ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
+                        {link.label}<ChevronDown className="size-5" aria-hidden />
                       </button>
                       {updatesOpen ? <div className="absolute left-0 top-full z-50 w-56 rounded-md border border-orange-100 bg-white p-2 shadow-lg">
                         {updatesLinks.map(({ path, label }) => (
@@ -238,8 +268,8 @@ export default function RootLayout() {
                     </div>
                   ) : link.path === "/ministries" ? (
                     <div key={link.path} className="relative" onMouseEnter={() => setMinistriesOpen(true)} onMouseLeave={() => setMinistriesOpen(false)}>
-                      <button type="button" aria-expanded={ministriesOpen} onClick={() => setMinistriesOpen((value) => !value)} className={`relative inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isActive(link.path) || isActive("/programmes") || isActive("/prayer") ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
-                        {link.label}<ChevronDown className="size-4" aria-hidden />
+                      <button type="button" aria-expanded={ministriesOpen} onClick={() => setMinistriesOpen((value) => !value)} className={`relative inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isActive(link.path) || isActive("/programmes") || isActive("/prayer") ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
+                        {link.label}<ChevronDown className="size-5" aria-hidden />
                       </button>
                       {ministriesOpen ? <div className="absolute left-0 top-full z-50 w-48 rounded-md border border-orange-100 bg-white p-2 shadow-lg">
                         {ministryLinks.map(({ path, label }) => (
@@ -251,8 +281,8 @@ export default function RootLayout() {
                     </div>
                   ) : link.path === "/institutions" ? (
                     <div key={link.path} className="relative" onMouseEnter={() => setInstitutionsOpen(true)} onMouseLeave={() => { setInstitutionsOpen(false); setHealthOpen(false); setSchoolsOpen(false); }}>
-                      <button type="button" aria-expanded={institutionsOpen} onClick={() => setInstitutionsOpen((value) => !value)} className={`relative inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isActive(link.path) ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
-                        {link.label}<ChevronDown className="size-4" aria-hidden />
+                      <button type="button" aria-expanded={institutionsOpen} onClick={() => setInstitutionsOpen((value) => !value)} className={`relative inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isActive(link.path) ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
+                        {link.label}<ChevronDown className="size-5" aria-hidden />
                       </button>
                       {institutionsOpen ? <div className="absolute left-0 top-full z-50 w-72 rounded-md border border-orange-100 bg-white p-2 shadow-lg">
                         <div className="relative" onMouseEnter={() => setHealthOpen(true)} onMouseLeave={() => setHealthOpen(false)}>
@@ -265,10 +295,10 @@ export default function RootLayout() {
                         </div>
                       </div> : null}
                     </div>
-                  ) : <Link key={link.path} to={link.path} aria-current={isActive(link.path) ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isActive(link.path) ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>{link.label}</Link>
+                  ) : <Link key={link.path} to={link.path} aria-current={isActive(link.path) ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-2 py-2 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 xl:text-lg ${isActive(link.path) ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>{link.label}</Link>
                 ))}
               </nav>
-              <Link to="/contact" aria-current={isActive("/contact") ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-2 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 ${isActive("/contact") ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
+              <Link to="/contact" aria-current={isActive("/contact") ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-2 py-2 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 xl:px-3 xl:text-lg ${isActive("/contact") ? "border-orange-600 text-orange-700" : "border-transparent text-slate-700 hover:text-orange-700"}`}>
                 Contact
               </Link>
             </div>
@@ -292,8 +322,8 @@ export default function RootLayout() {
               {navLinks.map((link) => (
                 link.path === "/updates" ? (
                   <div key={link.path} className="px-4 py-2">
-                    <button type="button" aria-expanded={updatesOpen} onClick={() => setUpdatesOpen((value) => !value)} className="flex w-full items-center justify-between rounded-md py-2 text-left text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">
-                      News & Events <ChevronDown className="size-4" aria-hidden />
+                    <button type="button" aria-expanded={updatesOpen} onClick={() => setUpdatesOpen((value) => !value)} className="flex w-full items-center justify-between rounded-md py-3 text-left text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">
+                      News & Events <ChevronDown className="size-6 shrink-0" aria-hidden />
                     </button>
                     {updatesOpen ? <div className="pl-4">
                       {updatesLinks.map(({ path, label }) => (
@@ -303,8 +333,8 @@ export default function RootLayout() {
                   </div>
                 ) : link.path === "/ministries" ? (
                   <div key={link.path} className="px-4 py-2">
-                    <button type="button" aria-expanded={ministriesOpen} onClick={() => setMinistriesOpen((value) => !value)} className="flex w-full items-center justify-between rounded-md py-2 text-left text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">
-                      Ministries <ChevronDown className="size-4" aria-hidden />
+                    <button type="button" aria-expanded={ministriesOpen} onClick={() => setMinistriesOpen((value) => !value)} className="flex w-full items-center justify-between rounded-md py-3 text-left text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">
+                      Ministries <ChevronDown className="size-6 shrink-0" aria-hidden />
                     </button>
                     {ministriesOpen ? <div className="pl-4">
                       {ministryLinks.map(({ path, label }) => (
@@ -314,8 +344,8 @@ export default function RootLayout() {
                   </div>
                 ) : link.path === "/institutions" ? (
                   <div key={link.path} className="px-4 py-2">
-                    <button type="button" aria-expanded={institutionsOpen} onClick={() => setInstitutionsOpen((value) => !value)} className="flex w-full items-center justify-between rounded-md py-2 text-left text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Institutions <ChevronDown className="size-4" aria-hidden /></button>
-                    {institutionsOpen ? <div className="pl-4"><div className="relative"><button type="button" aria-expanded={healthOpen} onClick={() => setHealthOpen((value) => !value)} className="flex w-full items-center justify-between py-2 text-left text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Health <ChevronDown className="size-4" aria-hidden /></button>{healthOpen ? <div className="pl-4">{healthLinks.map(([path, label]) => <Link key={path} to={path} onClick={closeMenus} aria-current={isActive(path) ? "page" : undefined} className={`block py-2 text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 ${isActive(path) ? "font-medium text-orange-700" : ""}`}>{label}</Link>)}</div> : null}</div><div className="relative mt-2"><button type="button" aria-expanded={schoolsOpen} onClick={() => setSchoolsOpen((value) => !value)} className="flex w-full items-center justify-between py-2 text-left text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Schools <ChevronDown className="size-4" aria-hidden /></button>{schoolsOpen ? <div className="pl-4">{schoolLinks.map(([path, label]) => <Link key={path} to={path} onClick={closeMenus} aria-current={isActive(path) ? "page" : undefined} className={`block py-2 text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 ${isActive(path) ? "font-medium text-orange-700" : ""}`}>{label}</Link>)}</div> : null}</div></div> : null}
+                    <button type="button" aria-expanded={institutionsOpen} onClick={() => setInstitutionsOpen((value) => !value)} className="flex w-full items-center justify-between rounded-md py-3 text-left text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Institutions <ChevronDown className="size-6 shrink-0" aria-hidden /></button>
+                    {institutionsOpen ? <div className="pl-4"><div className="relative"><button type="button" aria-expanded={healthOpen} onClick={() => setHealthOpen((value) => !value)} className="flex w-full items-center justify-between py-3 text-left text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Health <ChevronDown className="size-6 shrink-0" aria-hidden /></button>{healthOpen ? <div className="pl-4">{healthLinks.map(([path, label]) => <Link key={path} to={path} onClick={closeMenus} aria-current={isActive(path) ? "page" : undefined} className={`block py-2 text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 ${isActive(path) ? "font-medium text-orange-700" : ""}`}>{label}</Link>)}</div> : null}</div><div className="relative mt-2"><button type="button" aria-expanded={schoolsOpen} onClick={() => setSchoolsOpen((value) => !value)} className="flex w-full items-center justify-between py-3 text-left text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">Schools <ChevronDown className="size-6 shrink-0" aria-hidden /></button>{schoolsOpen ? <div className="pl-4">{schoolLinks.map(([path, label]) => <Link key={path} to={path} onClick={closeMenus} aria-current={isActive(path) ? "page" : undefined} className={`block py-2 text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 ${isActive(path) ? "font-medium text-orange-700" : ""}`}>{label}</Link>)}</div> : null}</div></div> : null}
                   </div>
                 ) : (
                   <Link
@@ -347,7 +377,7 @@ export default function RootLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-b from-stone-900 to-orange-950 text-amber-50/95 mt-16 border-t border-orange-900/30">
+      <footer className="mt-0 border-t border-orange-900/30 bg-[#451707] text-amber-50/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
@@ -371,8 +401,18 @@ export default function RootLayout() {
                   {line}
                 </p>
               ))}
-              <p className="text-amber-200/75 text-sm">Phone: {SITE.phoneDisplay}</p>
-              <p className="text-amber-200/75 text-sm">Email: {SITE.email}</p>
+              <a href={`tel:${SITE.phoneTel}`} className="mt-2 block text-sm text-amber-200/75 hover:text-white">
+                <Phone className="mr-2 inline size-4" aria-hidden />
+                {SITE.phoneDisplay}
+              </a>
+              <a href={`mailto:${SITE.email}`} className="mt-1 block break-all text-sm text-amber-200/75 hover:text-white">
+                <Mail className="mr-2 inline size-4" aria-hidden />
+                {SITE.email}
+              </a>
+              <p className="mt-2 text-sm text-amber-200/75">Office hours: Monday–Friday, 8:00 AM–4:00 PM</p>
+              <Link to="/contact" className="mt-1 inline-flex text-sm text-amber-300 hover:text-white hover:underline underline-offset-2">
+                Contact the parish office
+              </Link>
             </div>
           </div>
           <div className="border-t border-orange-900/40 mt-8 pt-8 text-center text-amber-200/70 text-sm space-y-2">
@@ -380,17 +420,12 @@ export default function RootLayout() {
               &copy; {new Date().getFullYear()} {SITE.shortName}. All rights reserved.
             </p>
             <p>
-              By: <span className="font-semibold text-amber-100">Jon-Dz1</span>
-            </p>
-            <p>
-              <Link to="/admin/login" className="text-amber-200/70 underline-offset-2 hover:text-white hover:underline">
-                Admin login
-              </Link>
+              Built by <span className="font-semibold text-amber-100">Jon-Dzi</span>
             </p>
           </div>
         </div>
       </footer>
-      {location.pathname !== "/events" ? <EventAlertButton /> : null}
+      {location.pathname.replace(/\/+$/, "") !== "/events" ? <EventAlertButton /> : null}
     </div>
   );
 }

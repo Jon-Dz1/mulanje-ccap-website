@@ -51,6 +51,7 @@ export default function PrayerTestimonies() {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [recoveryToken, setRecoveryToken] = useState("");
+  const [showShareForm, setShowShareForm] = useState(false);
 
   useEffect(() => {
     try {
@@ -208,19 +209,34 @@ export default function PrayerTestimonies() {
   }
 
   return (
-    <section className="bg-slate-50 py-16">
+    <section className="bg-white py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 className="mb-3 text-center text-3xl text-slate-900">Answered Prayers</h2>
+        <p className="mb-2 text-center text-base font-semibold uppercase tracking-[0.14em] text-orange-800">Testimonies</p>
+        <h2 className="mb-3 text-center text-3xl text-slate-900">Answered prayers</h2>
         <p className="mx-auto mb-8 max-w-2xl text-center leading-relaxed text-slate-600">
           Share how prayer has encouraged you, and encourage someone else in the parish.
         </p>
 
-        <div className="mb-10 rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h3 className="mb-2 text-2xl text-slate-900">Share an Answered Prayer</h3>
-          <p className="mb-6 text-sm leading-relaxed text-slate-600">
-            Your testimony will be public as soon as you submit it. Share only what you are comfortable making public, and do not include another person's private details without their permission.
-          </p>
-          <form className="space-y-5" onSubmit={handleSubmit}>
+        <div className="mb-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowShareForm((current) => !current)}
+            aria-expanded={showShareForm}
+            aria-controls="share-testimony-form"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-orange-700 px-5 py-3 font-medium text-white transition-colors hover:bg-orange-800"
+          >
+            {showShareForm ? "Close testimony form" : "Share a testimony"}
+          </button>
+        </div>
+
+        {showShareForm ? (
+          <div id="share-testimony-form" className="mb-10 rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <p className="mb-2 text-center text-base font-semibold uppercase tracking-[0.14em] text-orange-800">Share</p>
+            <h3 className="mb-2 text-2xl text-slate-900">Share an answered prayer</h3>
+            <p className="mb-6 text-sm leading-relaxed text-slate-600">
+              Your testimony will be public as soon as you submit it. Share only what you are comfortable making public, and do not include another person's private details without their permission.
+            </p>
+            <form className="space-y-5" onSubmit={handleSubmit}>
             {submitMessage ? <p role="status" className="rounded-md border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">{submitMessage}</p> : null}
             {submitError ? <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{submitError}</p> : null}
             <div>
@@ -230,12 +246,12 @@ export default function PrayerTestimonies() {
             <div>
               <label htmlFor="testimony-message" className="mb-2 block text-sm font-medium text-slate-700">Your testimony</label>
               <textarea id="testimony-message" required minLength={12} maxLength={3000} rows={5} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Share what you would like the parish to know..." className="w-full resize-y rounded-md border border-slate-300 px-4 py-3 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-200" />
-              <p className="mt-1 text-right text-xs text-slate-500">{message.length}/3000</p>
+              <p className="mt-1 text-right text-sm text-slate-500">{message.length}/3000</p>
             </div>
             <div className="rounded-md bg-slate-50 p-4">
               <label htmlFor="testimony-consent" className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-700">
                 <input id="testimony-consent" type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 size-4 accent-orange-700" />
-                <span>I agree that this testimony and the name I provided may be shown publicly on the Mulanje CCAP website, where visitors can react and reply.</span>
+                <span>I agree that this testimony and the name I provided may be shown publicly on the Mulanje Mission CCAP website, where visitors can react and reply.</span>
               </label>
             </div>
             <p className="text-xs leading-relaxed text-slate-500">A private delete key is saved in this browser so you can remove your testimony later. Clearing this browser's site data will remove that access.</p>
@@ -246,10 +262,10 @@ export default function PrayerTestimonies() {
             {recoveryToken ? <p className="break-all rounded-md bg-amber-50 p-3 text-xs text-amber-900">Save this private delete key now: {recoveryToken}</p> : null}
           </form>
         </div>
+        ) : null}
 
         {feedError ? <p role="alert" className="mb-5 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{feedError}</p> : null}
         {loading ? <p className="py-8 text-center text-slate-600">Loading testimonies...</p> : null}
-        {!loading && testimonies.length === 0 ? <p className="rounded-lg border border-slate-200 bg-white px-6 py-8 text-center text-slate-600">No testimonies have been shared yet. You can be the first.</p> : null}
 
         <div className="space-y-5">
           {testimonies.map((testimony) => (

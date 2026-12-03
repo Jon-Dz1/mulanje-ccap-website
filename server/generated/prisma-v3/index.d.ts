@@ -24,6 +24,11 @@ export type Admin = $Result.DefaultSelection<Prisma.$AdminPayload>
  */
 export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
 /**
+ * Model AdminPasswordChangeChallenge
+ * 
+ */
+export type AdminPasswordChangeChallenge = $Result.DefaultSelection<Prisma.$AdminPasswordChangeChallengePayload>
+/**
  * Model SermonRecording
  * 
  */
@@ -78,6 +83,11 @@ export type MinistryRole = $Result.DefaultSelection<Prisma.$MinistryRolePayload>
  * 
  */
 export type Institution = $Result.DefaultSelection<Prisma.$InstitutionPayload>
+/**
+ * Model ProgrammePage
+ * 
+ */
+export type ProgrammePage = $Result.DefaultSelection<Prisma.$ProgrammePagePayload>
 /**
  * Model InstitutionLeadership
  * 
@@ -281,6 +291,16 @@ export class PrismaClient<
   get session(): Prisma.SessionDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.adminPasswordChangeChallenge`: Exposes CRUD operations for the **AdminPasswordChangeChallenge** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AdminPasswordChangeChallenges
+    * const adminPasswordChangeChallenges = await prisma.adminPasswordChangeChallenge.findMany()
+    * ```
+    */
+  get adminPasswordChangeChallenge(): Prisma.AdminPasswordChangeChallengeDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.sermonRecording`: Exposes CRUD operations for the **SermonRecording** model.
     * Example usage:
     * ```ts
@@ -389,6 +409,16 @@ export class PrismaClient<
     * ```
     */
   get institution(): Prisma.InstitutionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.programmePage`: Exposes CRUD operations for the **ProgrammePage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProgrammePages
+    * const programmePages = await prisma.programmePage.findMany()
+    * ```
+    */
+  get programmePage(): Prisma.ProgrammePageDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.institutionLeadership`: Exposes CRUD operations for the **InstitutionLeadership** model.
@@ -911,6 +941,7 @@ export namespace Prisma {
   export const ModelName: {
     Admin: 'Admin',
     Session: 'Session',
+    AdminPasswordChangeChallenge: 'AdminPasswordChangeChallenge',
     SermonRecording: 'SermonRecording',
     ChurchEvent: 'ChurchEvent',
     LeadershipPerson: 'LeadershipPerson',
@@ -922,6 +953,7 @@ export namespace Prisma {
     Ministry: 'Ministry',
     MinistryRole: 'MinistryRole',
     Institution: 'Institution',
+    ProgrammePage: 'ProgrammePage',
     InstitutionLeadership: 'InstitutionLeadership',
     GalleryFolder: 'GalleryFolder',
     GalleryItem: 'GalleryItem',
@@ -948,7 +980,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "admin" | "session" | "sermonRecording" | "churchEvent" | "leadershipPerson" | "siteSetting" | "prayerSubmission" | "prayerTestimony" | "prayerTestimonyReply" | "prayerTestimonyReaction" | "ministry" | "ministryRole" | "institution" | "institutionLeadership" | "galleryFolder" | "galleryItem" | "pageContent" | "contactSubmission" | "newsItem" | "announcement" | "auditLog"
+      modelProps: "admin" | "session" | "adminPasswordChangeChallenge" | "sermonRecording" | "churchEvent" | "leadershipPerson" | "siteSetting" | "prayerSubmission" | "prayerTestimony" | "prayerTestimonyReply" | "prayerTestimonyReaction" | "ministry" | "ministryRole" | "institution" | "programmePage" | "institutionLeadership" | "galleryFolder" | "galleryItem" | "pageContent" | "contactSubmission" | "newsItem" | "announcement" | "auditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1097,6 +1129,80 @@ export namespace Prisma {
           count: {
             args: Prisma.SessionCountArgs<ExtArgs>
             result: $Utils.Optional<SessionCountAggregateOutputType> | number
+          }
+        }
+      }
+      AdminPasswordChangeChallenge: {
+        payload: Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>
+        fields: Prisma.AdminPasswordChangeChallengeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AdminPasswordChangeChallengeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AdminPasswordChangeChallengeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>
+          }
+          findFirst: {
+            args: Prisma.AdminPasswordChangeChallengeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AdminPasswordChangeChallengeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>
+          }
+          findMany: {
+            args: Prisma.AdminPasswordChangeChallengeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>[]
+          }
+          create: {
+            args: Prisma.AdminPasswordChangeChallengeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>
+          }
+          createMany: {
+            args: Prisma.AdminPasswordChangeChallengeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AdminPasswordChangeChallengeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>[]
+          }
+          delete: {
+            args: Prisma.AdminPasswordChangeChallengeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>
+          }
+          update: {
+            args: Prisma.AdminPasswordChangeChallengeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>
+          }
+          deleteMany: {
+            args: Prisma.AdminPasswordChangeChallengeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AdminPasswordChangeChallengeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AdminPasswordChangeChallengeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>[]
+          }
+          upsert: {
+            args: Prisma.AdminPasswordChangeChallengeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPasswordChangeChallengePayload>
+          }
+          aggregate: {
+            args: Prisma.AdminPasswordChangeChallengeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAdminPasswordChangeChallenge>
+          }
+          groupBy: {
+            args: Prisma.AdminPasswordChangeChallengeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AdminPasswordChangeChallengeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AdminPasswordChangeChallengeCountArgs<ExtArgs>
+            result: $Utils.Optional<AdminPasswordChangeChallengeCountAggregateOutputType> | number
           }
         }
       }
@@ -1914,6 +2020,80 @@ export namespace Prisma {
           }
         }
       }
+      ProgrammePage: {
+        payload: Prisma.$ProgrammePagePayload<ExtArgs>
+        fields: Prisma.ProgrammePageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProgrammePageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProgrammePageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>
+          }
+          findFirst: {
+            args: Prisma.ProgrammePageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProgrammePageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>
+          }
+          findMany: {
+            args: Prisma.ProgrammePageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>[]
+          }
+          create: {
+            args: Prisma.ProgrammePageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>
+          }
+          createMany: {
+            args: Prisma.ProgrammePageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProgrammePageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>[]
+          }
+          delete: {
+            args: Prisma.ProgrammePageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>
+          }
+          update: {
+            args: Prisma.ProgrammePageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>
+          }
+          deleteMany: {
+            args: Prisma.ProgrammePageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProgrammePageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProgrammePageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>[]
+          }
+          upsert: {
+            args: Prisma.ProgrammePageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProgrammePagePayload>
+          }
+          aggregate: {
+            args: Prisma.ProgrammePageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProgrammePage>
+          }
+          groupBy: {
+            args: Prisma.ProgrammePageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProgrammePageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProgrammePageCountArgs<ExtArgs>
+            result: $Utils.Optional<ProgrammePageCountAggregateOutputType> | number
+          }
+        }
+      }
       InstitutionLeadership: {
         payload: Prisma.$InstitutionLeadershipPayload<ExtArgs>
         fields: Prisma.InstitutionLeadershipFieldRefs
@@ -2592,6 +2772,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     admin?: AdminOmit
     session?: SessionOmit
+    adminPasswordChangeChallenge?: AdminPasswordChangeChallengeOmit
     sermonRecording?: SermonRecordingOmit
     churchEvent?: ChurchEventOmit
     leadershipPerson?: LeadershipPersonOmit
@@ -2603,6 +2784,7 @@ export namespace Prisma {
     ministry?: MinistryOmit
     ministryRole?: MinistryRoleOmit
     institution?: InstitutionOmit
+    programmePage?: ProgrammePageOmit
     institutionLeadership?: InstitutionLeadershipOmit
     galleryFolder?: GalleryFolderOmit
     galleryItem?: GalleryItemOmit
@@ -2883,6 +3065,7 @@ export namespace Prisma {
     email: string | null
     displayName: string | null
     passwordHash: string | null
+    isPastoralTeam: boolean | null
     role: $Enums.Role | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2893,6 +3076,7 @@ export namespace Prisma {
     email: string | null
     displayName: string | null
     passwordHash: string | null
+    isPastoralTeam: boolean | null
     role: $Enums.Role | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2903,6 +3087,7 @@ export namespace Prisma {
     email: number
     displayName: number
     passwordHash: number
+    isPastoralTeam: number
     role: number
     createdAt: number
     updatedAt: number
@@ -2915,6 +3100,7 @@ export namespace Prisma {
     email?: true
     displayName?: true
     passwordHash?: true
+    isPastoralTeam?: true
     role?: true
     createdAt?: true
     updatedAt?: true
@@ -2925,6 +3111,7 @@ export namespace Prisma {
     email?: true
     displayName?: true
     passwordHash?: true
+    isPastoralTeam?: true
     role?: true
     createdAt?: true
     updatedAt?: true
@@ -2935,6 +3122,7 @@ export namespace Prisma {
     email?: true
     displayName?: true
     passwordHash?: true
+    isPastoralTeam?: true
     role?: true
     createdAt?: true
     updatedAt?: true
@@ -3018,6 +3206,7 @@ export namespace Prisma {
     email: string
     displayName: string
     passwordHash: string
+    isPastoralTeam: boolean
     role: $Enums.Role
     createdAt: Date
     updatedAt: Date
@@ -3045,10 +3234,12 @@ export namespace Prisma {
     email?: boolean
     displayName?: boolean
     passwordHash?: boolean
+    isPastoralTeam?: boolean
     role?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     sessions?: boolean | Admin$sessionsArgs<ExtArgs>
+    passwordChangeChallenge?: boolean | Admin$passwordChangeChallengeArgs<ExtArgs>
     _count?: boolean | AdminCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["admin"]>
 
@@ -3057,6 +3248,7 @@ export namespace Prisma {
     email?: boolean
     displayName?: boolean
     passwordHash?: boolean
+    isPastoralTeam?: boolean
     role?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3067,6 +3259,7 @@ export namespace Prisma {
     email?: boolean
     displayName?: boolean
     passwordHash?: boolean
+    isPastoralTeam?: boolean
     role?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3077,14 +3270,16 @@ export namespace Prisma {
     email?: boolean
     displayName?: boolean
     passwordHash?: boolean
+    isPastoralTeam?: boolean
     role?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "displayName" | "passwordHash" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["admin"]>
+  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "displayName" | "passwordHash" | "isPastoralTeam" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["admin"]>
   export type AdminInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sessions?: boolean | Admin$sessionsArgs<ExtArgs>
+    passwordChangeChallenge?: boolean | Admin$passwordChangeChallengeArgs<ExtArgs>
     _count?: boolean | AdminCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AdminIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3094,12 +3289,14 @@ export namespace Prisma {
     name: "Admin"
     objects: {
       sessions: Prisma.$SessionPayload<ExtArgs>[]
+      passwordChangeChallenge: Prisma.$AdminPasswordChangeChallengePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       email: string
       displayName: string
       passwordHash: string
+      isPastoralTeam: boolean
       role: $Enums.Role
       createdAt: Date
       updatedAt: Date
@@ -3498,6 +3695,7 @@ export namespace Prisma {
   export interface Prisma__AdminClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     sessions<T extends Admin$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, Admin$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    passwordChangeChallenge<T extends Admin$passwordChangeChallengeArgs<ExtArgs> = {}>(args?: Subset<T, Admin$passwordChangeChallengeArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3531,6 +3729,7 @@ export namespace Prisma {
     readonly email: FieldRef<"Admin", 'String'>
     readonly displayName: FieldRef<"Admin", 'String'>
     readonly passwordHash: FieldRef<"Admin", 'String'>
+    readonly isPastoralTeam: FieldRef<"Admin", 'Boolean'>
     readonly role: FieldRef<"Admin", 'Role'>
     readonly createdAt: FieldRef<"Admin", 'DateTime'>
     readonly updatedAt: FieldRef<"Admin", 'DateTime'>
@@ -3941,6 +4140,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
+  }
+
+  /**
+   * Admin.passwordChangeChallenge
+   */
+  export type Admin$passwordChangeChallengeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    where?: AdminPasswordChangeChallengeWhereInput
   }
 
   /**
@@ -5045,6 +5263,1109 @@ export namespace Prisma {
 
 
   /**
+   * Model AdminPasswordChangeChallenge
+   */
+
+  export type AggregateAdminPasswordChangeChallenge = {
+    _count: AdminPasswordChangeChallengeCountAggregateOutputType | null
+    _avg: AdminPasswordChangeChallengeAvgAggregateOutputType | null
+    _sum: AdminPasswordChangeChallengeSumAggregateOutputType | null
+    _min: AdminPasswordChangeChallengeMinAggregateOutputType | null
+    _max: AdminPasswordChangeChallengeMaxAggregateOutputType | null
+  }
+
+  export type AdminPasswordChangeChallengeAvgAggregateOutputType = {
+    failedAttempts: number | null
+  }
+
+  export type AdminPasswordChangeChallengeSumAggregateOutputType = {
+    failedAttempts: number | null
+  }
+
+  export type AdminPasswordChangeChallengeMinAggregateOutputType = {
+    adminId: string | null
+    codeHash: string | null
+    newPasswordHash: string | null
+    failedAttempts: number | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type AdminPasswordChangeChallengeMaxAggregateOutputType = {
+    adminId: string | null
+    codeHash: string | null
+    newPasswordHash: string | null
+    failedAttempts: number | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type AdminPasswordChangeChallengeCountAggregateOutputType = {
+    adminId: number
+    codeHash: number
+    newPasswordHash: number
+    failedAttempts: number
+    expiresAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AdminPasswordChangeChallengeAvgAggregateInputType = {
+    failedAttempts?: true
+  }
+
+  export type AdminPasswordChangeChallengeSumAggregateInputType = {
+    failedAttempts?: true
+  }
+
+  export type AdminPasswordChangeChallengeMinAggregateInputType = {
+    adminId?: true
+    codeHash?: true
+    newPasswordHash?: true
+    failedAttempts?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type AdminPasswordChangeChallengeMaxAggregateInputType = {
+    adminId?: true
+    codeHash?: true
+    newPasswordHash?: true
+    failedAttempts?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type AdminPasswordChangeChallengeCountAggregateInputType = {
+    adminId?: true
+    codeHash?: true
+    newPasswordHash?: true
+    failedAttempts?: true
+    expiresAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AdminPasswordChangeChallengeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AdminPasswordChangeChallenge to aggregate.
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminPasswordChangeChallenges to fetch.
+     */
+    orderBy?: AdminPasswordChangeChallengeOrderByWithRelationInput | AdminPasswordChangeChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AdminPasswordChangeChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminPasswordChangeChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminPasswordChangeChallenges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AdminPasswordChangeChallenges
+    **/
+    _count?: true | AdminPasswordChangeChallengeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AdminPasswordChangeChallengeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AdminPasswordChangeChallengeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AdminPasswordChangeChallengeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AdminPasswordChangeChallengeMaxAggregateInputType
+  }
+
+  export type GetAdminPasswordChangeChallengeAggregateType<T extends AdminPasswordChangeChallengeAggregateArgs> = {
+        [P in keyof T & keyof AggregateAdminPasswordChangeChallenge]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAdminPasswordChangeChallenge[P]>
+      : GetScalarType<T[P], AggregateAdminPasswordChangeChallenge[P]>
+  }
+
+
+
+
+  export type AdminPasswordChangeChallengeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminPasswordChangeChallengeWhereInput
+    orderBy?: AdminPasswordChangeChallengeOrderByWithAggregationInput | AdminPasswordChangeChallengeOrderByWithAggregationInput[]
+    by: AdminPasswordChangeChallengeScalarFieldEnum[] | AdminPasswordChangeChallengeScalarFieldEnum
+    having?: AdminPasswordChangeChallengeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AdminPasswordChangeChallengeCountAggregateInputType | true
+    _avg?: AdminPasswordChangeChallengeAvgAggregateInputType
+    _sum?: AdminPasswordChangeChallengeSumAggregateInputType
+    _min?: AdminPasswordChangeChallengeMinAggregateInputType
+    _max?: AdminPasswordChangeChallengeMaxAggregateInputType
+  }
+
+  export type AdminPasswordChangeChallengeGroupByOutputType = {
+    adminId: string
+    codeHash: string
+    newPasswordHash: string
+    failedAttempts: number
+    expiresAt: Date
+    createdAt: Date
+    _count: AdminPasswordChangeChallengeCountAggregateOutputType | null
+    _avg: AdminPasswordChangeChallengeAvgAggregateOutputType | null
+    _sum: AdminPasswordChangeChallengeSumAggregateOutputType | null
+    _min: AdminPasswordChangeChallengeMinAggregateOutputType | null
+    _max: AdminPasswordChangeChallengeMaxAggregateOutputType | null
+  }
+
+  type GetAdminPasswordChangeChallengeGroupByPayload<T extends AdminPasswordChangeChallengeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AdminPasswordChangeChallengeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AdminPasswordChangeChallengeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AdminPasswordChangeChallengeGroupByOutputType[P]>
+            : GetScalarType<T[P], AdminPasswordChangeChallengeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AdminPasswordChangeChallengeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    adminId?: boolean
+    codeHash?: boolean
+    newPasswordHash?: boolean
+    failedAttempts?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | AdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["adminPasswordChangeChallenge"]>
+
+  export type AdminPasswordChangeChallengeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    adminId?: boolean
+    codeHash?: boolean
+    newPasswordHash?: boolean
+    failedAttempts?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | AdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["adminPasswordChangeChallenge"]>
+
+  export type AdminPasswordChangeChallengeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    adminId?: boolean
+    codeHash?: boolean
+    newPasswordHash?: boolean
+    failedAttempts?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | AdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["adminPasswordChangeChallenge"]>
+
+  export type AdminPasswordChangeChallengeSelectScalar = {
+    adminId?: boolean
+    codeHash?: boolean
+    newPasswordHash?: boolean
+    failedAttempts?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type AdminPasswordChangeChallengeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"adminId" | "codeHash" | "newPasswordHash" | "failedAttempts" | "expiresAt" | "createdAt", ExtArgs["result"]["adminPasswordChangeChallenge"]>
+  export type AdminPasswordChangeChallengeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminDefaultArgs<ExtArgs>
+  }
+  export type AdminPasswordChangeChallengeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminDefaultArgs<ExtArgs>
+  }
+  export type AdminPasswordChangeChallengeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminDefaultArgs<ExtArgs>
+  }
+
+  export type $AdminPasswordChangeChallengePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AdminPasswordChangeChallenge"
+    objects: {
+      admin: Prisma.$AdminPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      adminId: string
+      codeHash: string
+      newPasswordHash: string
+      failedAttempts: number
+      expiresAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["adminPasswordChangeChallenge"]>
+    composites: {}
+  }
+
+  type AdminPasswordChangeChallengeGetPayload<S extends boolean | null | undefined | AdminPasswordChangeChallengeDefaultArgs> = $Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload, S>
+
+  type AdminPasswordChangeChallengeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AdminPasswordChangeChallengeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AdminPasswordChangeChallengeCountAggregateInputType | true
+    }
+
+  export interface AdminPasswordChangeChallengeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AdminPasswordChangeChallenge'], meta: { name: 'AdminPasswordChangeChallenge' } }
+    /**
+     * Find zero or one AdminPasswordChangeChallenge that matches the filter.
+     * @param {AdminPasswordChangeChallengeFindUniqueArgs} args - Arguments to find a AdminPasswordChangeChallenge
+     * @example
+     * // Get one AdminPasswordChangeChallenge
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AdminPasswordChangeChallengeFindUniqueArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeFindUniqueArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AdminPasswordChangeChallenge that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AdminPasswordChangeChallengeFindUniqueOrThrowArgs} args - Arguments to find a AdminPasswordChangeChallenge
+     * @example
+     * // Get one AdminPasswordChangeChallenge
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AdminPasswordChangeChallengeFindUniqueOrThrowArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AdminPasswordChangeChallenge that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeFindFirstArgs} args - Arguments to find a AdminPasswordChangeChallenge
+     * @example
+     * // Get one AdminPasswordChangeChallenge
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AdminPasswordChangeChallengeFindFirstArgs>(args?: SelectSubset<T, AdminPasswordChangeChallengeFindFirstArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AdminPasswordChangeChallenge that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeFindFirstOrThrowArgs} args - Arguments to find a AdminPasswordChangeChallenge
+     * @example
+     * // Get one AdminPasswordChangeChallenge
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AdminPasswordChangeChallengeFindFirstOrThrowArgs>(args?: SelectSubset<T, AdminPasswordChangeChallengeFindFirstOrThrowArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AdminPasswordChangeChallenges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AdminPasswordChangeChallenges
+     * const adminPasswordChangeChallenges = await prisma.adminPasswordChangeChallenge.findMany()
+     * 
+     * // Get first 10 AdminPasswordChangeChallenges
+     * const adminPasswordChangeChallenges = await prisma.adminPasswordChangeChallenge.findMany({ take: 10 })
+     * 
+     * // Only select the `adminId`
+     * const adminPasswordChangeChallengeWithAdminIdOnly = await prisma.adminPasswordChangeChallenge.findMany({ select: { adminId: true } })
+     * 
+     */
+    findMany<T extends AdminPasswordChangeChallengeFindManyArgs>(args?: SelectSubset<T, AdminPasswordChangeChallengeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AdminPasswordChangeChallenge.
+     * @param {AdminPasswordChangeChallengeCreateArgs} args - Arguments to create a AdminPasswordChangeChallenge.
+     * @example
+     * // Create one AdminPasswordChangeChallenge
+     * const AdminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.create({
+     *   data: {
+     *     // ... data to create a AdminPasswordChangeChallenge
+     *   }
+     * })
+     * 
+     */
+    create<T extends AdminPasswordChangeChallengeCreateArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeCreateArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AdminPasswordChangeChallenges.
+     * @param {AdminPasswordChangeChallengeCreateManyArgs} args - Arguments to create many AdminPasswordChangeChallenges.
+     * @example
+     * // Create many AdminPasswordChangeChallenges
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AdminPasswordChangeChallengeCreateManyArgs>(args?: SelectSubset<T, AdminPasswordChangeChallengeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AdminPasswordChangeChallenges and returns the data saved in the database.
+     * @param {AdminPasswordChangeChallengeCreateManyAndReturnArgs} args - Arguments to create many AdminPasswordChangeChallenges.
+     * @example
+     * // Create many AdminPasswordChangeChallenges
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AdminPasswordChangeChallenges and only return the `adminId`
+     * const adminPasswordChangeChallengeWithAdminIdOnly = await prisma.adminPasswordChangeChallenge.createManyAndReturn({
+     *   select: { adminId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AdminPasswordChangeChallengeCreateManyAndReturnArgs>(args?: SelectSubset<T, AdminPasswordChangeChallengeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AdminPasswordChangeChallenge.
+     * @param {AdminPasswordChangeChallengeDeleteArgs} args - Arguments to delete one AdminPasswordChangeChallenge.
+     * @example
+     * // Delete one AdminPasswordChangeChallenge
+     * const AdminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.delete({
+     *   where: {
+     *     // ... filter to delete one AdminPasswordChangeChallenge
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AdminPasswordChangeChallengeDeleteArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeDeleteArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AdminPasswordChangeChallenge.
+     * @param {AdminPasswordChangeChallengeUpdateArgs} args - Arguments to update one AdminPasswordChangeChallenge.
+     * @example
+     * // Update one AdminPasswordChangeChallenge
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AdminPasswordChangeChallengeUpdateArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeUpdateArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AdminPasswordChangeChallenges.
+     * @param {AdminPasswordChangeChallengeDeleteManyArgs} args - Arguments to filter AdminPasswordChangeChallenges to delete.
+     * @example
+     * // Delete a few AdminPasswordChangeChallenges
+     * const { count } = await prisma.adminPasswordChangeChallenge.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AdminPasswordChangeChallengeDeleteManyArgs>(args?: SelectSubset<T, AdminPasswordChangeChallengeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AdminPasswordChangeChallenges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AdminPasswordChangeChallenges
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AdminPasswordChangeChallengeUpdateManyArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AdminPasswordChangeChallenges and returns the data updated in the database.
+     * @param {AdminPasswordChangeChallengeUpdateManyAndReturnArgs} args - Arguments to update many AdminPasswordChangeChallenges.
+     * @example
+     * // Update many AdminPasswordChangeChallenges
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AdminPasswordChangeChallenges and only return the `adminId`
+     * const adminPasswordChangeChallengeWithAdminIdOnly = await prisma.adminPasswordChangeChallenge.updateManyAndReturn({
+     *   select: { adminId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AdminPasswordChangeChallengeUpdateManyAndReturnArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AdminPasswordChangeChallenge.
+     * @param {AdminPasswordChangeChallengeUpsertArgs} args - Arguments to update or create a AdminPasswordChangeChallenge.
+     * @example
+     * // Update or create a AdminPasswordChangeChallenge
+     * const adminPasswordChangeChallenge = await prisma.adminPasswordChangeChallenge.upsert({
+     *   create: {
+     *     // ... data to create a AdminPasswordChangeChallenge
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AdminPasswordChangeChallenge we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AdminPasswordChangeChallengeUpsertArgs>(args: SelectSubset<T, AdminPasswordChangeChallengeUpsertArgs<ExtArgs>>): Prisma__AdminPasswordChangeChallengeClient<$Result.GetResult<Prisma.$AdminPasswordChangeChallengePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AdminPasswordChangeChallenges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeCountArgs} args - Arguments to filter AdminPasswordChangeChallenges to count.
+     * @example
+     * // Count the number of AdminPasswordChangeChallenges
+     * const count = await prisma.adminPasswordChangeChallenge.count({
+     *   where: {
+     *     // ... the filter for the AdminPasswordChangeChallenges we want to count
+     *   }
+     * })
+    **/
+    count<T extends AdminPasswordChangeChallengeCountArgs>(
+      args?: Subset<T, AdminPasswordChangeChallengeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AdminPasswordChangeChallengeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AdminPasswordChangeChallenge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AdminPasswordChangeChallengeAggregateArgs>(args: Subset<T, AdminPasswordChangeChallengeAggregateArgs>): Prisma.PrismaPromise<GetAdminPasswordChangeChallengeAggregateType<T>>
+
+    /**
+     * Group by AdminPasswordChangeChallenge.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminPasswordChangeChallengeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AdminPasswordChangeChallengeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AdminPasswordChangeChallengeGroupByArgs['orderBy'] }
+        : { orderBy?: AdminPasswordChangeChallengeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AdminPasswordChangeChallengeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAdminPasswordChangeChallengeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AdminPasswordChangeChallenge model
+   */
+  readonly fields: AdminPasswordChangeChallengeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AdminPasswordChangeChallenge.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AdminPasswordChangeChallengeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin<T extends AdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AdminDefaultArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AdminPasswordChangeChallenge model
+   */
+  interface AdminPasswordChangeChallengeFieldRefs {
+    readonly adminId: FieldRef<"AdminPasswordChangeChallenge", 'String'>
+    readonly codeHash: FieldRef<"AdminPasswordChangeChallenge", 'String'>
+    readonly newPasswordHash: FieldRef<"AdminPasswordChangeChallenge", 'String'>
+    readonly failedAttempts: FieldRef<"AdminPasswordChangeChallenge", 'Int'>
+    readonly expiresAt: FieldRef<"AdminPasswordChangeChallenge", 'DateTime'>
+    readonly createdAt: FieldRef<"AdminPasswordChangeChallenge", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AdminPasswordChangeChallenge findUnique
+   */
+  export type AdminPasswordChangeChallengeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminPasswordChangeChallenge to fetch.
+     */
+    where: AdminPasswordChangeChallengeWhereUniqueInput
+  }
+
+  /**
+   * AdminPasswordChangeChallenge findUniqueOrThrow
+   */
+  export type AdminPasswordChangeChallengeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminPasswordChangeChallenge to fetch.
+     */
+    where: AdminPasswordChangeChallengeWhereUniqueInput
+  }
+
+  /**
+   * AdminPasswordChangeChallenge findFirst
+   */
+  export type AdminPasswordChangeChallengeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminPasswordChangeChallenge to fetch.
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminPasswordChangeChallenges to fetch.
+     */
+    orderBy?: AdminPasswordChangeChallengeOrderByWithRelationInput | AdminPasswordChangeChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AdminPasswordChangeChallenges.
+     */
+    cursor?: AdminPasswordChangeChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminPasswordChangeChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminPasswordChangeChallenges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AdminPasswordChangeChallenges.
+     */
+    distinct?: AdminPasswordChangeChallengeScalarFieldEnum | AdminPasswordChangeChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * AdminPasswordChangeChallenge findFirstOrThrow
+   */
+  export type AdminPasswordChangeChallengeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminPasswordChangeChallenge to fetch.
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminPasswordChangeChallenges to fetch.
+     */
+    orderBy?: AdminPasswordChangeChallengeOrderByWithRelationInput | AdminPasswordChangeChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AdminPasswordChangeChallenges.
+     */
+    cursor?: AdminPasswordChangeChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminPasswordChangeChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminPasswordChangeChallenges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AdminPasswordChangeChallenges.
+     */
+    distinct?: AdminPasswordChangeChallengeScalarFieldEnum | AdminPasswordChangeChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * AdminPasswordChangeChallenge findMany
+   */
+  export type AdminPasswordChangeChallengeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * Filter, which AdminPasswordChangeChallenges to fetch.
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AdminPasswordChangeChallenges to fetch.
+     */
+    orderBy?: AdminPasswordChangeChallengeOrderByWithRelationInput | AdminPasswordChangeChallengeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AdminPasswordChangeChallenges.
+     */
+    cursor?: AdminPasswordChangeChallengeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AdminPasswordChangeChallenges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AdminPasswordChangeChallenges.
+     */
+    skip?: number
+    distinct?: AdminPasswordChangeChallengeScalarFieldEnum | AdminPasswordChangeChallengeScalarFieldEnum[]
+  }
+
+  /**
+   * AdminPasswordChangeChallenge create
+   */
+  export type AdminPasswordChangeChallengeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AdminPasswordChangeChallenge.
+     */
+    data: XOR<AdminPasswordChangeChallengeCreateInput, AdminPasswordChangeChallengeUncheckedCreateInput>
+  }
+
+  /**
+   * AdminPasswordChangeChallenge createMany
+   */
+  export type AdminPasswordChangeChallengeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AdminPasswordChangeChallenges.
+     */
+    data: AdminPasswordChangeChallengeCreateManyInput | AdminPasswordChangeChallengeCreateManyInput[]
+  }
+
+  /**
+   * AdminPasswordChangeChallenge createManyAndReturn
+   */
+  export type AdminPasswordChangeChallengeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * The data used to create many AdminPasswordChangeChallenges.
+     */
+    data: AdminPasswordChangeChallengeCreateManyInput | AdminPasswordChangeChallengeCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AdminPasswordChangeChallenge update
+   */
+  export type AdminPasswordChangeChallengeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AdminPasswordChangeChallenge.
+     */
+    data: XOR<AdminPasswordChangeChallengeUpdateInput, AdminPasswordChangeChallengeUncheckedUpdateInput>
+    /**
+     * Choose, which AdminPasswordChangeChallenge to update.
+     */
+    where: AdminPasswordChangeChallengeWhereUniqueInput
+  }
+
+  /**
+   * AdminPasswordChangeChallenge updateMany
+   */
+  export type AdminPasswordChangeChallengeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AdminPasswordChangeChallenges.
+     */
+    data: XOR<AdminPasswordChangeChallengeUpdateManyMutationInput, AdminPasswordChangeChallengeUncheckedUpdateManyInput>
+    /**
+     * Filter which AdminPasswordChangeChallenges to update
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * Limit how many AdminPasswordChangeChallenges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AdminPasswordChangeChallenge updateManyAndReturn
+   */
+  export type AdminPasswordChangeChallengeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * The data used to update AdminPasswordChangeChallenges.
+     */
+    data: XOR<AdminPasswordChangeChallengeUpdateManyMutationInput, AdminPasswordChangeChallengeUncheckedUpdateManyInput>
+    /**
+     * Filter which AdminPasswordChangeChallenges to update
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * Limit how many AdminPasswordChangeChallenges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AdminPasswordChangeChallenge upsert
+   */
+  export type AdminPasswordChangeChallengeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AdminPasswordChangeChallenge to update in case it exists.
+     */
+    where: AdminPasswordChangeChallengeWhereUniqueInput
+    /**
+     * In case the AdminPasswordChangeChallenge found by the `where` argument doesn't exist, create a new AdminPasswordChangeChallenge with this data.
+     */
+    create: XOR<AdminPasswordChangeChallengeCreateInput, AdminPasswordChangeChallengeUncheckedCreateInput>
+    /**
+     * In case the AdminPasswordChangeChallenge was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AdminPasswordChangeChallengeUpdateInput, AdminPasswordChangeChallengeUncheckedUpdateInput>
+  }
+
+  /**
+   * AdminPasswordChangeChallenge delete
+   */
+  export type AdminPasswordChangeChallengeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+    /**
+     * Filter which AdminPasswordChangeChallenge to delete.
+     */
+    where: AdminPasswordChangeChallengeWhereUniqueInput
+  }
+
+  /**
+   * AdminPasswordChangeChallenge deleteMany
+   */
+  export type AdminPasswordChangeChallengeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AdminPasswordChangeChallenges to delete
+     */
+    where?: AdminPasswordChangeChallengeWhereInput
+    /**
+     * Limit how many AdminPasswordChangeChallenges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AdminPasswordChangeChallenge without action
+   */
+  export type AdminPasswordChangeChallengeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminPasswordChangeChallenge
+     */
+    select?: AdminPasswordChangeChallengeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminPasswordChangeChallenge
+     */
+    omit?: AdminPasswordChangeChallengeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminPasswordChangeChallengeInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model SermonRecording
    */
 
@@ -5071,6 +6392,8 @@ export namespace Prisma {
     dateLabel: string | null
     series: string | null
     description: string | null
+    sermonNotes: string | null
+    coverImageUrl: string | null
     postedBy: string | null
     audioUrl: string | null
     mediaType: string | null
@@ -5095,6 +6418,8 @@ export namespace Prisma {
     dateLabel: string | null
     series: string | null
     description: string | null
+    sermonNotes: string | null
+    coverImageUrl: string | null
     postedBy: string | null
     audioUrl: string | null
     mediaType: string | null
@@ -5119,6 +6444,8 @@ export namespace Prisma {
     dateLabel: number
     series: number
     description: number
+    sermonNotes: number
+    coverImageUrl: number
     postedBy: number
     audioUrl: number
     mediaType: number
@@ -5153,6 +6480,8 @@ export namespace Prisma {
     dateLabel?: true
     series?: true
     description?: true
+    sermonNotes?: true
+    coverImageUrl?: true
     postedBy?: true
     audioUrl?: true
     mediaType?: true
@@ -5177,6 +6506,8 @@ export namespace Prisma {
     dateLabel?: true
     series?: true
     description?: true
+    sermonNotes?: true
+    coverImageUrl?: true
     postedBy?: true
     audioUrl?: true
     mediaType?: true
@@ -5201,6 +6532,8 @@ export namespace Prisma {
     dateLabel?: true
     series?: true
     description?: true
+    sermonNotes?: true
+    coverImageUrl?: true
     postedBy?: true
     audioUrl?: true
     mediaType?: true
@@ -5312,6 +6645,8 @@ export namespace Prisma {
     dateLabel: string
     series: string
     description: string
+    sermonNotes: string
+    coverImageUrl: string
     postedBy: string
     audioUrl: string
     mediaType: string
@@ -5355,6 +6690,8 @@ export namespace Prisma {
     dateLabel?: boolean
     series?: boolean
     description?: boolean
+    sermonNotes?: boolean
+    coverImageUrl?: boolean
     postedBy?: boolean
     audioUrl?: boolean
     mediaType?: boolean
@@ -5379,6 +6716,8 @@ export namespace Prisma {
     dateLabel?: boolean
     series?: boolean
     description?: boolean
+    sermonNotes?: boolean
+    coverImageUrl?: boolean
     postedBy?: boolean
     audioUrl?: boolean
     mediaType?: boolean
@@ -5403,6 +6742,8 @@ export namespace Prisma {
     dateLabel?: boolean
     series?: boolean
     description?: boolean
+    sermonNotes?: boolean
+    coverImageUrl?: boolean
     postedBy?: boolean
     audioUrl?: boolean
     mediaType?: boolean
@@ -5427,6 +6768,8 @@ export namespace Prisma {
     dateLabel?: boolean
     series?: boolean
     description?: boolean
+    sermonNotes?: boolean
+    coverImageUrl?: boolean
     postedBy?: boolean
     audioUrl?: boolean
     mediaType?: boolean
@@ -5444,7 +6787,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type SermonRecordingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "preacher" | "dateLabel" | "series" | "description" | "postedBy" | "audioUrl" | "mediaType" | "videoKind" | "videoSourceUrl" | "video480pUrl" | "video720pUrl" | "video1080pUrl" | "videoSizeBytes" | "fileSizeLabel" | "durationLabel" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["sermonRecording"]>
+  export type SermonRecordingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "preacher" | "dateLabel" | "series" | "description" | "sermonNotes" | "coverImageUrl" | "postedBy" | "audioUrl" | "mediaType" | "videoKind" | "videoSourceUrl" | "video480pUrl" | "video720pUrl" | "video1080pUrl" | "videoSizeBytes" | "fileSizeLabel" | "durationLabel" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["sermonRecording"]>
 
   export type $SermonRecordingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SermonRecording"
@@ -5456,6 +6799,8 @@ export namespace Prisma {
       dateLabel: string
       series: string
       description: string
+      sermonNotes: string
+      coverImageUrl: string
       postedBy: string
       audioUrl: string
       mediaType: string
@@ -5900,6 +7245,8 @@ export namespace Prisma {
     readonly dateLabel: FieldRef<"SermonRecording", 'String'>
     readonly series: FieldRef<"SermonRecording", 'String'>
     readonly description: FieldRef<"SermonRecording", 'String'>
+    readonly sermonNotes: FieldRef<"SermonRecording", 'String'>
+    readonly coverImageUrl: FieldRef<"SermonRecording", 'String'>
     readonly postedBy: FieldRef<"SermonRecording", 'String'>
     readonly audioUrl: FieldRef<"SermonRecording", 'String'>
     readonly mediaType: FieldRef<"SermonRecording", 'String'>
@@ -6307,6 +7654,7 @@ export namespace Prisma {
     location: string | null
     description: string | null
     category: string | null
+    imageUrl: string | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -6321,6 +7669,7 @@ export namespace Prisma {
     location: string | null
     description: string | null
     category: string | null
+    imageUrl: string | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -6335,6 +7684,7 @@ export namespace Prisma {
     location: number
     description: number
     category: number
+    imageUrl: number
     published: number
     sortOrder: number
     createdAt: number
@@ -6359,6 +7709,7 @@ export namespace Prisma {
     location?: true
     description?: true
     category?: true
+    imageUrl?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -6373,6 +7724,7 @@ export namespace Prisma {
     location?: true
     description?: true
     category?: true
+    imageUrl?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -6387,6 +7739,7 @@ export namespace Prisma {
     location?: true
     description?: true
     category?: true
+    imageUrl?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -6488,6 +7841,7 @@ export namespace Prisma {
     location: string
     description: string
     category: string
+    imageUrl: string
     published: boolean
     sortOrder: number
     createdAt: Date
@@ -6521,6 +7875,7 @@ export namespace Prisma {
     location?: boolean
     description?: boolean
     category?: boolean
+    imageUrl?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -6535,6 +7890,7 @@ export namespace Prisma {
     location?: boolean
     description?: boolean
     category?: boolean
+    imageUrl?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -6549,6 +7905,7 @@ export namespace Prisma {
     location?: boolean
     description?: boolean
     category?: boolean
+    imageUrl?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -6563,13 +7920,14 @@ export namespace Prisma {
     location?: boolean
     description?: boolean
     category?: boolean
+    imageUrl?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ChurchEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "date" | "time" | "location" | "description" | "category" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["churchEvent"]>
+  export type ChurchEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "date" | "time" | "location" | "description" | "category" | "imageUrl" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["churchEvent"]>
 
   export type $ChurchEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ChurchEvent"
@@ -6582,6 +7940,7 @@ export namespace Prisma {
       location: string
       description: string
       category: string
+      imageUrl: string
       published: boolean
       sortOrder: number
       createdAt: Date
@@ -7016,6 +8375,7 @@ export namespace Prisma {
     readonly location: FieldRef<"ChurchEvent", 'String'>
     readonly description: FieldRef<"ChurchEvent", 'String'>
     readonly category: FieldRef<"ChurchEvent", 'String'>
+    readonly imageUrl: FieldRef<"ChurchEvent", 'String'>
     readonly published: FieldRef<"ChurchEvent", 'Boolean'>
     readonly sortOrder: FieldRef<"ChurchEvent", 'Int'>
     readonly createdAt: FieldRef<"ChurchEvent", 'DateTime'>
@@ -7414,6 +8774,7 @@ export namespace Prisma {
     bio: string | null
     contactEmail: string | null
     contactPhone: string | null
+    showContactDetails: boolean | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -7430,6 +8791,7 @@ export namespace Prisma {
     bio: string | null
     contactEmail: string | null
     contactPhone: string | null
+    showContactDetails: boolean | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -7446,6 +8808,7 @@ export namespace Prisma {
     bio: number
     contactEmail: number
     contactPhone: number
+    showContactDetails: number
     published: number
     sortOrder: number
     createdAt: number
@@ -7472,6 +8835,7 @@ export namespace Prisma {
     bio?: true
     contactEmail?: true
     contactPhone?: true
+    showContactDetails?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -7488,6 +8852,7 @@ export namespace Prisma {
     bio?: true
     contactEmail?: true
     contactPhone?: true
+    showContactDetails?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -7504,6 +8869,7 @@ export namespace Prisma {
     bio?: true
     contactEmail?: true
     contactPhone?: true
+    showContactDetails?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -7607,6 +8973,7 @@ export namespace Prisma {
     bio: string
     contactEmail: string
     contactPhone: string
+    showContactDetails: boolean
     published: boolean
     sortOrder: number
     createdAt: Date
@@ -7642,6 +9009,7 @@ export namespace Prisma {
     bio?: boolean
     contactEmail?: boolean
     contactPhone?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -7658,6 +9026,7 @@ export namespace Prisma {
     bio?: boolean
     contactEmail?: boolean
     contactPhone?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -7674,6 +9043,7 @@ export namespace Prisma {
     bio?: boolean
     contactEmail?: boolean
     contactPhone?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -7690,13 +9060,14 @@ export namespace Prisma {
     bio?: boolean
     contactEmail?: boolean
     contactPhone?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LeadershipPersonOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "title" | "position" | "category" | "imageUrl" | "bio" | "contactEmail" | "contactPhone" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["leadershipPerson"]>
+  export type LeadershipPersonOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "title" | "position" | "category" | "imageUrl" | "bio" | "contactEmail" | "contactPhone" | "showContactDetails" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["leadershipPerson"]>
 
   export type $LeadershipPersonPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "LeadershipPerson"
@@ -7711,6 +9082,7 @@ export namespace Prisma {
       bio: string
       contactEmail: string
       contactPhone: string
+      showContactDetails: boolean
       published: boolean
       sortOrder: number
       createdAt: Date
@@ -8147,6 +9519,7 @@ export namespace Prisma {
     readonly bio: FieldRef<"LeadershipPerson", 'String'>
     readonly contactEmail: FieldRef<"LeadershipPerson", 'String'>
     readonly contactPhone: FieldRef<"LeadershipPerson", 'String'>
+    readonly showContactDetails: FieldRef<"LeadershipPerson", 'Boolean'>
     readonly published: FieldRef<"LeadershipPerson", 'Boolean'>
     readonly sortOrder: FieldRef<"LeadershipPerson", 'Int'>
     readonly createdAt: FieldRef<"LeadershipPerson", 'DateTime'>
@@ -9526,6 +10899,9 @@ export namespace Prisma {
     message: string | null
     confidential: boolean | null
     isRead: boolean | null
+    followUpStatus: string | null
+    privateNote: string | null
+    mayContact: boolean | null
     ip: string | null
     createdAt: Date | null
   }
@@ -9538,6 +10914,9 @@ export namespace Prisma {
     message: string | null
     confidential: boolean | null
     isRead: boolean | null
+    followUpStatus: string | null
+    privateNote: string | null
+    mayContact: boolean | null
     ip: string | null
     createdAt: Date | null
   }
@@ -9550,6 +10929,9 @@ export namespace Prisma {
     message: number
     confidential: number
     isRead: number
+    followUpStatus: number
+    privateNote: number
+    mayContact: number
     ip: number
     createdAt: number
     _all: number
@@ -9564,6 +10946,9 @@ export namespace Prisma {
     message?: true
     confidential?: true
     isRead?: true
+    followUpStatus?: true
+    privateNote?: true
+    mayContact?: true
     ip?: true
     createdAt?: true
   }
@@ -9576,6 +10961,9 @@ export namespace Prisma {
     message?: true
     confidential?: true
     isRead?: true
+    followUpStatus?: true
+    privateNote?: true
+    mayContact?: true
     ip?: true
     createdAt?: true
   }
@@ -9588,6 +10976,9 @@ export namespace Prisma {
     message?: true
     confidential?: true
     isRead?: true
+    followUpStatus?: true
+    privateNote?: true
+    mayContact?: true
     ip?: true
     createdAt?: true
     _all?: true
@@ -9673,6 +11064,9 @@ export namespace Prisma {
     message: string
     confidential: boolean
     isRead: boolean
+    followUpStatus: string
+    privateNote: string
+    mayContact: boolean
     ip: string | null
     createdAt: Date
     _count: PrayerSubmissionCountAggregateOutputType | null
@@ -9702,6 +11096,9 @@ export namespace Prisma {
     message?: boolean
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: boolean
+    privateNote?: boolean
+    mayContact?: boolean
     ip?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["prayerSubmission"]>
@@ -9714,6 +11111,9 @@ export namespace Prisma {
     message?: boolean
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: boolean
+    privateNote?: boolean
+    mayContact?: boolean
     ip?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["prayerSubmission"]>
@@ -9726,6 +11126,9 @@ export namespace Prisma {
     message?: boolean
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: boolean
+    privateNote?: boolean
+    mayContact?: boolean
     ip?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["prayerSubmission"]>
@@ -9738,11 +11141,14 @@ export namespace Prisma {
     message?: boolean
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: boolean
+    privateNote?: boolean
+    mayContact?: boolean
     ip?: boolean
     createdAt?: boolean
   }
 
-  export type PrayerSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phone" | "message" | "confidential" | "isRead" | "ip" | "createdAt", ExtArgs["result"]["prayerSubmission"]>
+  export type PrayerSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phone" | "message" | "confidential" | "isRead" | "followUpStatus" | "privateNote" | "mayContact" | "ip" | "createdAt", ExtArgs["result"]["prayerSubmission"]>
 
   export type $PrayerSubmissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "PrayerSubmission"
@@ -9755,6 +11161,9 @@ export namespace Prisma {
       message: string
       confidential: boolean
       isRead: boolean
+      followUpStatus: string
+      privateNote: string
+      mayContact: boolean
       ip: string | null
       createdAt: Date
     }, ExtArgs["result"]["prayerSubmission"]>
@@ -10187,6 +11596,9 @@ export namespace Prisma {
     readonly message: FieldRef<"PrayerSubmission", 'String'>
     readonly confidential: FieldRef<"PrayerSubmission", 'Boolean'>
     readonly isRead: FieldRef<"PrayerSubmission", 'Boolean'>
+    readonly followUpStatus: FieldRef<"PrayerSubmission", 'String'>
+    readonly privateNote: FieldRef<"PrayerSubmission", 'String'>
+    readonly mayContact: FieldRef<"PrayerSubmission", 'Boolean'>
     readonly ip: FieldRef<"PrayerSubmission", 'String'>
     readonly createdAt: FieldRef<"PrayerSubmission", 'DateTime'>
   }
@@ -13786,12 +15198,14 @@ export namespace Prisma {
     slug: string | null
     name: string | null
     icon: string | null
+    imageUrl: string | null
     description: string | null
     details: string | null
     activities: string | null
     teamLeadName: string | null
     teamLeadEmail: string | null
     teamLeadPhone: string | null
+    showJoinButton: boolean | null
     published: boolean | null
     sortOrder: number | null
     rolesCustomized: boolean | null
@@ -13804,12 +15218,14 @@ export namespace Prisma {
     slug: string | null
     name: string | null
     icon: string | null
+    imageUrl: string | null
     description: string | null
     details: string | null
     activities: string | null
     teamLeadName: string | null
     teamLeadEmail: string | null
     teamLeadPhone: string | null
+    showJoinButton: boolean | null
     published: boolean | null
     sortOrder: number | null
     rolesCustomized: boolean | null
@@ -13822,12 +15238,14 @@ export namespace Prisma {
     slug: number
     name: number
     icon: number
+    imageUrl: number
     description: number
     details: number
     activities: number
     teamLeadName: number
     teamLeadEmail: number
     teamLeadPhone: number
+    showJoinButton: number
     published: number
     sortOrder: number
     rolesCustomized: number
@@ -13850,12 +15268,14 @@ export namespace Prisma {
     slug?: true
     name?: true
     icon?: true
+    imageUrl?: true
     description?: true
     details?: true
     activities?: true
     teamLeadName?: true
     teamLeadEmail?: true
     teamLeadPhone?: true
+    showJoinButton?: true
     published?: true
     sortOrder?: true
     rolesCustomized?: true
@@ -13868,12 +15288,14 @@ export namespace Prisma {
     slug?: true
     name?: true
     icon?: true
+    imageUrl?: true
     description?: true
     details?: true
     activities?: true
     teamLeadName?: true
     teamLeadEmail?: true
     teamLeadPhone?: true
+    showJoinButton?: true
     published?: true
     sortOrder?: true
     rolesCustomized?: true
@@ -13886,12 +15308,14 @@ export namespace Prisma {
     slug?: true
     name?: true
     icon?: true
+    imageUrl?: true
     description?: true
     details?: true
     activities?: true
     teamLeadName?: true
     teamLeadEmail?: true
     teamLeadPhone?: true
+    showJoinButton?: true
     published?: true
     sortOrder?: true
     rolesCustomized?: true
@@ -13991,12 +15415,14 @@ export namespace Prisma {
     slug: string
     name: string
     icon: string
+    imageUrl: string
     description: string
     details: string
     activities: string
     teamLeadName: string
     teamLeadEmail: string
     teamLeadPhone: string
+    showJoinButton: boolean
     published: boolean
     sortOrder: number
     rolesCustomized: boolean
@@ -14028,12 +15454,14 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     icon?: boolean
+    imageUrl?: boolean
     description?: boolean
     details?: boolean
     activities?: boolean
     teamLeadName?: boolean
     teamLeadEmail?: boolean
     teamLeadPhone?: boolean
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: boolean
     rolesCustomized?: boolean
@@ -14048,12 +15476,14 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     icon?: boolean
+    imageUrl?: boolean
     description?: boolean
     details?: boolean
     activities?: boolean
     teamLeadName?: boolean
     teamLeadEmail?: boolean
     teamLeadPhone?: boolean
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: boolean
     rolesCustomized?: boolean
@@ -14066,12 +15496,14 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     icon?: boolean
+    imageUrl?: boolean
     description?: boolean
     details?: boolean
     activities?: boolean
     teamLeadName?: boolean
     teamLeadEmail?: boolean
     teamLeadPhone?: boolean
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: boolean
     rolesCustomized?: boolean
@@ -14084,12 +15516,14 @@ export namespace Prisma {
     slug?: boolean
     name?: boolean
     icon?: boolean
+    imageUrl?: boolean
     description?: boolean
     details?: boolean
     activities?: boolean
     teamLeadName?: boolean
     teamLeadEmail?: boolean
     teamLeadPhone?: boolean
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: boolean
     rolesCustomized?: boolean
@@ -14097,7 +15531,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type MinistryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "icon" | "description" | "details" | "activities" | "teamLeadName" | "teamLeadEmail" | "teamLeadPhone" | "published" | "sortOrder" | "rolesCustomized" | "createdAt" | "updatedAt", ExtArgs["result"]["ministry"]>
+  export type MinistryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "icon" | "imageUrl" | "description" | "details" | "activities" | "teamLeadName" | "teamLeadEmail" | "teamLeadPhone" | "showJoinButton" | "published" | "sortOrder" | "rolesCustomized" | "createdAt" | "updatedAt", ExtArgs["result"]["ministry"]>
   export type MinistryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     roles?: boolean | Ministry$rolesArgs<ExtArgs>
     _count?: boolean | MinistryCountOutputTypeDefaultArgs<ExtArgs>
@@ -14115,12 +15549,14 @@ export namespace Prisma {
       slug: string
       name: string
       icon: string
+      imageUrl: string
       description: string
       details: string
       activities: string
       teamLeadName: string
       teamLeadEmail: string
       teamLeadPhone: string
+      showJoinButton: boolean
       published: boolean
       sortOrder: number
       rolesCustomized: boolean
@@ -14554,12 +15990,14 @@ export namespace Prisma {
     readonly slug: FieldRef<"Ministry", 'String'>
     readonly name: FieldRef<"Ministry", 'String'>
     readonly icon: FieldRef<"Ministry", 'String'>
+    readonly imageUrl: FieldRef<"Ministry", 'String'>
     readonly description: FieldRef<"Ministry", 'String'>
     readonly details: FieldRef<"Ministry", 'String'>
     readonly activities: FieldRef<"Ministry", 'String'>
     readonly teamLeadName: FieldRef<"Ministry", 'String'>
     readonly teamLeadEmail: FieldRef<"Ministry", 'String'>
     readonly teamLeadPhone: FieldRef<"Ministry", 'String'>
+    readonly showJoinButton: FieldRef<"Ministry", 'Boolean'>
     readonly published: FieldRef<"Ministry", 'Boolean'>
     readonly sortOrder: FieldRef<"Ministry", 'Int'>
     readonly rolesCustomized: FieldRef<"Ministry", 'Boolean'>
@@ -16203,6 +17641,9 @@ export namespace Prisma {
     details: string | null
     aboutImageUrl: string | null
     imageUrl: string | null
+    location: string | null
+    visitingHours: string | null
+    websiteUrl: string | null
     officeEmail: string | null
     officePhone: string | null
     published: boolean | null
@@ -16220,6 +17661,9 @@ export namespace Prisma {
     details: string | null
     aboutImageUrl: string | null
     imageUrl: string | null
+    location: string | null
+    visitingHours: string | null
+    websiteUrl: string | null
     officeEmail: string | null
     officePhone: string | null
     published: boolean | null
@@ -16237,6 +17681,9 @@ export namespace Prisma {
     details: number
     aboutImageUrl: number
     imageUrl: number
+    location: number
+    visitingHours: number
+    websiteUrl: number
     officeEmail: number
     officePhone: number
     published: number
@@ -16264,6 +17711,9 @@ export namespace Prisma {
     details?: true
     aboutImageUrl?: true
     imageUrl?: true
+    location?: true
+    visitingHours?: true
+    websiteUrl?: true
     officeEmail?: true
     officePhone?: true
     published?: true
@@ -16281,6 +17731,9 @@ export namespace Prisma {
     details?: true
     aboutImageUrl?: true
     imageUrl?: true
+    location?: true
+    visitingHours?: true
+    websiteUrl?: true
     officeEmail?: true
     officePhone?: true
     published?: true
@@ -16298,6 +17751,9 @@ export namespace Prisma {
     details?: true
     aboutImageUrl?: true
     imageUrl?: true
+    location?: true
+    visitingHours?: true
+    websiteUrl?: true
     officeEmail?: true
     officePhone?: true
     published?: true
@@ -16402,6 +17858,9 @@ export namespace Prisma {
     details: string
     aboutImageUrl: string
     imageUrl: string
+    location: string
+    visitingHours: string
+    websiteUrl: string
     officeEmail: string
     officePhone: string
     published: boolean
@@ -16438,6 +17897,9 @@ export namespace Prisma {
     details?: boolean
     aboutImageUrl?: boolean
     imageUrl?: boolean
+    location?: boolean
+    visitingHours?: boolean
+    websiteUrl?: boolean
     officeEmail?: boolean
     officePhone?: boolean
     published?: boolean
@@ -16457,6 +17919,9 @@ export namespace Prisma {
     details?: boolean
     aboutImageUrl?: boolean
     imageUrl?: boolean
+    location?: boolean
+    visitingHours?: boolean
+    websiteUrl?: boolean
     officeEmail?: boolean
     officePhone?: boolean
     published?: boolean
@@ -16474,6 +17939,9 @@ export namespace Prisma {
     details?: boolean
     aboutImageUrl?: boolean
     imageUrl?: boolean
+    location?: boolean
+    visitingHours?: boolean
+    websiteUrl?: boolean
     officeEmail?: boolean
     officePhone?: boolean
     published?: boolean
@@ -16491,6 +17959,9 @@ export namespace Prisma {
     details?: boolean
     aboutImageUrl?: boolean
     imageUrl?: boolean
+    location?: boolean
+    visitingHours?: boolean
+    websiteUrl?: boolean
     officeEmail?: boolean
     officePhone?: boolean
     published?: boolean
@@ -16499,7 +17970,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type InstitutionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "category" | "description" | "details" | "aboutImageUrl" | "imageUrl" | "officeEmail" | "officePhone" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["institution"]>
+  export type InstitutionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "category" | "description" | "details" | "aboutImageUrl" | "imageUrl" | "location" | "visitingHours" | "websiteUrl" | "officeEmail" | "officePhone" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["institution"]>
   export type InstitutionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     leadership?: boolean | Institution$leadershipArgs<ExtArgs>
     _count?: boolean | InstitutionCountOutputTypeDefaultArgs<ExtArgs>
@@ -16521,6 +17992,9 @@ export namespace Prisma {
       details: string
       aboutImageUrl: string
       imageUrl: string
+      location: string
+      visitingHours: string
+      websiteUrl: string
       officeEmail: string
       officePhone: string
       published: boolean
@@ -16959,6 +18433,9 @@ export namespace Prisma {
     readonly details: FieldRef<"Institution", 'String'>
     readonly aboutImageUrl: FieldRef<"Institution", 'String'>
     readonly imageUrl: FieldRef<"Institution", 'String'>
+    readonly location: FieldRef<"Institution", 'String'>
+    readonly visitingHours: FieldRef<"Institution", 'String'>
+    readonly websiteUrl: FieldRef<"Institution", 'String'>
     readonly officeEmail: FieldRef<"Institution", 'String'>
     readonly officePhone: FieldRef<"Institution", 'String'>
     readonly published: FieldRef<"Institution", 'Boolean'>
@@ -17394,6 +18871,1280 @@ export namespace Prisma {
 
 
   /**
+   * Model ProgrammePage
+   */
+
+  export type AggregateProgrammePage = {
+    _count: ProgrammePageCountAggregateOutputType | null
+    _avg: ProgrammePageAvgAggregateOutputType | null
+    _sum: ProgrammePageSumAggregateOutputType | null
+    _min: ProgrammePageMinAggregateOutputType | null
+    _max: ProgrammePageMaxAggregateOutputType | null
+  }
+
+  export type ProgrammePageAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type ProgrammePageSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type ProgrammePageMinAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    updateTag: string | null
+    title: string | null
+    summary: string | null
+    image: string | null
+    status: string | null
+    subtitle: string | null
+    description: string | null
+    storyHeading: string | null
+    story: string | null
+    audience: string | null
+    approachHeading: string | null
+    approach: string | null
+    photos: string | null
+    teamIntro: string | null
+    team: string | null
+    spotlightText: string | null
+    showOnHome: boolean | null
+    published: boolean | null
+    deleted: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProgrammePageMaxAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    updateTag: string | null
+    title: string | null
+    summary: string | null
+    image: string | null
+    status: string | null
+    subtitle: string | null
+    description: string | null
+    storyHeading: string | null
+    story: string | null
+    audience: string | null
+    approachHeading: string | null
+    approach: string | null
+    photos: string | null
+    teamIntro: string | null
+    team: string | null
+    spotlightText: string | null
+    showOnHome: boolean | null
+    published: boolean | null
+    deleted: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProgrammePageCountAggregateOutputType = {
+    id: number
+    slug: number
+    updateTag: number
+    title: number
+    summary: number
+    image: number
+    status: number
+    subtitle: number
+    description: number
+    storyHeading: number
+    story: number
+    audience: number
+    approachHeading: number
+    approach: number
+    photos: number
+    teamIntro: number
+    team: number
+    spotlightText: number
+    showOnHome: number
+    published: number
+    deleted: number
+    sortOrder: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProgrammePageAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type ProgrammePageSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type ProgrammePageMinAggregateInputType = {
+    id?: true
+    slug?: true
+    updateTag?: true
+    title?: true
+    summary?: true
+    image?: true
+    status?: true
+    subtitle?: true
+    description?: true
+    storyHeading?: true
+    story?: true
+    audience?: true
+    approachHeading?: true
+    approach?: true
+    photos?: true
+    teamIntro?: true
+    team?: true
+    spotlightText?: true
+    showOnHome?: true
+    published?: true
+    deleted?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProgrammePageMaxAggregateInputType = {
+    id?: true
+    slug?: true
+    updateTag?: true
+    title?: true
+    summary?: true
+    image?: true
+    status?: true
+    subtitle?: true
+    description?: true
+    storyHeading?: true
+    story?: true
+    audience?: true
+    approachHeading?: true
+    approach?: true
+    photos?: true
+    teamIntro?: true
+    team?: true
+    spotlightText?: true
+    showOnHome?: true
+    published?: true
+    deleted?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProgrammePageCountAggregateInputType = {
+    id?: true
+    slug?: true
+    updateTag?: true
+    title?: true
+    summary?: true
+    image?: true
+    status?: true
+    subtitle?: true
+    description?: true
+    storyHeading?: true
+    story?: true
+    audience?: true
+    approachHeading?: true
+    approach?: true
+    photos?: true
+    teamIntro?: true
+    team?: true
+    spotlightText?: true
+    showOnHome?: true
+    published?: true
+    deleted?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProgrammePageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProgrammePage to aggregate.
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProgrammePages to fetch.
+     */
+    orderBy?: ProgrammePageOrderByWithRelationInput | ProgrammePageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProgrammePageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProgrammePages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProgrammePages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProgrammePages
+    **/
+    _count?: true | ProgrammePageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProgrammePageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProgrammePageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProgrammePageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProgrammePageMaxAggregateInputType
+  }
+
+  export type GetProgrammePageAggregateType<T extends ProgrammePageAggregateArgs> = {
+        [P in keyof T & keyof AggregateProgrammePage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProgrammePage[P]>
+      : GetScalarType<T[P], AggregateProgrammePage[P]>
+  }
+
+
+
+
+  export type ProgrammePageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProgrammePageWhereInput
+    orderBy?: ProgrammePageOrderByWithAggregationInput | ProgrammePageOrderByWithAggregationInput[]
+    by: ProgrammePageScalarFieldEnum[] | ProgrammePageScalarFieldEnum
+    having?: ProgrammePageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProgrammePageCountAggregateInputType | true
+    _avg?: ProgrammePageAvgAggregateInputType
+    _sum?: ProgrammePageSumAggregateInputType
+    _min?: ProgrammePageMinAggregateInputType
+    _max?: ProgrammePageMaxAggregateInputType
+  }
+
+  export type ProgrammePageGroupByOutputType = {
+    id: string
+    slug: string
+    updateTag: string
+    title: string
+    summary: string
+    image: string
+    status: string
+    subtitle: string
+    description: string
+    storyHeading: string
+    story: string
+    audience: string
+    approachHeading: string
+    approach: string
+    photos: string
+    teamIntro: string
+    team: string
+    spotlightText: string
+    showOnHome: boolean
+    published: boolean
+    deleted: boolean
+    sortOrder: number
+    createdAt: Date
+    updatedAt: Date
+    _count: ProgrammePageCountAggregateOutputType | null
+    _avg: ProgrammePageAvgAggregateOutputType | null
+    _sum: ProgrammePageSumAggregateOutputType | null
+    _min: ProgrammePageMinAggregateOutputType | null
+    _max: ProgrammePageMaxAggregateOutputType | null
+  }
+
+  type GetProgrammePageGroupByPayload<T extends ProgrammePageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProgrammePageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProgrammePageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProgrammePageGroupByOutputType[P]>
+            : GetScalarType<T[P], ProgrammePageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProgrammePageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    updateTag?: boolean
+    title?: boolean
+    summary?: boolean
+    image?: boolean
+    status?: boolean
+    subtitle?: boolean
+    description?: boolean
+    storyHeading?: boolean
+    story?: boolean
+    audience?: boolean
+    approachHeading?: boolean
+    approach?: boolean
+    photos?: boolean
+    teamIntro?: boolean
+    team?: boolean
+    spotlightText?: boolean
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["programmePage"]>
+
+  export type ProgrammePageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    updateTag?: boolean
+    title?: boolean
+    summary?: boolean
+    image?: boolean
+    status?: boolean
+    subtitle?: boolean
+    description?: boolean
+    storyHeading?: boolean
+    story?: boolean
+    audience?: boolean
+    approachHeading?: boolean
+    approach?: boolean
+    photos?: boolean
+    teamIntro?: boolean
+    team?: boolean
+    spotlightText?: boolean
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["programmePage"]>
+
+  export type ProgrammePageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    updateTag?: boolean
+    title?: boolean
+    summary?: boolean
+    image?: boolean
+    status?: boolean
+    subtitle?: boolean
+    description?: boolean
+    storyHeading?: boolean
+    story?: boolean
+    audience?: boolean
+    approachHeading?: boolean
+    approach?: boolean
+    photos?: boolean
+    teamIntro?: boolean
+    team?: boolean
+    spotlightText?: boolean
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["programmePage"]>
+
+  export type ProgrammePageSelectScalar = {
+    id?: boolean
+    slug?: boolean
+    updateTag?: boolean
+    title?: boolean
+    summary?: boolean
+    image?: boolean
+    status?: boolean
+    subtitle?: boolean
+    description?: boolean
+    storyHeading?: boolean
+    story?: boolean
+    audience?: boolean
+    approachHeading?: boolean
+    approach?: boolean
+    photos?: boolean
+    teamIntro?: boolean
+    team?: boolean
+    spotlightText?: boolean
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProgrammePageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "updateTag" | "title" | "summary" | "image" | "status" | "subtitle" | "description" | "storyHeading" | "story" | "audience" | "approachHeading" | "approach" | "photos" | "teamIntro" | "team" | "spotlightText" | "showOnHome" | "published" | "deleted" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["programmePage"]>
+
+  export type $ProgrammePagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProgrammePage"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      slug: string
+      updateTag: string
+      title: string
+      summary: string
+      image: string
+      status: string
+      subtitle: string
+      description: string
+      storyHeading: string
+      story: string
+      audience: string
+      approachHeading: string
+      approach: string
+      photos: string
+      teamIntro: string
+      team: string
+      spotlightText: string
+      showOnHome: boolean
+      published: boolean
+      deleted: boolean
+      sortOrder: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["programmePage"]>
+    composites: {}
+  }
+
+  type ProgrammePageGetPayload<S extends boolean | null | undefined | ProgrammePageDefaultArgs> = $Result.GetResult<Prisma.$ProgrammePagePayload, S>
+
+  type ProgrammePageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProgrammePageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProgrammePageCountAggregateInputType | true
+    }
+
+  export interface ProgrammePageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProgrammePage'], meta: { name: 'ProgrammePage' } }
+    /**
+     * Find zero or one ProgrammePage that matches the filter.
+     * @param {ProgrammePageFindUniqueArgs} args - Arguments to find a ProgrammePage
+     * @example
+     * // Get one ProgrammePage
+     * const programmePage = await prisma.programmePage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProgrammePageFindUniqueArgs>(args: SelectSubset<T, ProgrammePageFindUniqueArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProgrammePage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProgrammePageFindUniqueOrThrowArgs} args - Arguments to find a ProgrammePage
+     * @example
+     * // Get one ProgrammePage
+     * const programmePage = await prisma.programmePage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProgrammePageFindUniqueOrThrowArgs>(args: SelectSubset<T, ProgrammePageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProgrammePage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageFindFirstArgs} args - Arguments to find a ProgrammePage
+     * @example
+     * // Get one ProgrammePage
+     * const programmePage = await prisma.programmePage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProgrammePageFindFirstArgs>(args?: SelectSubset<T, ProgrammePageFindFirstArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProgrammePage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageFindFirstOrThrowArgs} args - Arguments to find a ProgrammePage
+     * @example
+     * // Get one ProgrammePage
+     * const programmePage = await prisma.programmePage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProgrammePageFindFirstOrThrowArgs>(args?: SelectSubset<T, ProgrammePageFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProgrammePages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProgrammePages
+     * const programmePages = await prisma.programmePage.findMany()
+     * 
+     * // Get first 10 ProgrammePages
+     * const programmePages = await prisma.programmePage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const programmePageWithIdOnly = await prisma.programmePage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProgrammePageFindManyArgs>(args?: SelectSubset<T, ProgrammePageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProgrammePage.
+     * @param {ProgrammePageCreateArgs} args - Arguments to create a ProgrammePage.
+     * @example
+     * // Create one ProgrammePage
+     * const ProgrammePage = await prisma.programmePage.create({
+     *   data: {
+     *     // ... data to create a ProgrammePage
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProgrammePageCreateArgs>(args: SelectSubset<T, ProgrammePageCreateArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProgrammePages.
+     * @param {ProgrammePageCreateManyArgs} args - Arguments to create many ProgrammePages.
+     * @example
+     * // Create many ProgrammePages
+     * const programmePage = await prisma.programmePage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProgrammePageCreateManyArgs>(args?: SelectSubset<T, ProgrammePageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProgrammePages and returns the data saved in the database.
+     * @param {ProgrammePageCreateManyAndReturnArgs} args - Arguments to create many ProgrammePages.
+     * @example
+     * // Create many ProgrammePages
+     * const programmePage = await prisma.programmePage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProgrammePages and only return the `id`
+     * const programmePageWithIdOnly = await prisma.programmePage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProgrammePageCreateManyAndReturnArgs>(args?: SelectSubset<T, ProgrammePageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProgrammePage.
+     * @param {ProgrammePageDeleteArgs} args - Arguments to delete one ProgrammePage.
+     * @example
+     * // Delete one ProgrammePage
+     * const ProgrammePage = await prisma.programmePage.delete({
+     *   where: {
+     *     // ... filter to delete one ProgrammePage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProgrammePageDeleteArgs>(args: SelectSubset<T, ProgrammePageDeleteArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProgrammePage.
+     * @param {ProgrammePageUpdateArgs} args - Arguments to update one ProgrammePage.
+     * @example
+     * // Update one ProgrammePage
+     * const programmePage = await prisma.programmePage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProgrammePageUpdateArgs>(args: SelectSubset<T, ProgrammePageUpdateArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProgrammePages.
+     * @param {ProgrammePageDeleteManyArgs} args - Arguments to filter ProgrammePages to delete.
+     * @example
+     * // Delete a few ProgrammePages
+     * const { count } = await prisma.programmePage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProgrammePageDeleteManyArgs>(args?: SelectSubset<T, ProgrammePageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProgrammePages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProgrammePages
+     * const programmePage = await prisma.programmePage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProgrammePageUpdateManyArgs>(args: SelectSubset<T, ProgrammePageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProgrammePages and returns the data updated in the database.
+     * @param {ProgrammePageUpdateManyAndReturnArgs} args - Arguments to update many ProgrammePages.
+     * @example
+     * // Update many ProgrammePages
+     * const programmePage = await prisma.programmePage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProgrammePages and only return the `id`
+     * const programmePageWithIdOnly = await prisma.programmePage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProgrammePageUpdateManyAndReturnArgs>(args: SelectSubset<T, ProgrammePageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProgrammePage.
+     * @param {ProgrammePageUpsertArgs} args - Arguments to update or create a ProgrammePage.
+     * @example
+     * // Update or create a ProgrammePage
+     * const programmePage = await prisma.programmePage.upsert({
+     *   create: {
+     *     // ... data to create a ProgrammePage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProgrammePage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProgrammePageUpsertArgs>(args: SelectSubset<T, ProgrammePageUpsertArgs<ExtArgs>>): Prisma__ProgrammePageClient<$Result.GetResult<Prisma.$ProgrammePagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProgrammePages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageCountArgs} args - Arguments to filter ProgrammePages to count.
+     * @example
+     * // Count the number of ProgrammePages
+     * const count = await prisma.programmePage.count({
+     *   where: {
+     *     // ... the filter for the ProgrammePages we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProgrammePageCountArgs>(
+      args?: Subset<T, ProgrammePageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProgrammePageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProgrammePage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProgrammePageAggregateArgs>(args: Subset<T, ProgrammePageAggregateArgs>): Prisma.PrismaPromise<GetProgrammePageAggregateType<T>>
+
+    /**
+     * Group by ProgrammePage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProgrammePageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProgrammePageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProgrammePageGroupByArgs['orderBy'] }
+        : { orderBy?: ProgrammePageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProgrammePageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProgrammePageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProgrammePage model
+   */
+  readonly fields: ProgrammePageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProgrammePage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProgrammePageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProgrammePage model
+   */
+  interface ProgrammePageFieldRefs {
+    readonly id: FieldRef<"ProgrammePage", 'String'>
+    readonly slug: FieldRef<"ProgrammePage", 'String'>
+    readonly updateTag: FieldRef<"ProgrammePage", 'String'>
+    readonly title: FieldRef<"ProgrammePage", 'String'>
+    readonly summary: FieldRef<"ProgrammePage", 'String'>
+    readonly image: FieldRef<"ProgrammePage", 'String'>
+    readonly status: FieldRef<"ProgrammePage", 'String'>
+    readonly subtitle: FieldRef<"ProgrammePage", 'String'>
+    readonly description: FieldRef<"ProgrammePage", 'String'>
+    readonly storyHeading: FieldRef<"ProgrammePage", 'String'>
+    readonly story: FieldRef<"ProgrammePage", 'String'>
+    readonly audience: FieldRef<"ProgrammePage", 'String'>
+    readonly approachHeading: FieldRef<"ProgrammePage", 'String'>
+    readonly approach: FieldRef<"ProgrammePage", 'String'>
+    readonly photos: FieldRef<"ProgrammePage", 'String'>
+    readonly teamIntro: FieldRef<"ProgrammePage", 'String'>
+    readonly team: FieldRef<"ProgrammePage", 'String'>
+    readonly spotlightText: FieldRef<"ProgrammePage", 'String'>
+    readonly showOnHome: FieldRef<"ProgrammePage", 'Boolean'>
+    readonly published: FieldRef<"ProgrammePage", 'Boolean'>
+    readonly deleted: FieldRef<"ProgrammePage", 'Boolean'>
+    readonly sortOrder: FieldRef<"ProgrammePage", 'Int'>
+    readonly createdAt: FieldRef<"ProgrammePage", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProgrammePage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProgrammePage findUnique
+   */
+  export type ProgrammePageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * Filter, which ProgrammePage to fetch.
+     */
+    where: ProgrammePageWhereUniqueInput
+  }
+
+  /**
+   * ProgrammePage findUniqueOrThrow
+   */
+  export type ProgrammePageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * Filter, which ProgrammePage to fetch.
+     */
+    where: ProgrammePageWhereUniqueInput
+  }
+
+  /**
+   * ProgrammePage findFirst
+   */
+  export type ProgrammePageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * Filter, which ProgrammePage to fetch.
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProgrammePages to fetch.
+     */
+    orderBy?: ProgrammePageOrderByWithRelationInput | ProgrammePageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProgrammePages.
+     */
+    cursor?: ProgrammePageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProgrammePages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProgrammePages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProgrammePages.
+     */
+    distinct?: ProgrammePageScalarFieldEnum | ProgrammePageScalarFieldEnum[]
+  }
+
+  /**
+   * ProgrammePage findFirstOrThrow
+   */
+  export type ProgrammePageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * Filter, which ProgrammePage to fetch.
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProgrammePages to fetch.
+     */
+    orderBy?: ProgrammePageOrderByWithRelationInput | ProgrammePageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProgrammePages.
+     */
+    cursor?: ProgrammePageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProgrammePages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProgrammePages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProgrammePages.
+     */
+    distinct?: ProgrammePageScalarFieldEnum | ProgrammePageScalarFieldEnum[]
+  }
+
+  /**
+   * ProgrammePage findMany
+   */
+  export type ProgrammePageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * Filter, which ProgrammePages to fetch.
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProgrammePages to fetch.
+     */
+    orderBy?: ProgrammePageOrderByWithRelationInput | ProgrammePageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProgrammePages.
+     */
+    cursor?: ProgrammePageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProgrammePages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProgrammePages.
+     */
+    skip?: number
+    distinct?: ProgrammePageScalarFieldEnum | ProgrammePageScalarFieldEnum[]
+  }
+
+  /**
+   * ProgrammePage create
+   */
+  export type ProgrammePageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ProgrammePage.
+     */
+    data: XOR<ProgrammePageCreateInput, ProgrammePageUncheckedCreateInput>
+  }
+
+  /**
+   * ProgrammePage createMany
+   */
+  export type ProgrammePageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProgrammePages.
+     */
+    data: ProgrammePageCreateManyInput | ProgrammePageCreateManyInput[]
+  }
+
+  /**
+   * ProgrammePage createManyAndReturn
+   */
+  export type ProgrammePageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProgrammePages.
+     */
+    data: ProgrammePageCreateManyInput | ProgrammePageCreateManyInput[]
+  }
+
+  /**
+   * ProgrammePage update
+   */
+  export type ProgrammePageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ProgrammePage.
+     */
+    data: XOR<ProgrammePageUpdateInput, ProgrammePageUncheckedUpdateInput>
+    /**
+     * Choose, which ProgrammePage to update.
+     */
+    where: ProgrammePageWhereUniqueInput
+  }
+
+  /**
+   * ProgrammePage updateMany
+   */
+  export type ProgrammePageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProgrammePages.
+     */
+    data: XOR<ProgrammePageUpdateManyMutationInput, ProgrammePageUncheckedUpdateManyInput>
+    /**
+     * Filter which ProgrammePages to update
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * Limit how many ProgrammePages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProgrammePage updateManyAndReturn
+   */
+  export type ProgrammePageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * The data used to update ProgrammePages.
+     */
+    data: XOR<ProgrammePageUpdateManyMutationInput, ProgrammePageUncheckedUpdateManyInput>
+    /**
+     * Filter which ProgrammePages to update
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * Limit how many ProgrammePages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProgrammePage upsert
+   */
+  export type ProgrammePageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ProgrammePage to update in case it exists.
+     */
+    where: ProgrammePageWhereUniqueInput
+    /**
+     * In case the ProgrammePage found by the `where` argument doesn't exist, create a new ProgrammePage with this data.
+     */
+    create: XOR<ProgrammePageCreateInput, ProgrammePageUncheckedCreateInput>
+    /**
+     * In case the ProgrammePage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProgrammePageUpdateInput, ProgrammePageUncheckedUpdateInput>
+  }
+
+  /**
+   * ProgrammePage delete
+   */
+  export type ProgrammePageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+    /**
+     * Filter which ProgrammePage to delete.
+     */
+    where: ProgrammePageWhereUniqueInput
+  }
+
+  /**
+   * ProgrammePage deleteMany
+   */
+  export type ProgrammePageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProgrammePages to delete
+     */
+    where?: ProgrammePageWhereInput
+    /**
+     * Limit how many ProgrammePages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProgrammePage without action
+   */
+  export type ProgrammePageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProgrammePage
+     */
+    select?: ProgrammePageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProgrammePage
+     */
+    omit?: ProgrammePageOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model InstitutionLeadership
    */
 
@@ -17416,6 +20167,7 @@ export namespace Prisma {
   export type InstitutionLeadershipMinAggregateOutputType = {
     id: string | null
     institutionId: string | null
+    sourceLeaderId: string | null
     name: string | null
     title: string | null
     position: string | null
@@ -17423,6 +20175,7 @@ export namespace Prisma {
     contactEmail: string | null
     contactPhone: string | null
     imageUrl: string | null
+    showContactDetails: boolean | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -17432,6 +20185,7 @@ export namespace Prisma {
   export type InstitutionLeadershipMaxAggregateOutputType = {
     id: string | null
     institutionId: string | null
+    sourceLeaderId: string | null
     name: string | null
     title: string | null
     position: string | null
@@ -17439,6 +20193,7 @@ export namespace Prisma {
     contactEmail: string | null
     contactPhone: string | null
     imageUrl: string | null
+    showContactDetails: boolean | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -17448,6 +20203,7 @@ export namespace Prisma {
   export type InstitutionLeadershipCountAggregateOutputType = {
     id: number
     institutionId: number
+    sourceLeaderId: number
     name: number
     title: number
     position: number
@@ -17455,6 +20211,7 @@ export namespace Prisma {
     contactEmail: number
     contactPhone: number
     imageUrl: number
+    showContactDetails: number
     published: number
     sortOrder: number
     createdAt: number
@@ -17474,6 +20231,7 @@ export namespace Prisma {
   export type InstitutionLeadershipMinAggregateInputType = {
     id?: true
     institutionId?: true
+    sourceLeaderId?: true
     name?: true
     title?: true
     position?: true
@@ -17481,6 +20239,7 @@ export namespace Prisma {
     contactEmail?: true
     contactPhone?: true
     imageUrl?: true
+    showContactDetails?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -17490,6 +20249,7 @@ export namespace Prisma {
   export type InstitutionLeadershipMaxAggregateInputType = {
     id?: true
     institutionId?: true
+    sourceLeaderId?: true
     name?: true
     title?: true
     position?: true
@@ -17497,6 +20257,7 @@ export namespace Prisma {
     contactEmail?: true
     contactPhone?: true
     imageUrl?: true
+    showContactDetails?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -17506,6 +20267,7 @@ export namespace Prisma {
   export type InstitutionLeadershipCountAggregateInputType = {
     id?: true
     institutionId?: true
+    sourceLeaderId?: true
     name?: true
     title?: true
     position?: true
@@ -17513,6 +20275,7 @@ export namespace Prisma {
     contactEmail?: true
     contactPhone?: true
     imageUrl?: true
+    showContactDetails?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -17609,6 +20372,7 @@ export namespace Prisma {
   export type InstitutionLeadershipGroupByOutputType = {
     id: string
     institutionId: string
+    sourceLeaderId: string | null
     name: string
     title: string
     position: string
@@ -17616,6 +20380,7 @@ export namespace Prisma {
     contactEmail: string
     contactPhone: string
     imageUrl: string
+    showContactDetails: boolean
     published: boolean
     sortOrder: number
     createdAt: Date
@@ -17644,6 +20409,7 @@ export namespace Prisma {
   export type InstitutionLeadershipSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     institutionId?: boolean
+    sourceLeaderId?: boolean
     name?: boolean
     title?: boolean
     position?: boolean
@@ -17651,6 +20417,7 @@ export namespace Prisma {
     contactEmail?: boolean
     contactPhone?: boolean
     imageUrl?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -17661,6 +20428,7 @@ export namespace Prisma {
   export type InstitutionLeadershipSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     institutionId?: boolean
+    sourceLeaderId?: boolean
     name?: boolean
     title?: boolean
     position?: boolean
@@ -17668,6 +20436,7 @@ export namespace Prisma {
     contactEmail?: boolean
     contactPhone?: boolean
     imageUrl?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -17678,6 +20447,7 @@ export namespace Prisma {
   export type InstitutionLeadershipSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     institutionId?: boolean
+    sourceLeaderId?: boolean
     name?: boolean
     title?: boolean
     position?: boolean
@@ -17685,6 +20455,7 @@ export namespace Prisma {
     contactEmail?: boolean
     contactPhone?: boolean
     imageUrl?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -17695,6 +20466,7 @@ export namespace Prisma {
   export type InstitutionLeadershipSelectScalar = {
     id?: boolean
     institutionId?: boolean
+    sourceLeaderId?: boolean
     name?: boolean
     title?: boolean
     position?: boolean
@@ -17702,13 +20474,14 @@ export namespace Prisma {
     contactEmail?: boolean
     contactPhone?: boolean
     imageUrl?: boolean
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type InstitutionLeadershipOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "institutionId" | "name" | "title" | "position" | "bio" | "contactEmail" | "contactPhone" | "imageUrl" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["institutionLeadership"]>
+  export type InstitutionLeadershipOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "institutionId" | "sourceLeaderId" | "name" | "title" | "position" | "bio" | "contactEmail" | "contactPhone" | "imageUrl" | "showContactDetails" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["institutionLeadership"]>
   export type InstitutionLeadershipInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     institution?: boolean | InstitutionDefaultArgs<ExtArgs>
   }
@@ -17727,6 +20500,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       institutionId: string
+      sourceLeaderId: string | null
       name: string
       title: string
       position: string
@@ -17734,6 +20508,7 @@ export namespace Prisma {
       contactEmail: string
       contactPhone: string
       imageUrl: string
+      showContactDetails: boolean
       published: boolean
       sortOrder: number
       createdAt: Date
@@ -18164,6 +20939,7 @@ export namespace Prisma {
   interface InstitutionLeadershipFieldRefs {
     readonly id: FieldRef<"InstitutionLeadership", 'String'>
     readonly institutionId: FieldRef<"InstitutionLeadership", 'String'>
+    readonly sourceLeaderId: FieldRef<"InstitutionLeadership", 'String'>
     readonly name: FieldRef<"InstitutionLeadership", 'String'>
     readonly title: FieldRef<"InstitutionLeadership", 'String'>
     readonly position: FieldRef<"InstitutionLeadership", 'String'>
@@ -18171,6 +20947,7 @@ export namespace Prisma {
     readonly contactEmail: FieldRef<"InstitutionLeadership", 'String'>
     readonly contactPhone: FieldRef<"InstitutionLeadership", 'String'>
     readonly imageUrl: FieldRef<"InstitutionLeadership", 'String'>
+    readonly showContactDetails: FieldRef<"InstitutionLeadership", 'Boolean'>
     readonly published: FieldRef<"InstitutionLeadership", 'Boolean'>
     readonly sortOrder: FieldRef<"InstitutionLeadership", 'Int'>
     readonly createdAt: FieldRef<"InstitutionLeadership", 'DateTime'>
@@ -18612,6 +21389,7 @@ export namespace Prisma {
     slug: string | null
     title: string | null
     description: string | null
+    eventDate: string | null
     coverUrl: string | null
     published: boolean | null
     sortOrder: number | null
@@ -18624,6 +21402,7 @@ export namespace Prisma {
     slug: string | null
     title: string | null
     description: string | null
+    eventDate: string | null
     coverUrl: string | null
     published: boolean | null
     sortOrder: number | null
@@ -18636,6 +21415,7 @@ export namespace Prisma {
     slug: number
     title: number
     description: number
+    eventDate: number
     coverUrl: number
     published: number
     sortOrder: number
@@ -18658,6 +21438,7 @@ export namespace Prisma {
     slug?: true
     title?: true
     description?: true
+    eventDate?: true
     coverUrl?: true
     published?: true
     sortOrder?: true
@@ -18670,6 +21451,7 @@ export namespace Prisma {
     slug?: true
     title?: true
     description?: true
+    eventDate?: true
     coverUrl?: true
     published?: true
     sortOrder?: true
@@ -18682,6 +21464,7 @@ export namespace Prisma {
     slug?: true
     title?: true
     description?: true
+    eventDate?: true
     coverUrl?: true
     published?: true
     sortOrder?: true
@@ -18781,6 +21564,7 @@ export namespace Prisma {
     slug: string
     title: string
     description: string
+    eventDate: string
     coverUrl: string
     published: boolean
     sortOrder: number
@@ -18812,6 +21596,7 @@ export namespace Prisma {
     slug?: boolean
     title?: boolean
     description?: boolean
+    eventDate?: boolean
     coverUrl?: boolean
     published?: boolean
     sortOrder?: boolean
@@ -18826,6 +21611,7 @@ export namespace Prisma {
     slug?: boolean
     title?: boolean
     description?: boolean
+    eventDate?: boolean
     coverUrl?: boolean
     published?: boolean
     sortOrder?: boolean
@@ -18838,6 +21624,7 @@ export namespace Prisma {
     slug?: boolean
     title?: boolean
     description?: boolean
+    eventDate?: boolean
     coverUrl?: boolean
     published?: boolean
     sortOrder?: boolean
@@ -18850,6 +21637,7 @@ export namespace Prisma {
     slug?: boolean
     title?: boolean
     description?: boolean
+    eventDate?: boolean
     coverUrl?: boolean
     published?: boolean
     sortOrder?: boolean
@@ -18857,7 +21645,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type GalleryFolderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "coverUrl" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["galleryFolder"]>
+  export type GalleryFolderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "eventDate" | "coverUrl" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["galleryFolder"]>
   export type GalleryFolderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | GalleryFolder$itemsArgs<ExtArgs>
     _count?: boolean | GalleryFolderCountOutputTypeDefaultArgs<ExtArgs>
@@ -18875,6 +21663,7 @@ export namespace Prisma {
       slug: string
       title: string
       description: string
+      eventDate: string
       coverUrl: string
       published: boolean
       sortOrder: number
@@ -19308,6 +22097,7 @@ export namespace Prisma {
     readonly slug: FieldRef<"GalleryFolder", 'String'>
     readonly title: FieldRef<"GalleryFolder", 'String'>
     readonly description: FieldRef<"GalleryFolder", 'String'>
+    readonly eventDate: FieldRef<"GalleryFolder", 'String'>
     readonly coverUrl: FieldRef<"GalleryFolder", 'String'>
     readonly published: FieldRef<"GalleryFolder", 'Boolean'>
     readonly sortOrder: FieldRef<"GalleryFolder", 'Int'>
@@ -19768,6 +22558,7 @@ export namespace Prisma {
     url: string | null
     thumbUrl: string | null
     caption: string | null
+    description: string | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -19781,6 +22572,7 @@ export namespace Prisma {
     url: string | null
     thumbUrl: string | null
     caption: string | null
+    description: string | null
     published: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -19794,6 +22586,7 @@ export namespace Prisma {
     url: number
     thumbUrl: number
     caption: number
+    description: number
     published: number
     sortOrder: number
     createdAt: number
@@ -19817,6 +22610,7 @@ export namespace Prisma {
     url?: true
     thumbUrl?: true
     caption?: true
+    description?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -19830,6 +22624,7 @@ export namespace Prisma {
     url?: true
     thumbUrl?: true
     caption?: true
+    description?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -19843,6 +22638,7 @@ export namespace Prisma {
     url?: true
     thumbUrl?: true
     caption?: true
+    description?: true
     published?: true
     sortOrder?: true
     createdAt?: true
@@ -19943,6 +22739,7 @@ export namespace Prisma {
     url: string
     thumbUrl: string
     caption: string
+    description: string
     published: boolean
     sortOrder: number
     createdAt: Date
@@ -19975,6 +22772,7 @@ export namespace Prisma {
     url?: boolean
     thumbUrl?: boolean
     caption?: boolean
+    description?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -19989,6 +22787,7 @@ export namespace Prisma {
     url?: boolean
     thumbUrl?: boolean
     caption?: boolean
+    description?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -20003,6 +22802,7 @@ export namespace Prisma {
     url?: boolean
     thumbUrl?: boolean
     caption?: boolean
+    description?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -20017,13 +22817,14 @@ export namespace Prisma {
     url?: boolean
     thumbUrl?: boolean
     caption?: boolean
+    description?: boolean
     published?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type GalleryItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "folderId" | "kind" | "url" | "thumbUrl" | "caption" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["galleryItem"]>
+  export type GalleryItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "folderId" | "kind" | "url" | "thumbUrl" | "caption" | "description" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["galleryItem"]>
   export type GalleryItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     folder?: boolean | GalleryFolderDefaultArgs<ExtArgs>
   }
@@ -20046,6 +22847,7 @@ export namespace Prisma {
       url: string
       thumbUrl: string
       caption: string
+      description: string
       published: boolean
       sortOrder: number
       createdAt: Date
@@ -20480,6 +23282,7 @@ export namespace Prisma {
     readonly url: FieldRef<"GalleryItem", 'String'>
     readonly thumbUrl: FieldRef<"GalleryItem", 'String'>
     readonly caption: FieldRef<"GalleryItem", 'String'>
+    readonly description: FieldRef<"GalleryItem", 'String'>
     readonly published: FieldRef<"GalleryItem", 'Boolean'>
     readonly sortOrder: FieldRef<"GalleryItem", 'Int'>
     readonly createdAt: FieldRef<"GalleryItem", 'DateTime'>
@@ -21934,6 +24737,8 @@ export namespace Prisma {
     message: string | null
     teamSlug: string | null
     isRead: boolean | null
+    status: string | null
+    privateNote: string | null
     createdAt: Date | null
   }
 
@@ -21946,6 +24751,8 @@ export namespace Prisma {
     message: string | null
     teamSlug: string | null
     isRead: boolean | null
+    status: string | null
+    privateNote: string | null
     createdAt: Date | null
   }
 
@@ -21958,6 +24765,8 @@ export namespace Prisma {
     message: number
     teamSlug: number
     isRead: number
+    status: number
+    privateNote: number
     createdAt: number
     _all: number
   }
@@ -21972,6 +24781,8 @@ export namespace Prisma {
     message?: true
     teamSlug?: true
     isRead?: true
+    status?: true
+    privateNote?: true
     createdAt?: true
   }
 
@@ -21984,6 +24795,8 @@ export namespace Prisma {
     message?: true
     teamSlug?: true
     isRead?: true
+    status?: true
+    privateNote?: true
     createdAt?: true
   }
 
@@ -21996,6 +24809,8 @@ export namespace Prisma {
     message?: true
     teamSlug?: true
     isRead?: true
+    status?: true
+    privateNote?: true
     createdAt?: true
     _all?: true
   }
@@ -22081,6 +24896,8 @@ export namespace Prisma {
     message: string
     teamSlug: string
     isRead: boolean
+    status: string
+    privateNote: string
     createdAt: Date
     _count: ContactSubmissionCountAggregateOutputType | null
     _min: ContactSubmissionMinAggregateOutputType | null
@@ -22110,6 +24927,8 @@ export namespace Prisma {
     message?: boolean
     teamSlug?: boolean
     isRead?: boolean
+    status?: boolean
+    privateNote?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["contactSubmission"]>
 
@@ -22122,6 +24941,8 @@ export namespace Prisma {
     message?: boolean
     teamSlug?: boolean
     isRead?: boolean
+    status?: boolean
+    privateNote?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["contactSubmission"]>
 
@@ -22134,6 +24955,8 @@ export namespace Prisma {
     message?: boolean
     teamSlug?: boolean
     isRead?: boolean
+    status?: boolean
+    privateNote?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["contactSubmission"]>
 
@@ -22146,10 +24969,12 @@ export namespace Prisma {
     message?: boolean
     teamSlug?: boolean
     isRead?: boolean
+    status?: boolean
+    privateNote?: boolean
     createdAt?: boolean
   }
 
-  export type ContactSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phone" | "subject" | "message" | "teamSlug" | "isRead" | "createdAt", ExtArgs["result"]["contactSubmission"]>
+  export type ContactSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phone" | "subject" | "message" | "teamSlug" | "isRead" | "status" | "privateNote" | "createdAt", ExtArgs["result"]["contactSubmission"]>
 
   export type $ContactSubmissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ContactSubmission"
@@ -22163,6 +24988,8 @@ export namespace Prisma {
       message: string
       teamSlug: string
       isRead: boolean
+      status: string
+      privateNote: string
       createdAt: Date
     }, ExtArgs["result"]["contactSubmission"]>
     composites: {}
@@ -22595,6 +25422,8 @@ export namespace Prisma {
     readonly message: FieldRef<"ContactSubmission", 'String'>
     readonly teamSlug: FieldRef<"ContactSubmission", 'String'>
     readonly isRead: FieldRef<"ContactSubmission", 'Boolean'>
+    readonly status: FieldRef<"ContactSubmission", 'String'>
+    readonly privateNote: FieldRef<"ContactSubmission", 'String'>
     readonly createdAt: FieldRef<"ContactSubmission", 'DateTime'>
   }
     
@@ -22991,6 +25820,7 @@ export namespace Prisma {
     excerpt: string | null
     content: string | null
     imageUrl: string | null
+    imageAlt: string | null
     mediaType: string | null
     mediaUrl: string | null
     inlineMedia: string | null
@@ -23002,6 +25832,7 @@ export namespace Prisma {
     ministrySlug: string | null
     published: boolean | null
     publishedAt: Date | null
+    expiresAt: Date | null
     sortOrder: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -23018,6 +25849,7 @@ export namespace Prisma {
     excerpt: string | null
     content: string | null
     imageUrl: string | null
+    imageAlt: string | null
     mediaType: string | null
     mediaUrl: string | null
     inlineMedia: string | null
@@ -23029,6 +25861,7 @@ export namespace Prisma {
     ministrySlug: string | null
     published: boolean | null
     publishedAt: Date | null
+    expiresAt: Date | null
     sortOrder: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -23045,6 +25878,7 @@ export namespace Prisma {
     excerpt: number
     content: number
     imageUrl: number
+    imageAlt: number
     mediaType: number
     mediaUrl: number
     inlineMedia: number
@@ -23056,6 +25890,7 @@ export namespace Prisma {
     ministrySlug: number
     published: number
     publishedAt: number
+    expiresAt: number
     sortOrder: number
     createdAt: number
     updatedAt: number
@@ -23082,6 +25917,7 @@ export namespace Prisma {
     excerpt?: true
     content?: true
     imageUrl?: true
+    imageAlt?: true
     mediaType?: true
     mediaUrl?: true
     inlineMedia?: true
@@ -23093,6 +25929,7 @@ export namespace Prisma {
     ministrySlug?: true
     published?: true
     publishedAt?: true
+    expiresAt?: true
     sortOrder?: true
     createdAt?: true
     updatedAt?: true
@@ -23109,6 +25946,7 @@ export namespace Prisma {
     excerpt?: true
     content?: true
     imageUrl?: true
+    imageAlt?: true
     mediaType?: true
     mediaUrl?: true
     inlineMedia?: true
@@ -23120,6 +25958,7 @@ export namespace Prisma {
     ministrySlug?: true
     published?: true
     publishedAt?: true
+    expiresAt?: true
     sortOrder?: true
     createdAt?: true
     updatedAt?: true
@@ -23136,6 +25975,7 @@ export namespace Prisma {
     excerpt?: true
     content?: true
     imageUrl?: true
+    imageAlt?: true
     mediaType?: true
     mediaUrl?: true
     inlineMedia?: true
@@ -23147,6 +25987,7 @@ export namespace Prisma {
     ministrySlug?: true
     published?: true
     publishedAt?: true
+    expiresAt?: true
     sortOrder?: true
     createdAt?: true
     updatedAt?: true
@@ -23250,6 +26091,7 @@ export namespace Prisma {
     excerpt: string
     content: string
     imageUrl: string
+    imageAlt: string
     mediaType: string
     mediaUrl: string
     inlineMedia: string
@@ -23261,6 +26103,7 @@ export namespace Prisma {
     ministrySlug: string
     published: boolean
     publishedAt: Date
+    expiresAt: Date | null
     sortOrder: number
     createdAt: Date
     updatedAt: Date
@@ -23296,6 +26139,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     imageUrl?: boolean
+    imageAlt?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
     inlineMedia?: boolean
@@ -23307,6 +26151,7 @@ export namespace Prisma {
     ministrySlug?: boolean
     published?: boolean
     publishedAt?: boolean
+    expiresAt?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -23323,6 +26168,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     imageUrl?: boolean
+    imageAlt?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
     inlineMedia?: boolean
@@ -23334,6 +26180,7 @@ export namespace Prisma {
     ministrySlug?: boolean
     published?: boolean
     publishedAt?: boolean
+    expiresAt?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -23350,6 +26197,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     imageUrl?: boolean
+    imageAlt?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
     inlineMedia?: boolean
@@ -23361,6 +26209,7 @@ export namespace Prisma {
     ministrySlug?: boolean
     published?: boolean
     publishedAt?: boolean
+    expiresAt?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -23377,6 +26226,7 @@ export namespace Prisma {
     excerpt?: boolean
     content?: boolean
     imageUrl?: boolean
+    imageAlt?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
     inlineMedia?: boolean
@@ -23388,12 +26238,13 @@ export namespace Prisma {
     ministrySlug?: boolean
     published?: boolean
     publishedAt?: boolean
+    expiresAt?: boolean
     sortOrder?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type NewsItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "authorName" | "authorRole" | "authorImageUrl" | "publishedBy" | "excerpt" | "content" | "imageUrl" | "mediaType" | "mediaUrl" | "inlineMedia" | "tags" | "serviceTitle" | "serviceDate" | "serviceWhatToBring" | "serviceLocation" | "ministrySlug" | "published" | "publishedAt" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["newsItem"]>
+  export type NewsItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "authorName" | "authorRole" | "authorImageUrl" | "publishedBy" | "excerpt" | "content" | "imageUrl" | "imageAlt" | "mediaType" | "mediaUrl" | "inlineMedia" | "tags" | "serviceTitle" | "serviceDate" | "serviceWhatToBring" | "serviceLocation" | "ministrySlug" | "published" | "publishedAt" | "expiresAt" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["newsItem"]>
 
   export type $NewsItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "NewsItem"
@@ -23409,6 +26260,7 @@ export namespace Prisma {
       excerpt: string
       content: string
       imageUrl: string
+      imageAlt: string
       mediaType: string
       mediaUrl: string
       inlineMedia: string
@@ -23420,6 +26272,7 @@ export namespace Prisma {
       ministrySlug: string
       published: boolean
       publishedAt: Date
+      expiresAt: Date | null
       sortOrder: number
       createdAt: Date
       updatedAt: Date
@@ -23856,6 +26709,7 @@ export namespace Prisma {
     readonly excerpt: FieldRef<"NewsItem", 'String'>
     readonly content: FieldRef<"NewsItem", 'String'>
     readonly imageUrl: FieldRef<"NewsItem", 'String'>
+    readonly imageAlt: FieldRef<"NewsItem", 'String'>
     readonly mediaType: FieldRef<"NewsItem", 'String'>
     readonly mediaUrl: FieldRef<"NewsItem", 'String'>
     readonly inlineMedia: FieldRef<"NewsItem", 'String'>
@@ -23867,6 +26721,7 @@ export namespace Prisma {
     readonly ministrySlug: FieldRef<"NewsItem", 'String'>
     readonly published: FieldRef<"NewsItem", 'Boolean'>
     readonly publishedAt: FieldRef<"NewsItem", 'DateTime'>
+    readonly expiresAt: FieldRef<"NewsItem", 'DateTime'>
     readonly sortOrder: FieldRef<"NewsItem", 'Int'>
     readonly createdAt: FieldRef<"NewsItem", 'DateTime'>
     readonly updatedAt: FieldRef<"NewsItem", 'DateTime'>
@@ -24257,6 +27112,8 @@ export namespace Prisma {
   export type AnnouncementMinAggregateOutputType = {
     id: string | null
     title: string | null
+    shortMessage: string | null
+    eventDate: Date | null
     message: string | null
     mediaType: string | null
     mediaUrl: string | null
@@ -24274,6 +27131,8 @@ export namespace Prisma {
   export type AnnouncementMaxAggregateOutputType = {
     id: string | null
     title: string | null
+    shortMessage: string | null
+    eventDate: Date | null
     message: string | null
     mediaType: string | null
     mediaUrl: string | null
@@ -24291,6 +27150,8 @@ export namespace Prisma {
   export type AnnouncementCountAggregateOutputType = {
     id: number
     title: number
+    shortMessage: number
+    eventDate: number
     message: number
     mediaType: number
     mediaUrl: number
@@ -24318,6 +27179,8 @@ export namespace Prisma {
   export type AnnouncementMinAggregateInputType = {
     id?: true
     title?: true
+    shortMessage?: true
+    eventDate?: true
     message?: true
     mediaType?: true
     mediaUrl?: true
@@ -24335,6 +27198,8 @@ export namespace Prisma {
   export type AnnouncementMaxAggregateInputType = {
     id?: true
     title?: true
+    shortMessage?: true
+    eventDate?: true
     message?: true
     mediaType?: true
     mediaUrl?: true
@@ -24352,6 +27217,8 @@ export namespace Prisma {
   export type AnnouncementCountAggregateInputType = {
     id?: true
     title?: true
+    shortMessage?: true
+    eventDate?: true
     message?: true
     mediaType?: true
     mediaUrl?: true
@@ -24456,6 +27323,8 @@ export namespace Prisma {
   export type AnnouncementGroupByOutputType = {
     id: string
     title: string
+    shortMessage: string
+    eventDate: Date | null
     message: string
     mediaType: string
     mediaUrl: string
@@ -24492,6 +27361,8 @@ export namespace Prisma {
   export type AnnouncementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    shortMessage?: boolean
+    eventDate?: boolean
     message?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
@@ -24509,6 +27380,8 @@ export namespace Prisma {
   export type AnnouncementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    shortMessage?: boolean
+    eventDate?: boolean
     message?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
@@ -24526,6 +27399,8 @@ export namespace Prisma {
   export type AnnouncementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    shortMessage?: boolean
+    eventDate?: boolean
     message?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
@@ -24543,6 +27418,8 @@ export namespace Prisma {
   export type AnnouncementSelectScalar = {
     id?: boolean
     title?: boolean
+    shortMessage?: boolean
+    eventDate?: boolean
     message?: boolean
     mediaType?: boolean
     mediaUrl?: boolean
@@ -24557,7 +27434,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type AnnouncementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "message" | "mediaType" | "mediaUrl" | "linkUrl" | "linkLabel" | "ministrySlug" | "published" | "publishedAt" | "expiresAt" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["announcement"]>
+  export type AnnouncementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "shortMessage" | "eventDate" | "message" | "mediaType" | "mediaUrl" | "linkUrl" | "linkLabel" | "ministrySlug" | "published" | "publishedAt" | "expiresAt" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["announcement"]>
 
   export type $AnnouncementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Announcement"
@@ -24565,6 +27442,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       title: string
+      shortMessage: string
+      eventDate: Date | null
       message: string
       mediaType: string
       mediaUrl: string
@@ -25002,6 +27881,8 @@ export namespace Prisma {
   interface AnnouncementFieldRefs {
     readonly id: FieldRef<"Announcement", 'String'>
     readonly title: FieldRef<"Announcement", 'String'>
+    readonly shortMessage: FieldRef<"Announcement", 'String'>
+    readonly eventDate: FieldRef<"Announcement", 'DateTime'>
     readonly message: FieldRef<"Announcement", 'String'>
     readonly mediaType: FieldRef<"Announcement", 'String'>
     readonly mediaUrl: FieldRef<"Announcement", 'String'>
@@ -26426,6 +29307,7 @@ export namespace Prisma {
     email: 'email',
     displayName: 'displayName',
     passwordHash: 'passwordHash',
+    isPastoralTeam: 'isPastoralTeam',
     role: 'role',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -26447,6 +29329,18 @@ export namespace Prisma {
   export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+  export const AdminPasswordChangeChallengeScalarFieldEnum: {
+    adminId: 'adminId',
+    codeHash: 'codeHash',
+    newPasswordHash: 'newPasswordHash',
+    failedAttempts: 'failedAttempts',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
+  };
+
+  export type AdminPasswordChangeChallengeScalarFieldEnum = (typeof AdminPasswordChangeChallengeScalarFieldEnum)[keyof typeof AdminPasswordChangeChallengeScalarFieldEnum]
+
+
   export const SermonRecordingScalarFieldEnum: {
     id: 'id',
     title: 'title',
@@ -26454,6 +29348,8 @@ export namespace Prisma {
     dateLabel: 'dateLabel',
     series: 'series',
     description: 'description',
+    sermonNotes: 'sermonNotes',
+    coverImageUrl: 'coverImageUrl',
     postedBy: 'postedBy',
     audioUrl: 'audioUrl',
     mediaType: 'mediaType',
@@ -26482,6 +29378,7 @@ export namespace Prisma {
     location: 'location',
     description: 'description',
     category: 'category',
+    imageUrl: 'imageUrl',
     published: 'published',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt',
@@ -26501,6 +29398,7 @@ export namespace Prisma {
     bio: 'bio',
     contactEmail: 'contactEmail',
     contactPhone: 'contactPhone',
+    showContactDetails: 'showContactDetails',
     published: 'published',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt',
@@ -26529,6 +29427,9 @@ export namespace Prisma {
     message: 'message',
     confidential: 'confidential',
     isRead: 'isRead',
+    followUpStatus: 'followUpStatus',
+    privateNote: 'privateNote',
+    mayContact: 'mayContact',
     ip: 'ip',
     createdAt: 'createdAt'
   };
@@ -26574,12 +29475,14 @@ export namespace Prisma {
     slug: 'slug',
     name: 'name',
     icon: 'icon',
+    imageUrl: 'imageUrl',
     description: 'description',
     details: 'details',
     activities: 'activities',
     teamLeadName: 'teamLeadName',
     teamLeadEmail: 'teamLeadEmail',
     teamLeadPhone: 'teamLeadPhone',
+    showJoinButton: 'showJoinButton',
     published: 'published',
     sortOrder: 'sortOrder',
     rolesCustomized: 'rolesCustomized',
@@ -26617,6 +29520,9 @@ export namespace Prisma {
     details: 'details',
     aboutImageUrl: 'aboutImageUrl',
     imageUrl: 'imageUrl',
+    location: 'location',
+    visitingHours: 'visitingHours',
+    websiteUrl: 'websiteUrl',
     officeEmail: 'officeEmail',
     officePhone: 'officePhone',
     published: 'published',
@@ -26628,9 +29534,40 @@ export namespace Prisma {
   export type InstitutionScalarFieldEnum = (typeof InstitutionScalarFieldEnum)[keyof typeof InstitutionScalarFieldEnum]
 
 
+  export const ProgrammePageScalarFieldEnum: {
+    id: 'id',
+    slug: 'slug',
+    updateTag: 'updateTag',
+    title: 'title',
+    summary: 'summary',
+    image: 'image',
+    status: 'status',
+    subtitle: 'subtitle',
+    description: 'description',
+    storyHeading: 'storyHeading',
+    story: 'story',
+    audience: 'audience',
+    approachHeading: 'approachHeading',
+    approach: 'approach',
+    photos: 'photos',
+    teamIntro: 'teamIntro',
+    team: 'team',
+    spotlightText: 'spotlightText',
+    showOnHome: 'showOnHome',
+    published: 'published',
+    deleted: 'deleted',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProgrammePageScalarFieldEnum = (typeof ProgrammePageScalarFieldEnum)[keyof typeof ProgrammePageScalarFieldEnum]
+
+
   export const InstitutionLeadershipScalarFieldEnum: {
     id: 'id',
     institutionId: 'institutionId',
+    sourceLeaderId: 'sourceLeaderId',
     name: 'name',
     title: 'title',
     position: 'position',
@@ -26638,6 +29575,7 @@ export namespace Prisma {
     contactEmail: 'contactEmail',
     contactPhone: 'contactPhone',
     imageUrl: 'imageUrl',
+    showContactDetails: 'showContactDetails',
     published: 'published',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt',
@@ -26652,6 +29590,7 @@ export namespace Prisma {
     slug: 'slug',
     title: 'title',
     description: 'description',
+    eventDate: 'eventDate',
     coverUrl: 'coverUrl',
     published: 'published',
     sortOrder: 'sortOrder',
@@ -26669,6 +29608,7 @@ export namespace Prisma {
     url: 'url',
     thumbUrl: 'thumbUrl',
     caption: 'caption',
+    description: 'description',
     published: 'published',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt',
@@ -26700,6 +29640,8 @@ export namespace Prisma {
     message: 'message',
     teamSlug: 'teamSlug',
     isRead: 'isRead',
+    status: 'status',
+    privateNote: 'privateNote',
     createdAt: 'createdAt'
   };
 
@@ -26717,6 +29659,7 @@ export namespace Prisma {
     excerpt: 'excerpt',
     content: 'content',
     imageUrl: 'imageUrl',
+    imageAlt: 'imageAlt',
     mediaType: 'mediaType',
     mediaUrl: 'mediaUrl',
     inlineMedia: 'inlineMedia',
@@ -26728,6 +29671,7 @@ export namespace Prisma {
     ministrySlug: 'ministrySlug',
     published: 'published',
     publishedAt: 'publishedAt',
+    expiresAt: 'expiresAt',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -26739,6 +29683,8 @@ export namespace Prisma {
   export const AnnouncementScalarFieldEnum: {
     id: 'id',
     title: 'title',
+    shortMessage: 'shortMessage',
+    eventDate: 'eventDate',
     message: 'message',
     mediaType: 'mediaType',
     mediaUrl: 'mediaUrl',
@@ -26799,6 +29745,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Role'
    */
   export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
@@ -26809,13 +29762,6 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -26844,10 +29790,12 @@ export namespace Prisma {
     email?: StringFilter<"Admin"> | string
     displayName?: StringFilter<"Admin"> | string
     passwordHash?: StringFilter<"Admin"> | string
+    isPastoralTeam?: BoolFilter<"Admin"> | boolean
     role?: EnumRoleFilter<"Admin"> | $Enums.Role
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
     sessions?: SessionListRelationFilter
+    passwordChangeChallenge?: XOR<AdminPasswordChangeChallengeNullableScalarRelationFilter, AdminPasswordChangeChallengeWhereInput> | null
   }
 
   export type AdminOrderByWithRelationInput = {
@@ -26855,10 +29803,12 @@ export namespace Prisma {
     email?: SortOrder
     displayName?: SortOrder
     passwordHash?: SortOrder
+    isPastoralTeam?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     sessions?: SessionOrderByRelationAggregateInput
+    passwordChangeChallenge?: AdminPasswordChangeChallengeOrderByWithRelationInput
   }
 
   export type AdminWhereUniqueInput = Prisma.AtLeast<{
@@ -26869,10 +29819,12 @@ export namespace Prisma {
     NOT?: AdminWhereInput | AdminWhereInput[]
     displayName?: StringFilter<"Admin"> | string
     passwordHash?: StringFilter<"Admin"> | string
+    isPastoralTeam?: BoolFilter<"Admin"> | boolean
     role?: EnumRoleFilter<"Admin"> | $Enums.Role
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
     sessions?: SessionListRelationFilter
+    passwordChangeChallenge?: XOR<AdminPasswordChangeChallengeNullableScalarRelationFilter, AdminPasswordChangeChallengeWhereInput> | null
   }, "id" | "email">
 
   export type AdminOrderByWithAggregationInput = {
@@ -26880,6 +29832,7 @@ export namespace Prisma {
     email?: SortOrder
     displayName?: SortOrder
     passwordHash?: SortOrder
+    isPastoralTeam?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -26896,6 +29849,7 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"Admin"> | string
     displayName?: StringWithAggregatesFilter<"Admin"> | string
     passwordHash?: StringWithAggregatesFilter<"Admin"> | string
+    isPastoralTeam?: BoolWithAggregatesFilter<"Admin"> | boolean
     role?: EnumRoleWithAggregatesFilter<"Admin"> | $Enums.Role
     createdAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
@@ -26966,6 +29920,68 @@ export namespace Prisma {
     userAgent?: StringNullableWithAggregatesFilter<"Session"> | string | null
   }
 
+  export type AdminPasswordChangeChallengeWhereInput = {
+    AND?: AdminPasswordChangeChallengeWhereInput | AdminPasswordChangeChallengeWhereInput[]
+    OR?: AdminPasswordChangeChallengeWhereInput[]
+    NOT?: AdminPasswordChangeChallengeWhereInput | AdminPasswordChangeChallengeWhereInput[]
+    adminId?: StringFilter<"AdminPasswordChangeChallenge"> | string
+    codeHash?: StringFilter<"AdminPasswordChangeChallenge"> | string
+    newPasswordHash?: StringFilter<"AdminPasswordChangeChallenge"> | string
+    failedAttempts?: IntFilter<"AdminPasswordChangeChallenge"> | number
+    expiresAt?: DateTimeFilter<"AdminPasswordChangeChallenge"> | Date | string
+    createdAt?: DateTimeFilter<"AdminPasswordChangeChallenge"> | Date | string
+    admin?: XOR<AdminScalarRelationFilter, AdminWhereInput>
+  }
+
+  export type AdminPasswordChangeChallengeOrderByWithRelationInput = {
+    adminId?: SortOrder
+    codeHash?: SortOrder
+    newPasswordHash?: SortOrder
+    failedAttempts?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    admin?: AdminOrderByWithRelationInput
+  }
+
+  export type AdminPasswordChangeChallengeWhereUniqueInput = Prisma.AtLeast<{
+    adminId?: string
+    AND?: AdminPasswordChangeChallengeWhereInput | AdminPasswordChangeChallengeWhereInput[]
+    OR?: AdminPasswordChangeChallengeWhereInput[]
+    NOT?: AdminPasswordChangeChallengeWhereInput | AdminPasswordChangeChallengeWhereInput[]
+    codeHash?: StringFilter<"AdminPasswordChangeChallenge"> | string
+    newPasswordHash?: StringFilter<"AdminPasswordChangeChallenge"> | string
+    failedAttempts?: IntFilter<"AdminPasswordChangeChallenge"> | number
+    expiresAt?: DateTimeFilter<"AdminPasswordChangeChallenge"> | Date | string
+    createdAt?: DateTimeFilter<"AdminPasswordChangeChallenge"> | Date | string
+    admin?: XOR<AdminScalarRelationFilter, AdminWhereInput>
+  }, "adminId">
+
+  export type AdminPasswordChangeChallengeOrderByWithAggregationInput = {
+    adminId?: SortOrder
+    codeHash?: SortOrder
+    newPasswordHash?: SortOrder
+    failedAttempts?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: AdminPasswordChangeChallengeCountOrderByAggregateInput
+    _avg?: AdminPasswordChangeChallengeAvgOrderByAggregateInput
+    _max?: AdminPasswordChangeChallengeMaxOrderByAggregateInput
+    _min?: AdminPasswordChangeChallengeMinOrderByAggregateInput
+    _sum?: AdminPasswordChangeChallengeSumOrderByAggregateInput
+  }
+
+  export type AdminPasswordChangeChallengeScalarWhereWithAggregatesInput = {
+    AND?: AdminPasswordChangeChallengeScalarWhereWithAggregatesInput | AdminPasswordChangeChallengeScalarWhereWithAggregatesInput[]
+    OR?: AdminPasswordChangeChallengeScalarWhereWithAggregatesInput[]
+    NOT?: AdminPasswordChangeChallengeScalarWhereWithAggregatesInput | AdminPasswordChangeChallengeScalarWhereWithAggregatesInput[]
+    adminId?: StringWithAggregatesFilter<"AdminPasswordChangeChallenge"> | string
+    codeHash?: StringWithAggregatesFilter<"AdminPasswordChangeChallenge"> | string
+    newPasswordHash?: StringWithAggregatesFilter<"AdminPasswordChangeChallenge"> | string
+    failedAttempts?: IntWithAggregatesFilter<"AdminPasswordChangeChallenge"> | number
+    expiresAt?: DateTimeWithAggregatesFilter<"AdminPasswordChangeChallenge"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"AdminPasswordChangeChallenge"> | Date | string
+  }
+
   export type SermonRecordingWhereInput = {
     AND?: SermonRecordingWhereInput | SermonRecordingWhereInput[]
     OR?: SermonRecordingWhereInput[]
@@ -26976,6 +29992,8 @@ export namespace Prisma {
     dateLabel?: StringFilter<"SermonRecording"> | string
     series?: StringFilter<"SermonRecording"> | string
     description?: StringFilter<"SermonRecording"> | string
+    sermonNotes?: StringFilter<"SermonRecording"> | string
+    coverImageUrl?: StringFilter<"SermonRecording"> | string
     postedBy?: StringFilter<"SermonRecording"> | string
     audioUrl?: StringFilter<"SermonRecording"> | string
     mediaType?: StringFilter<"SermonRecording"> | string
@@ -27000,6 +30018,8 @@ export namespace Prisma {
     dateLabel?: SortOrder
     series?: SortOrder
     description?: SortOrder
+    sermonNotes?: SortOrder
+    coverImageUrl?: SortOrder
     postedBy?: SortOrder
     audioUrl?: SortOrder
     mediaType?: SortOrder
@@ -27027,6 +30047,8 @@ export namespace Prisma {
     dateLabel?: StringFilter<"SermonRecording"> | string
     series?: StringFilter<"SermonRecording"> | string
     description?: StringFilter<"SermonRecording"> | string
+    sermonNotes?: StringFilter<"SermonRecording"> | string
+    coverImageUrl?: StringFilter<"SermonRecording"> | string
     postedBy?: StringFilter<"SermonRecording"> | string
     audioUrl?: StringFilter<"SermonRecording"> | string
     mediaType?: StringFilter<"SermonRecording"> | string
@@ -27051,6 +30073,8 @@ export namespace Prisma {
     dateLabel?: SortOrder
     series?: SortOrder
     description?: SortOrder
+    sermonNotes?: SortOrder
+    coverImageUrl?: SortOrder
     postedBy?: SortOrder
     audioUrl?: SortOrder
     mediaType?: SortOrder
@@ -27083,6 +30107,8 @@ export namespace Prisma {
     dateLabel?: StringWithAggregatesFilter<"SermonRecording"> | string
     series?: StringWithAggregatesFilter<"SermonRecording"> | string
     description?: StringWithAggregatesFilter<"SermonRecording"> | string
+    sermonNotes?: StringWithAggregatesFilter<"SermonRecording"> | string
+    coverImageUrl?: StringWithAggregatesFilter<"SermonRecording"> | string
     postedBy?: StringWithAggregatesFilter<"SermonRecording"> | string
     audioUrl?: StringWithAggregatesFilter<"SermonRecording"> | string
     mediaType?: StringWithAggregatesFilter<"SermonRecording"> | string
@@ -27111,6 +30137,7 @@ export namespace Prisma {
     location?: StringFilter<"ChurchEvent"> | string
     description?: StringFilter<"ChurchEvent"> | string
     category?: StringFilter<"ChurchEvent"> | string
+    imageUrl?: StringFilter<"ChurchEvent"> | string
     published?: BoolFilter<"ChurchEvent"> | boolean
     sortOrder?: IntFilter<"ChurchEvent"> | number
     createdAt?: DateTimeFilter<"ChurchEvent"> | Date | string
@@ -27125,6 +30152,7 @@ export namespace Prisma {
     location?: SortOrder
     description?: SortOrder
     category?: SortOrder
+    imageUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -27142,6 +30170,7 @@ export namespace Prisma {
     location?: StringFilter<"ChurchEvent"> | string
     description?: StringFilter<"ChurchEvent"> | string
     category?: StringFilter<"ChurchEvent"> | string
+    imageUrl?: StringFilter<"ChurchEvent"> | string
     published?: BoolFilter<"ChurchEvent"> | boolean
     sortOrder?: IntFilter<"ChurchEvent"> | number
     createdAt?: DateTimeFilter<"ChurchEvent"> | Date | string
@@ -27156,6 +30185,7 @@ export namespace Prisma {
     location?: SortOrder
     description?: SortOrder
     category?: SortOrder
+    imageUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -27178,6 +30208,7 @@ export namespace Prisma {
     location?: StringWithAggregatesFilter<"ChurchEvent"> | string
     description?: StringWithAggregatesFilter<"ChurchEvent"> | string
     category?: StringWithAggregatesFilter<"ChurchEvent"> | string
+    imageUrl?: StringWithAggregatesFilter<"ChurchEvent"> | string
     published?: BoolWithAggregatesFilter<"ChurchEvent"> | boolean
     sortOrder?: IntWithAggregatesFilter<"ChurchEvent"> | number
     createdAt?: DateTimeWithAggregatesFilter<"ChurchEvent"> | Date | string
@@ -27197,6 +30228,7 @@ export namespace Prisma {
     bio?: StringFilter<"LeadershipPerson"> | string
     contactEmail?: StringFilter<"LeadershipPerson"> | string
     contactPhone?: StringFilter<"LeadershipPerson"> | string
+    showContactDetails?: BoolFilter<"LeadershipPerson"> | boolean
     published?: BoolFilter<"LeadershipPerson"> | boolean
     sortOrder?: IntFilter<"LeadershipPerson"> | number
     createdAt?: DateTimeFilter<"LeadershipPerson"> | Date | string
@@ -27213,6 +30245,7 @@ export namespace Prisma {
     bio?: SortOrder
     contactEmail?: SortOrder
     contactPhone?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -27232,6 +30265,7 @@ export namespace Prisma {
     bio?: StringFilter<"LeadershipPerson"> | string
     contactEmail?: StringFilter<"LeadershipPerson"> | string
     contactPhone?: StringFilter<"LeadershipPerson"> | string
+    showContactDetails?: BoolFilter<"LeadershipPerson"> | boolean
     published?: BoolFilter<"LeadershipPerson"> | boolean
     sortOrder?: IntFilter<"LeadershipPerson"> | number
     createdAt?: DateTimeFilter<"LeadershipPerson"> | Date | string
@@ -27248,6 +30282,7 @@ export namespace Prisma {
     bio?: SortOrder
     contactEmail?: SortOrder
     contactPhone?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -27272,6 +30307,7 @@ export namespace Prisma {
     bio?: StringWithAggregatesFilter<"LeadershipPerson"> | string
     contactEmail?: StringWithAggregatesFilter<"LeadershipPerson"> | string
     contactPhone?: StringWithAggregatesFilter<"LeadershipPerson"> | string
+    showContactDetails?: BoolWithAggregatesFilter<"LeadershipPerson"> | boolean
     published?: BoolWithAggregatesFilter<"LeadershipPerson"> | boolean
     sortOrder?: IntWithAggregatesFilter<"LeadershipPerson"> | number
     createdAt?: DateTimeWithAggregatesFilter<"LeadershipPerson"> | Date | string
@@ -27341,6 +30377,9 @@ export namespace Prisma {
     message?: StringFilter<"PrayerSubmission"> | string
     confidential?: BoolFilter<"PrayerSubmission"> | boolean
     isRead?: BoolFilter<"PrayerSubmission"> | boolean
+    followUpStatus?: StringFilter<"PrayerSubmission"> | string
+    privateNote?: StringFilter<"PrayerSubmission"> | string
+    mayContact?: BoolFilter<"PrayerSubmission"> | boolean
     ip?: StringNullableFilter<"PrayerSubmission"> | string | null
     createdAt?: DateTimeFilter<"PrayerSubmission"> | Date | string
   }
@@ -27353,6 +30392,9 @@ export namespace Prisma {
     message?: SortOrder
     confidential?: SortOrder
     isRead?: SortOrder
+    followUpStatus?: SortOrder
+    privateNote?: SortOrder
+    mayContact?: SortOrder
     ip?: SortOrderInput | SortOrder
     createdAt?: SortOrder
   }
@@ -27368,6 +30410,9 @@ export namespace Prisma {
     message?: StringFilter<"PrayerSubmission"> | string
     confidential?: BoolFilter<"PrayerSubmission"> | boolean
     isRead?: BoolFilter<"PrayerSubmission"> | boolean
+    followUpStatus?: StringFilter<"PrayerSubmission"> | string
+    privateNote?: StringFilter<"PrayerSubmission"> | string
+    mayContact?: BoolFilter<"PrayerSubmission"> | boolean
     ip?: StringNullableFilter<"PrayerSubmission"> | string | null
     createdAt?: DateTimeFilter<"PrayerSubmission"> | Date | string
   }, "id">
@@ -27380,6 +30425,9 @@ export namespace Prisma {
     message?: SortOrder
     confidential?: SortOrder
     isRead?: SortOrder
+    followUpStatus?: SortOrder
+    privateNote?: SortOrder
+    mayContact?: SortOrder
     ip?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: PrayerSubmissionCountOrderByAggregateInput
@@ -27398,6 +30446,9 @@ export namespace Prisma {
     message?: StringWithAggregatesFilter<"PrayerSubmission"> | string
     confidential?: BoolWithAggregatesFilter<"PrayerSubmission"> | boolean
     isRead?: BoolWithAggregatesFilter<"PrayerSubmission"> | boolean
+    followUpStatus?: StringWithAggregatesFilter<"PrayerSubmission"> | string
+    privateNote?: StringWithAggregatesFilter<"PrayerSubmission"> | string
+    mayContact?: BoolWithAggregatesFilter<"PrayerSubmission"> | boolean
     ip?: StringNullableWithAggregatesFilter<"PrayerSubmission"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PrayerSubmission"> | Date | string
   }
@@ -27579,12 +30630,14 @@ export namespace Prisma {
     slug?: StringFilter<"Ministry"> | string
     name?: StringFilter<"Ministry"> | string
     icon?: StringFilter<"Ministry"> | string
+    imageUrl?: StringFilter<"Ministry"> | string
     description?: StringFilter<"Ministry"> | string
     details?: StringFilter<"Ministry"> | string
     activities?: StringFilter<"Ministry"> | string
     teamLeadName?: StringFilter<"Ministry"> | string
     teamLeadEmail?: StringFilter<"Ministry"> | string
     teamLeadPhone?: StringFilter<"Ministry"> | string
+    showJoinButton?: BoolFilter<"Ministry"> | boolean
     published?: BoolFilter<"Ministry"> | boolean
     sortOrder?: IntFilter<"Ministry"> | number
     rolesCustomized?: BoolFilter<"Ministry"> | boolean
@@ -27598,12 +30651,14 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     icon?: SortOrder
+    imageUrl?: SortOrder
     description?: SortOrder
     details?: SortOrder
     activities?: SortOrder
     teamLeadName?: SortOrder
     teamLeadEmail?: SortOrder
     teamLeadPhone?: SortOrder
+    showJoinButton?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     rolesCustomized?: SortOrder
@@ -27620,12 +30675,14 @@ export namespace Prisma {
     NOT?: MinistryWhereInput | MinistryWhereInput[]
     name?: StringFilter<"Ministry"> | string
     icon?: StringFilter<"Ministry"> | string
+    imageUrl?: StringFilter<"Ministry"> | string
     description?: StringFilter<"Ministry"> | string
     details?: StringFilter<"Ministry"> | string
     activities?: StringFilter<"Ministry"> | string
     teamLeadName?: StringFilter<"Ministry"> | string
     teamLeadEmail?: StringFilter<"Ministry"> | string
     teamLeadPhone?: StringFilter<"Ministry"> | string
+    showJoinButton?: BoolFilter<"Ministry"> | boolean
     published?: BoolFilter<"Ministry"> | boolean
     sortOrder?: IntFilter<"Ministry"> | number
     rolesCustomized?: BoolFilter<"Ministry"> | boolean
@@ -27639,12 +30696,14 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     icon?: SortOrder
+    imageUrl?: SortOrder
     description?: SortOrder
     details?: SortOrder
     activities?: SortOrder
     teamLeadName?: SortOrder
     teamLeadEmail?: SortOrder
     teamLeadPhone?: SortOrder
+    showJoinButton?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     rolesCustomized?: SortOrder
@@ -27665,12 +30724,14 @@ export namespace Prisma {
     slug?: StringWithAggregatesFilter<"Ministry"> | string
     name?: StringWithAggregatesFilter<"Ministry"> | string
     icon?: StringWithAggregatesFilter<"Ministry"> | string
+    imageUrl?: StringWithAggregatesFilter<"Ministry"> | string
     description?: StringWithAggregatesFilter<"Ministry"> | string
     details?: StringWithAggregatesFilter<"Ministry"> | string
     activities?: StringWithAggregatesFilter<"Ministry"> | string
     teamLeadName?: StringWithAggregatesFilter<"Ministry"> | string
     teamLeadEmail?: StringWithAggregatesFilter<"Ministry"> | string
     teamLeadPhone?: StringWithAggregatesFilter<"Ministry"> | string
+    showJoinButton?: BoolWithAggregatesFilter<"Ministry"> | boolean
     published?: BoolWithAggregatesFilter<"Ministry"> | boolean
     sortOrder?: IntWithAggregatesFilter<"Ministry"> | number
     rolesCustomized?: BoolWithAggregatesFilter<"Ministry"> | boolean
@@ -27782,6 +30843,9 @@ export namespace Prisma {
     details?: StringFilter<"Institution"> | string
     aboutImageUrl?: StringFilter<"Institution"> | string
     imageUrl?: StringFilter<"Institution"> | string
+    location?: StringFilter<"Institution"> | string
+    visitingHours?: StringFilter<"Institution"> | string
+    websiteUrl?: StringFilter<"Institution"> | string
     officeEmail?: StringFilter<"Institution"> | string
     officePhone?: StringFilter<"Institution"> | string
     published?: BoolFilter<"Institution"> | boolean
@@ -27800,6 +30864,9 @@ export namespace Prisma {
     details?: SortOrder
     aboutImageUrl?: SortOrder
     imageUrl?: SortOrder
+    location?: SortOrder
+    visitingHours?: SortOrder
+    websiteUrl?: SortOrder
     officeEmail?: SortOrder
     officePhone?: SortOrder
     published?: SortOrder
@@ -27821,6 +30888,9 @@ export namespace Prisma {
     details?: StringFilter<"Institution"> | string
     aboutImageUrl?: StringFilter<"Institution"> | string
     imageUrl?: StringFilter<"Institution"> | string
+    location?: StringFilter<"Institution"> | string
+    visitingHours?: StringFilter<"Institution"> | string
+    websiteUrl?: StringFilter<"Institution"> | string
     officeEmail?: StringFilter<"Institution"> | string
     officePhone?: StringFilter<"Institution"> | string
     published?: BoolFilter<"Institution"> | boolean
@@ -27839,6 +30909,9 @@ export namespace Prisma {
     details?: SortOrder
     aboutImageUrl?: SortOrder
     imageUrl?: SortOrder
+    location?: SortOrder
+    visitingHours?: SortOrder
+    websiteUrl?: SortOrder
     officeEmail?: SortOrder
     officePhone?: SortOrder
     published?: SortOrder
@@ -27864,6 +30937,9 @@ export namespace Prisma {
     details?: StringWithAggregatesFilter<"Institution"> | string
     aboutImageUrl?: StringWithAggregatesFilter<"Institution"> | string
     imageUrl?: StringWithAggregatesFilter<"Institution"> | string
+    location?: StringWithAggregatesFilter<"Institution"> | string
+    visitingHours?: StringWithAggregatesFilter<"Institution"> | string
+    websiteUrl?: StringWithAggregatesFilter<"Institution"> | string
     officeEmail?: StringWithAggregatesFilter<"Institution"> | string
     officePhone?: StringWithAggregatesFilter<"Institution"> | string
     published?: BoolWithAggregatesFilter<"Institution"> | boolean
@@ -27872,12 +30948,162 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Institution"> | Date | string
   }
 
+  export type ProgrammePageWhereInput = {
+    AND?: ProgrammePageWhereInput | ProgrammePageWhereInput[]
+    OR?: ProgrammePageWhereInput[]
+    NOT?: ProgrammePageWhereInput | ProgrammePageWhereInput[]
+    id?: StringFilter<"ProgrammePage"> | string
+    slug?: StringFilter<"ProgrammePage"> | string
+    updateTag?: StringFilter<"ProgrammePage"> | string
+    title?: StringFilter<"ProgrammePage"> | string
+    summary?: StringFilter<"ProgrammePage"> | string
+    image?: StringFilter<"ProgrammePage"> | string
+    status?: StringFilter<"ProgrammePage"> | string
+    subtitle?: StringFilter<"ProgrammePage"> | string
+    description?: StringFilter<"ProgrammePage"> | string
+    storyHeading?: StringFilter<"ProgrammePage"> | string
+    story?: StringFilter<"ProgrammePage"> | string
+    audience?: StringFilter<"ProgrammePage"> | string
+    approachHeading?: StringFilter<"ProgrammePage"> | string
+    approach?: StringFilter<"ProgrammePage"> | string
+    photos?: StringFilter<"ProgrammePage"> | string
+    teamIntro?: StringFilter<"ProgrammePage"> | string
+    team?: StringFilter<"ProgrammePage"> | string
+    spotlightText?: StringFilter<"ProgrammePage"> | string
+    showOnHome?: BoolFilter<"ProgrammePage"> | boolean
+    published?: BoolFilter<"ProgrammePage"> | boolean
+    deleted?: BoolFilter<"ProgrammePage"> | boolean
+    sortOrder?: IntFilter<"ProgrammePage"> | number
+    createdAt?: DateTimeFilter<"ProgrammePage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProgrammePage"> | Date | string
+  }
+
+  export type ProgrammePageOrderByWithRelationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    updateTag?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    image?: SortOrder
+    status?: SortOrder
+    subtitle?: SortOrder
+    description?: SortOrder
+    storyHeading?: SortOrder
+    story?: SortOrder
+    audience?: SortOrder
+    approachHeading?: SortOrder
+    approach?: SortOrder
+    photos?: SortOrder
+    teamIntro?: SortOrder
+    team?: SortOrder
+    spotlightText?: SortOrder
+    showOnHome?: SortOrder
+    published?: SortOrder
+    deleted?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProgrammePageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    slug?: string
+    updateTag?: string
+    AND?: ProgrammePageWhereInput | ProgrammePageWhereInput[]
+    OR?: ProgrammePageWhereInput[]
+    NOT?: ProgrammePageWhereInput | ProgrammePageWhereInput[]
+    title?: StringFilter<"ProgrammePage"> | string
+    summary?: StringFilter<"ProgrammePage"> | string
+    image?: StringFilter<"ProgrammePage"> | string
+    status?: StringFilter<"ProgrammePage"> | string
+    subtitle?: StringFilter<"ProgrammePage"> | string
+    description?: StringFilter<"ProgrammePage"> | string
+    storyHeading?: StringFilter<"ProgrammePage"> | string
+    story?: StringFilter<"ProgrammePage"> | string
+    audience?: StringFilter<"ProgrammePage"> | string
+    approachHeading?: StringFilter<"ProgrammePage"> | string
+    approach?: StringFilter<"ProgrammePage"> | string
+    photos?: StringFilter<"ProgrammePage"> | string
+    teamIntro?: StringFilter<"ProgrammePage"> | string
+    team?: StringFilter<"ProgrammePage"> | string
+    spotlightText?: StringFilter<"ProgrammePage"> | string
+    showOnHome?: BoolFilter<"ProgrammePage"> | boolean
+    published?: BoolFilter<"ProgrammePage"> | boolean
+    deleted?: BoolFilter<"ProgrammePage"> | boolean
+    sortOrder?: IntFilter<"ProgrammePage"> | number
+    createdAt?: DateTimeFilter<"ProgrammePage"> | Date | string
+    updatedAt?: DateTimeFilter<"ProgrammePage"> | Date | string
+  }, "id" | "slug" | "updateTag">
+
+  export type ProgrammePageOrderByWithAggregationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    updateTag?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    image?: SortOrder
+    status?: SortOrder
+    subtitle?: SortOrder
+    description?: SortOrder
+    storyHeading?: SortOrder
+    story?: SortOrder
+    audience?: SortOrder
+    approachHeading?: SortOrder
+    approach?: SortOrder
+    photos?: SortOrder
+    teamIntro?: SortOrder
+    team?: SortOrder
+    spotlightText?: SortOrder
+    showOnHome?: SortOrder
+    published?: SortOrder
+    deleted?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProgrammePageCountOrderByAggregateInput
+    _avg?: ProgrammePageAvgOrderByAggregateInput
+    _max?: ProgrammePageMaxOrderByAggregateInput
+    _min?: ProgrammePageMinOrderByAggregateInput
+    _sum?: ProgrammePageSumOrderByAggregateInput
+  }
+
+  export type ProgrammePageScalarWhereWithAggregatesInput = {
+    AND?: ProgrammePageScalarWhereWithAggregatesInput | ProgrammePageScalarWhereWithAggregatesInput[]
+    OR?: ProgrammePageScalarWhereWithAggregatesInput[]
+    NOT?: ProgrammePageScalarWhereWithAggregatesInput | ProgrammePageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    slug?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    updateTag?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    title?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    summary?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    image?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    status?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    subtitle?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    description?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    storyHeading?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    story?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    audience?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    approachHeading?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    approach?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    photos?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    teamIntro?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    team?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    spotlightText?: StringWithAggregatesFilter<"ProgrammePage"> | string
+    showOnHome?: BoolWithAggregatesFilter<"ProgrammePage"> | boolean
+    published?: BoolWithAggregatesFilter<"ProgrammePage"> | boolean
+    deleted?: BoolWithAggregatesFilter<"ProgrammePage"> | boolean
+    sortOrder?: IntWithAggregatesFilter<"ProgrammePage"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"ProgrammePage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProgrammePage"> | Date | string
+  }
+
   export type InstitutionLeadershipWhereInput = {
     AND?: InstitutionLeadershipWhereInput | InstitutionLeadershipWhereInput[]
     OR?: InstitutionLeadershipWhereInput[]
     NOT?: InstitutionLeadershipWhereInput | InstitutionLeadershipWhereInput[]
     id?: StringFilter<"InstitutionLeadership"> | string
     institutionId?: StringFilter<"InstitutionLeadership"> | string
+    sourceLeaderId?: StringNullableFilter<"InstitutionLeadership"> | string | null
     name?: StringFilter<"InstitutionLeadership"> | string
     title?: StringFilter<"InstitutionLeadership"> | string
     position?: StringFilter<"InstitutionLeadership"> | string
@@ -27885,6 +31111,7 @@ export namespace Prisma {
     contactEmail?: StringFilter<"InstitutionLeadership"> | string
     contactPhone?: StringFilter<"InstitutionLeadership"> | string
     imageUrl?: StringFilter<"InstitutionLeadership"> | string
+    showContactDetails?: BoolFilter<"InstitutionLeadership"> | boolean
     published?: BoolFilter<"InstitutionLeadership"> | boolean
     sortOrder?: IntFilter<"InstitutionLeadership"> | number
     createdAt?: DateTimeFilter<"InstitutionLeadership"> | Date | string
@@ -27895,6 +31122,7 @@ export namespace Prisma {
   export type InstitutionLeadershipOrderByWithRelationInput = {
     id?: SortOrder
     institutionId?: SortOrder
+    sourceLeaderId?: SortOrderInput | SortOrder
     name?: SortOrder
     title?: SortOrder
     position?: SortOrder
@@ -27902,6 +31130,7 @@ export namespace Prisma {
     contactEmail?: SortOrder
     contactPhone?: SortOrder
     imageUrl?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -27915,6 +31144,7 @@ export namespace Prisma {
     OR?: InstitutionLeadershipWhereInput[]
     NOT?: InstitutionLeadershipWhereInput | InstitutionLeadershipWhereInput[]
     institutionId?: StringFilter<"InstitutionLeadership"> | string
+    sourceLeaderId?: StringNullableFilter<"InstitutionLeadership"> | string | null
     name?: StringFilter<"InstitutionLeadership"> | string
     title?: StringFilter<"InstitutionLeadership"> | string
     position?: StringFilter<"InstitutionLeadership"> | string
@@ -27922,6 +31152,7 @@ export namespace Prisma {
     contactEmail?: StringFilter<"InstitutionLeadership"> | string
     contactPhone?: StringFilter<"InstitutionLeadership"> | string
     imageUrl?: StringFilter<"InstitutionLeadership"> | string
+    showContactDetails?: BoolFilter<"InstitutionLeadership"> | boolean
     published?: BoolFilter<"InstitutionLeadership"> | boolean
     sortOrder?: IntFilter<"InstitutionLeadership"> | number
     createdAt?: DateTimeFilter<"InstitutionLeadership"> | Date | string
@@ -27932,6 +31163,7 @@ export namespace Prisma {
   export type InstitutionLeadershipOrderByWithAggregationInput = {
     id?: SortOrder
     institutionId?: SortOrder
+    sourceLeaderId?: SortOrderInput | SortOrder
     name?: SortOrder
     title?: SortOrder
     position?: SortOrder
@@ -27939,6 +31171,7 @@ export namespace Prisma {
     contactEmail?: SortOrder
     contactPhone?: SortOrder
     imageUrl?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -27956,6 +31189,7 @@ export namespace Prisma {
     NOT?: InstitutionLeadershipScalarWhereWithAggregatesInput | InstitutionLeadershipScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
     institutionId?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
+    sourceLeaderId?: StringNullableWithAggregatesFilter<"InstitutionLeadership"> | string | null
     name?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
     title?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
     position?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
@@ -27963,6 +31197,7 @@ export namespace Prisma {
     contactEmail?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
     contactPhone?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
     imageUrl?: StringWithAggregatesFilter<"InstitutionLeadership"> | string
+    showContactDetails?: BoolWithAggregatesFilter<"InstitutionLeadership"> | boolean
     published?: BoolWithAggregatesFilter<"InstitutionLeadership"> | boolean
     sortOrder?: IntWithAggregatesFilter<"InstitutionLeadership"> | number
     createdAt?: DateTimeWithAggregatesFilter<"InstitutionLeadership"> | Date | string
@@ -27977,6 +31212,7 @@ export namespace Prisma {
     slug?: StringFilter<"GalleryFolder"> | string
     title?: StringFilter<"GalleryFolder"> | string
     description?: StringFilter<"GalleryFolder"> | string
+    eventDate?: StringFilter<"GalleryFolder"> | string
     coverUrl?: StringFilter<"GalleryFolder"> | string
     published?: BoolFilter<"GalleryFolder"> | boolean
     sortOrder?: IntFilter<"GalleryFolder"> | number
@@ -27990,6 +31226,7 @@ export namespace Prisma {
     slug?: SortOrder
     title?: SortOrder
     description?: SortOrder
+    eventDate?: SortOrder
     coverUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
@@ -28006,6 +31243,7 @@ export namespace Prisma {
     NOT?: GalleryFolderWhereInput | GalleryFolderWhereInput[]
     title?: StringFilter<"GalleryFolder"> | string
     description?: StringFilter<"GalleryFolder"> | string
+    eventDate?: StringFilter<"GalleryFolder"> | string
     coverUrl?: StringFilter<"GalleryFolder"> | string
     published?: BoolFilter<"GalleryFolder"> | boolean
     sortOrder?: IntFilter<"GalleryFolder"> | number
@@ -28019,6 +31257,7 @@ export namespace Prisma {
     slug?: SortOrder
     title?: SortOrder
     description?: SortOrder
+    eventDate?: SortOrder
     coverUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
@@ -28039,6 +31278,7 @@ export namespace Prisma {
     slug?: StringWithAggregatesFilter<"GalleryFolder"> | string
     title?: StringWithAggregatesFilter<"GalleryFolder"> | string
     description?: StringWithAggregatesFilter<"GalleryFolder"> | string
+    eventDate?: StringWithAggregatesFilter<"GalleryFolder"> | string
     coverUrl?: StringWithAggregatesFilter<"GalleryFolder"> | string
     published?: BoolWithAggregatesFilter<"GalleryFolder"> | boolean
     sortOrder?: IntWithAggregatesFilter<"GalleryFolder"> | number
@@ -28056,6 +31296,7 @@ export namespace Prisma {
     url?: StringFilter<"GalleryItem"> | string
     thumbUrl?: StringFilter<"GalleryItem"> | string
     caption?: StringFilter<"GalleryItem"> | string
+    description?: StringFilter<"GalleryItem"> | string
     published?: BoolFilter<"GalleryItem"> | boolean
     sortOrder?: IntFilter<"GalleryItem"> | number
     createdAt?: DateTimeFilter<"GalleryItem"> | Date | string
@@ -28070,6 +31311,7 @@ export namespace Prisma {
     url?: SortOrder
     thumbUrl?: SortOrder
     caption?: SortOrder
+    description?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -28087,6 +31329,7 @@ export namespace Prisma {
     url?: StringFilter<"GalleryItem"> | string
     thumbUrl?: StringFilter<"GalleryItem"> | string
     caption?: StringFilter<"GalleryItem"> | string
+    description?: StringFilter<"GalleryItem"> | string
     published?: BoolFilter<"GalleryItem"> | boolean
     sortOrder?: IntFilter<"GalleryItem"> | number
     createdAt?: DateTimeFilter<"GalleryItem"> | Date | string
@@ -28101,6 +31344,7 @@ export namespace Prisma {
     url?: SortOrder
     thumbUrl?: SortOrder
     caption?: SortOrder
+    description?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -28122,6 +31366,7 @@ export namespace Prisma {
     url?: StringWithAggregatesFilter<"GalleryItem"> | string
     thumbUrl?: StringWithAggregatesFilter<"GalleryItem"> | string
     caption?: StringWithAggregatesFilter<"GalleryItem"> | string
+    description?: StringWithAggregatesFilter<"GalleryItem"> | string
     published?: BoolWithAggregatesFilter<"GalleryItem"> | boolean
     sortOrder?: IntWithAggregatesFilter<"GalleryItem"> | number
     createdAt?: DateTimeWithAggregatesFilter<"GalleryItem"> | Date | string
@@ -28202,6 +31447,8 @@ export namespace Prisma {
     message?: StringFilter<"ContactSubmission"> | string
     teamSlug?: StringFilter<"ContactSubmission"> | string
     isRead?: BoolFilter<"ContactSubmission"> | boolean
+    status?: StringFilter<"ContactSubmission"> | string
+    privateNote?: StringFilter<"ContactSubmission"> | string
     createdAt?: DateTimeFilter<"ContactSubmission"> | Date | string
   }
 
@@ -28214,6 +31461,8 @@ export namespace Prisma {
     message?: SortOrder
     teamSlug?: SortOrder
     isRead?: SortOrder
+    status?: SortOrder
+    privateNote?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -28229,6 +31478,8 @@ export namespace Prisma {
     message?: StringFilter<"ContactSubmission"> | string
     teamSlug?: StringFilter<"ContactSubmission"> | string
     isRead?: BoolFilter<"ContactSubmission"> | boolean
+    status?: StringFilter<"ContactSubmission"> | string
+    privateNote?: StringFilter<"ContactSubmission"> | string
     createdAt?: DateTimeFilter<"ContactSubmission"> | Date | string
   }, "id">
 
@@ -28241,6 +31492,8 @@ export namespace Prisma {
     message?: SortOrder
     teamSlug?: SortOrder
     isRead?: SortOrder
+    status?: SortOrder
+    privateNote?: SortOrder
     createdAt?: SortOrder
     _count?: ContactSubmissionCountOrderByAggregateInput
     _max?: ContactSubmissionMaxOrderByAggregateInput
@@ -28259,6 +31512,8 @@ export namespace Prisma {
     message?: StringWithAggregatesFilter<"ContactSubmission"> | string
     teamSlug?: StringWithAggregatesFilter<"ContactSubmission"> | string
     isRead?: BoolWithAggregatesFilter<"ContactSubmission"> | boolean
+    status?: StringWithAggregatesFilter<"ContactSubmission"> | string
+    privateNote?: StringWithAggregatesFilter<"ContactSubmission"> | string
     createdAt?: DateTimeWithAggregatesFilter<"ContactSubmission"> | Date | string
   }
 
@@ -28276,6 +31531,7 @@ export namespace Prisma {
     excerpt?: StringFilter<"NewsItem"> | string
     content?: StringFilter<"NewsItem"> | string
     imageUrl?: StringFilter<"NewsItem"> | string
+    imageAlt?: StringFilter<"NewsItem"> | string
     mediaType?: StringFilter<"NewsItem"> | string
     mediaUrl?: StringFilter<"NewsItem"> | string
     inlineMedia?: StringFilter<"NewsItem"> | string
@@ -28287,6 +31543,7 @@ export namespace Prisma {
     ministrySlug?: StringFilter<"NewsItem"> | string
     published?: BoolFilter<"NewsItem"> | boolean
     publishedAt?: DateTimeFilter<"NewsItem"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"NewsItem"> | Date | string | null
     sortOrder?: IntFilter<"NewsItem"> | number
     createdAt?: DateTimeFilter<"NewsItem"> | Date | string
     updatedAt?: DateTimeFilter<"NewsItem"> | Date | string
@@ -28303,6 +31560,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     imageUrl?: SortOrder
+    imageAlt?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
     inlineMedia?: SortOrder
@@ -28314,6 +31572,7 @@ export namespace Prisma {
     ministrySlug?: SortOrder
     published?: SortOrder
     publishedAt?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -28333,6 +31592,7 @@ export namespace Prisma {
     excerpt?: StringFilter<"NewsItem"> | string
     content?: StringFilter<"NewsItem"> | string
     imageUrl?: StringFilter<"NewsItem"> | string
+    imageAlt?: StringFilter<"NewsItem"> | string
     mediaType?: StringFilter<"NewsItem"> | string
     mediaUrl?: StringFilter<"NewsItem"> | string
     inlineMedia?: StringFilter<"NewsItem"> | string
@@ -28344,6 +31604,7 @@ export namespace Prisma {
     ministrySlug?: StringFilter<"NewsItem"> | string
     published?: BoolFilter<"NewsItem"> | boolean
     publishedAt?: DateTimeFilter<"NewsItem"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"NewsItem"> | Date | string | null
     sortOrder?: IntFilter<"NewsItem"> | number
     createdAt?: DateTimeFilter<"NewsItem"> | Date | string
     updatedAt?: DateTimeFilter<"NewsItem"> | Date | string
@@ -28360,6 +31621,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     imageUrl?: SortOrder
+    imageAlt?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
     inlineMedia?: SortOrder
@@ -28371,6 +31633,7 @@ export namespace Prisma {
     ministrySlug?: SortOrder
     published?: SortOrder
     publishedAt?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -28395,6 +31658,7 @@ export namespace Prisma {
     excerpt?: StringWithAggregatesFilter<"NewsItem"> | string
     content?: StringWithAggregatesFilter<"NewsItem"> | string
     imageUrl?: StringWithAggregatesFilter<"NewsItem"> | string
+    imageAlt?: StringWithAggregatesFilter<"NewsItem"> | string
     mediaType?: StringWithAggregatesFilter<"NewsItem"> | string
     mediaUrl?: StringWithAggregatesFilter<"NewsItem"> | string
     inlineMedia?: StringWithAggregatesFilter<"NewsItem"> | string
@@ -28406,6 +31670,7 @@ export namespace Prisma {
     ministrySlug?: StringWithAggregatesFilter<"NewsItem"> | string
     published?: BoolWithAggregatesFilter<"NewsItem"> | boolean
     publishedAt?: DateTimeWithAggregatesFilter<"NewsItem"> | Date | string
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"NewsItem"> | Date | string | null
     sortOrder?: IntWithAggregatesFilter<"NewsItem"> | number
     createdAt?: DateTimeWithAggregatesFilter<"NewsItem"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"NewsItem"> | Date | string
@@ -28417,6 +31682,8 @@ export namespace Prisma {
     NOT?: AnnouncementWhereInput | AnnouncementWhereInput[]
     id?: StringFilter<"Announcement"> | string
     title?: StringFilter<"Announcement"> | string
+    shortMessage?: StringFilter<"Announcement"> | string
+    eventDate?: DateTimeNullableFilter<"Announcement"> | Date | string | null
     message?: StringFilter<"Announcement"> | string
     mediaType?: StringFilter<"Announcement"> | string
     mediaUrl?: StringFilter<"Announcement"> | string
@@ -28434,6 +31701,8 @@ export namespace Prisma {
   export type AnnouncementOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
+    shortMessage?: SortOrder
+    eventDate?: SortOrderInput | SortOrder
     message?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
@@ -28454,6 +31723,8 @@ export namespace Prisma {
     OR?: AnnouncementWhereInput[]
     NOT?: AnnouncementWhereInput | AnnouncementWhereInput[]
     title?: StringFilter<"Announcement"> | string
+    shortMessage?: StringFilter<"Announcement"> | string
+    eventDate?: DateTimeNullableFilter<"Announcement"> | Date | string | null
     message?: StringFilter<"Announcement"> | string
     mediaType?: StringFilter<"Announcement"> | string
     mediaUrl?: StringFilter<"Announcement"> | string
@@ -28471,6 +31742,8 @@ export namespace Prisma {
   export type AnnouncementOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
+    shortMessage?: SortOrder
+    eventDate?: SortOrderInput | SortOrder
     message?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
@@ -28496,6 +31769,8 @@ export namespace Prisma {
     NOT?: AnnouncementScalarWhereWithAggregatesInput | AnnouncementScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Announcement"> | string
     title?: StringWithAggregatesFilter<"Announcement"> | string
+    shortMessage?: StringWithAggregatesFilter<"Announcement"> | string
+    eventDate?: DateTimeNullableWithAggregatesFilter<"Announcement"> | Date | string | null
     message?: StringWithAggregatesFilter<"Announcement"> | string
     mediaType?: StringWithAggregatesFilter<"Announcement"> | string
     mediaUrl?: StringWithAggregatesFilter<"Announcement"> | string
@@ -28582,10 +31857,12 @@ export namespace Prisma {
     email: string
     displayName?: string
     passwordHash: string
+    isPastoralTeam?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutAdminInput
+    passwordChangeChallenge?: AdminPasswordChangeChallengeCreateNestedOneWithoutAdminInput
   }
 
   export type AdminUncheckedCreateInput = {
@@ -28593,10 +31870,12 @@ export namespace Prisma {
     email: string
     displayName?: string
     passwordHash: string
+    isPastoralTeam?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutAdminInput
+    passwordChangeChallenge?: AdminPasswordChangeChallengeUncheckedCreateNestedOneWithoutAdminInput
   }
 
   export type AdminUpdateInput = {
@@ -28604,10 +31883,12 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     displayName?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutAdminNestedInput
+    passwordChangeChallenge?: AdminPasswordChangeChallengeUpdateOneWithoutAdminNestedInput
   }
 
   export type AdminUncheckedUpdateInput = {
@@ -28615,10 +31896,12 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     displayName?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutAdminNestedInput
+    passwordChangeChallenge?: AdminPasswordChangeChallengeUncheckedUpdateOneWithoutAdminNestedInput
   }
 
   export type AdminCreateManyInput = {
@@ -28626,6 +31909,7 @@ export namespace Prisma {
     email: string
     displayName?: string
     passwordHash: string
+    isPastoralTeam?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -28636,6 +31920,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     displayName?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28646,6 +31931,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     displayName?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28720,6 +32006,68 @@ export namespace Prisma {
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type AdminPasswordChangeChallengeCreateInput = {
+    codeHash: string
+    newPasswordHash: string
+    failedAttempts?: number
+    expiresAt: Date | string
+    createdAt?: Date | string
+    admin: AdminCreateNestedOneWithoutPasswordChangeChallengeInput
+  }
+
+  export type AdminPasswordChangeChallengeUncheckedCreateInput = {
+    adminId: string
+    codeHash: string
+    newPasswordHash: string
+    failedAttempts?: number
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AdminPasswordChangeChallengeUpdateInput = {
+    codeHash?: StringFieldUpdateOperationsInput | string
+    newPasswordHash?: StringFieldUpdateOperationsInput | string
+    failedAttempts?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: AdminUpdateOneRequiredWithoutPasswordChangeChallengeNestedInput
+  }
+
+  export type AdminPasswordChangeChallengeUncheckedUpdateInput = {
+    adminId?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    newPasswordHash?: StringFieldUpdateOperationsInput | string
+    failedAttempts?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminPasswordChangeChallengeCreateManyInput = {
+    adminId: string
+    codeHash: string
+    newPasswordHash: string
+    failedAttempts?: number
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AdminPasswordChangeChallengeUpdateManyMutationInput = {
+    codeHash?: StringFieldUpdateOperationsInput | string
+    newPasswordHash?: StringFieldUpdateOperationsInput | string
+    failedAttempts?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminPasswordChangeChallengeUncheckedUpdateManyInput = {
+    adminId?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    newPasswordHash?: StringFieldUpdateOperationsInput | string
+    failedAttempts?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SermonRecordingCreateInput = {
     id?: string
     title: string
@@ -28727,6 +32075,8 @@ export namespace Prisma {
     dateLabel: string
     series?: string
     description?: string
+    sermonNotes?: string
+    coverImageUrl?: string
     postedBy?: string
     audioUrl?: string
     mediaType?: string
@@ -28751,6 +32101,8 @@ export namespace Prisma {
     dateLabel: string
     series?: string
     description?: string
+    sermonNotes?: string
+    coverImageUrl?: string
     postedBy?: string
     audioUrl?: string
     mediaType?: string
@@ -28775,6 +32127,8 @@ export namespace Prisma {
     dateLabel?: StringFieldUpdateOperationsInput | string
     series?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    sermonNotes?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: StringFieldUpdateOperationsInput | string
     postedBy?: StringFieldUpdateOperationsInput | string
     audioUrl?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
@@ -28799,6 +32153,8 @@ export namespace Prisma {
     dateLabel?: StringFieldUpdateOperationsInput | string
     series?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    sermonNotes?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: StringFieldUpdateOperationsInput | string
     postedBy?: StringFieldUpdateOperationsInput | string
     audioUrl?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
@@ -28823,6 +32179,8 @@ export namespace Prisma {
     dateLabel: string
     series?: string
     description?: string
+    sermonNotes?: string
+    coverImageUrl?: string
     postedBy?: string
     audioUrl?: string
     mediaType?: string
@@ -28847,6 +32205,8 @@ export namespace Prisma {
     dateLabel?: StringFieldUpdateOperationsInput | string
     series?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    sermonNotes?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: StringFieldUpdateOperationsInput | string
     postedBy?: StringFieldUpdateOperationsInput | string
     audioUrl?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
@@ -28871,6 +32231,8 @@ export namespace Prisma {
     dateLabel?: StringFieldUpdateOperationsInput | string
     series?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    sermonNotes?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: StringFieldUpdateOperationsInput | string
     postedBy?: StringFieldUpdateOperationsInput | string
     audioUrl?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
@@ -28896,6 +32258,7 @@ export namespace Prisma {
     location: string
     description: string
     category: string
+    imageUrl?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -28910,6 +32273,7 @@ export namespace Prisma {
     location: string
     description: string
     category: string
+    imageUrl?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -28924,6 +32288,7 @@ export namespace Prisma {
     location?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28938,6 +32303,7 @@ export namespace Prisma {
     location?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28952,6 +32318,7 @@ export namespace Prisma {
     location: string
     description: string
     category: string
+    imageUrl?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -28966,6 +32333,7 @@ export namespace Prisma {
     location?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28980,6 +32348,7 @@ export namespace Prisma {
     location?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28996,6 +32365,7 @@ export namespace Prisma {
     bio?: string
     contactEmail?: string
     contactPhone?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29012,6 +32382,7 @@ export namespace Prisma {
     bio?: string
     contactEmail?: string
     contactPhone?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29028,6 +32399,7 @@ export namespace Prisma {
     bio?: StringFieldUpdateOperationsInput | string
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29044,6 +32416,7 @@ export namespace Prisma {
     bio?: StringFieldUpdateOperationsInput | string
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29060,6 +32433,7 @@ export namespace Prisma {
     bio?: string
     contactEmail?: string
     contactPhone?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29076,6 +32450,7 @@ export namespace Prisma {
     bio?: StringFieldUpdateOperationsInput | string
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29092,6 +32467,7 @@ export namespace Prisma {
     bio?: StringFieldUpdateOperationsInput | string
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29162,6 +32538,9 @@ export namespace Prisma {
     message: string
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: string
+    privateNote?: string
+    mayContact?: boolean
     ip?: string | null
     createdAt?: Date | string
   }
@@ -29174,6 +32553,9 @@ export namespace Prisma {
     message: string
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: string
+    privateNote?: string
+    mayContact?: boolean
     ip?: string | null
     createdAt?: Date | string
   }
@@ -29186,6 +32568,9 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     confidential?: BoolFieldUpdateOperationsInput | boolean
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    followUpStatus?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
+    mayContact?: BoolFieldUpdateOperationsInput | boolean
     ip?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29198,6 +32583,9 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     confidential?: BoolFieldUpdateOperationsInput | boolean
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    followUpStatus?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
+    mayContact?: BoolFieldUpdateOperationsInput | boolean
     ip?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29210,6 +32598,9 @@ export namespace Prisma {
     message: string
     confidential?: boolean
     isRead?: boolean
+    followUpStatus?: string
+    privateNote?: string
+    mayContact?: boolean
     ip?: string | null
     createdAt?: Date | string
   }
@@ -29222,6 +32613,9 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     confidential?: BoolFieldUpdateOperationsInput | boolean
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    followUpStatus?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
+    mayContact?: BoolFieldUpdateOperationsInput | boolean
     ip?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29234,6 +32628,9 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     confidential?: BoolFieldUpdateOperationsInput | boolean
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    followUpStatus?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
+    mayContact?: BoolFieldUpdateOperationsInput | boolean
     ip?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29417,12 +32814,14 @@ export namespace Prisma {
     slug: string
     name: string
     icon?: string
+    imageUrl?: string
     description: string
     details: string
     activities?: string
     teamLeadName?: string
     teamLeadEmail?: string
     teamLeadPhone?: string
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: number
     rolesCustomized?: boolean
@@ -29436,12 +32835,14 @@ export namespace Prisma {
     slug: string
     name: string
     icon?: string
+    imageUrl?: string
     description: string
     details: string
     activities?: string
     teamLeadName?: string
     teamLeadEmail?: string
     teamLeadPhone?: string
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: number
     rolesCustomized?: boolean
@@ -29455,12 +32856,14 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     icon?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     details?: StringFieldUpdateOperationsInput | string
     activities?: StringFieldUpdateOperationsInput | string
     teamLeadName?: StringFieldUpdateOperationsInput | string
     teamLeadEmail?: StringFieldUpdateOperationsInput | string
     teamLeadPhone?: StringFieldUpdateOperationsInput | string
+    showJoinButton?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     rolesCustomized?: BoolFieldUpdateOperationsInput | boolean
@@ -29474,12 +32877,14 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     icon?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     details?: StringFieldUpdateOperationsInput | string
     activities?: StringFieldUpdateOperationsInput | string
     teamLeadName?: StringFieldUpdateOperationsInput | string
     teamLeadEmail?: StringFieldUpdateOperationsInput | string
     teamLeadPhone?: StringFieldUpdateOperationsInput | string
+    showJoinButton?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     rolesCustomized?: BoolFieldUpdateOperationsInput | boolean
@@ -29493,12 +32898,14 @@ export namespace Prisma {
     slug: string
     name: string
     icon?: string
+    imageUrl?: string
     description: string
     details: string
     activities?: string
     teamLeadName?: string
     teamLeadEmail?: string
     teamLeadPhone?: string
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: number
     rolesCustomized?: boolean
@@ -29511,12 +32918,14 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     icon?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     details?: StringFieldUpdateOperationsInput | string
     activities?: StringFieldUpdateOperationsInput | string
     teamLeadName?: StringFieldUpdateOperationsInput | string
     teamLeadEmail?: StringFieldUpdateOperationsInput | string
     teamLeadPhone?: StringFieldUpdateOperationsInput | string
+    showJoinButton?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     rolesCustomized?: BoolFieldUpdateOperationsInput | boolean
@@ -29529,12 +32938,14 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     icon?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     details?: StringFieldUpdateOperationsInput | string
     activities?: StringFieldUpdateOperationsInput | string
     teamLeadName?: StringFieldUpdateOperationsInput | string
     teamLeadEmail?: StringFieldUpdateOperationsInput | string
     teamLeadPhone?: StringFieldUpdateOperationsInput | string
+    showJoinButton?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     rolesCustomized?: BoolFieldUpdateOperationsInput | boolean
@@ -29655,6 +33066,9 @@ export namespace Prisma {
     details: string
     aboutImageUrl?: string
     imageUrl?: string
+    location?: string
+    visitingHours?: string
+    websiteUrl?: string
     officeEmail?: string
     officePhone?: string
     published?: boolean
@@ -29673,6 +33087,9 @@ export namespace Prisma {
     details: string
     aboutImageUrl?: string
     imageUrl?: string
+    location?: string
+    visitingHours?: string
+    websiteUrl?: string
     officeEmail?: string
     officePhone?: string
     published?: boolean
@@ -29691,6 +33108,9 @@ export namespace Prisma {
     details?: StringFieldUpdateOperationsInput | string
     aboutImageUrl?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    visitingHours?: StringFieldUpdateOperationsInput | string
+    websiteUrl?: StringFieldUpdateOperationsInput | string
     officeEmail?: StringFieldUpdateOperationsInput | string
     officePhone?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -29709,6 +33129,9 @@ export namespace Prisma {
     details?: StringFieldUpdateOperationsInput | string
     aboutImageUrl?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    visitingHours?: StringFieldUpdateOperationsInput | string
+    websiteUrl?: StringFieldUpdateOperationsInput | string
     officeEmail?: StringFieldUpdateOperationsInput | string
     officePhone?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -29727,6 +33150,9 @@ export namespace Prisma {
     details: string
     aboutImageUrl?: string
     imageUrl?: string
+    location?: string
+    visitingHours?: string
+    websiteUrl?: string
     officeEmail?: string
     officePhone?: string
     published?: boolean
@@ -29744,6 +33170,9 @@ export namespace Prisma {
     details?: StringFieldUpdateOperationsInput | string
     aboutImageUrl?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    visitingHours?: StringFieldUpdateOperationsInput | string
+    websiteUrl?: StringFieldUpdateOperationsInput | string
     officeEmail?: StringFieldUpdateOperationsInput | string
     officePhone?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -29761,6 +33190,9 @@ export namespace Prisma {
     details?: StringFieldUpdateOperationsInput | string
     aboutImageUrl?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    visitingHours?: StringFieldUpdateOperationsInput | string
+    websiteUrl?: StringFieldUpdateOperationsInput | string
     officeEmail?: StringFieldUpdateOperationsInput | string
     officePhone?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -29769,8 +33201,198 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProgrammePageCreateInput = {
+    id?: string
+    slug: string
+    updateTag: string
+    title: string
+    summary: string
+    image?: string
+    status?: string
+    subtitle?: string
+    description?: string
+    storyHeading?: string
+    story?: string
+    audience?: string
+    approachHeading?: string
+    approach?: string
+    photos?: string
+    teamIntro?: string
+    team?: string
+    spotlightText?: string
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProgrammePageUncheckedCreateInput = {
+    id?: string
+    slug: string
+    updateTag: string
+    title: string
+    summary: string
+    image?: string
+    status?: string
+    subtitle?: string
+    description?: string
+    storyHeading?: string
+    story?: string
+    audience?: string
+    approachHeading?: string
+    approach?: string
+    photos?: string
+    teamIntro?: string
+    team?: string
+    spotlightText?: string
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProgrammePageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    updateTag?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    image?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    storyHeading?: StringFieldUpdateOperationsInput | string
+    story?: StringFieldUpdateOperationsInput | string
+    audience?: StringFieldUpdateOperationsInput | string
+    approachHeading?: StringFieldUpdateOperationsInput | string
+    approach?: StringFieldUpdateOperationsInput | string
+    photos?: StringFieldUpdateOperationsInput | string
+    teamIntro?: StringFieldUpdateOperationsInput | string
+    team?: StringFieldUpdateOperationsInput | string
+    spotlightText?: StringFieldUpdateOperationsInput | string
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    deleted?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProgrammePageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    updateTag?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    image?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    storyHeading?: StringFieldUpdateOperationsInput | string
+    story?: StringFieldUpdateOperationsInput | string
+    audience?: StringFieldUpdateOperationsInput | string
+    approachHeading?: StringFieldUpdateOperationsInput | string
+    approach?: StringFieldUpdateOperationsInput | string
+    photos?: StringFieldUpdateOperationsInput | string
+    teamIntro?: StringFieldUpdateOperationsInput | string
+    team?: StringFieldUpdateOperationsInput | string
+    spotlightText?: StringFieldUpdateOperationsInput | string
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    deleted?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProgrammePageCreateManyInput = {
+    id?: string
+    slug: string
+    updateTag: string
+    title: string
+    summary: string
+    image?: string
+    status?: string
+    subtitle?: string
+    description?: string
+    storyHeading?: string
+    story?: string
+    audience?: string
+    approachHeading?: string
+    approach?: string
+    photos?: string
+    teamIntro?: string
+    team?: string
+    spotlightText?: string
+    showOnHome?: boolean
+    published?: boolean
+    deleted?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProgrammePageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    updateTag?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    image?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    storyHeading?: StringFieldUpdateOperationsInput | string
+    story?: StringFieldUpdateOperationsInput | string
+    audience?: StringFieldUpdateOperationsInput | string
+    approachHeading?: StringFieldUpdateOperationsInput | string
+    approach?: StringFieldUpdateOperationsInput | string
+    photos?: StringFieldUpdateOperationsInput | string
+    teamIntro?: StringFieldUpdateOperationsInput | string
+    team?: StringFieldUpdateOperationsInput | string
+    spotlightText?: StringFieldUpdateOperationsInput | string
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    deleted?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProgrammePageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    updateTag?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    image?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    storyHeading?: StringFieldUpdateOperationsInput | string
+    story?: StringFieldUpdateOperationsInput | string
+    audience?: StringFieldUpdateOperationsInput | string
+    approachHeading?: StringFieldUpdateOperationsInput | string
+    approach?: StringFieldUpdateOperationsInput | string
+    photos?: StringFieldUpdateOperationsInput | string
+    teamIntro?: StringFieldUpdateOperationsInput | string
+    team?: StringFieldUpdateOperationsInput | string
+    spotlightText?: StringFieldUpdateOperationsInput | string
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    deleted?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type InstitutionLeadershipCreateInput = {
     id?: string
+    sourceLeaderId?: string | null
     name?: string
     title: string
     position?: string
@@ -29778,6 +33400,7 @@ export namespace Prisma {
     contactEmail?: string
     contactPhone?: string
     imageUrl?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29788,6 +33411,7 @@ export namespace Prisma {
   export type InstitutionLeadershipUncheckedCreateInput = {
     id?: string
     institutionId: string
+    sourceLeaderId?: string | null
     name?: string
     title: string
     position?: string
@@ -29795,6 +33419,7 @@ export namespace Prisma {
     contactEmail?: string
     contactPhone?: string
     imageUrl?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29803,6 +33428,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -29810,6 +33436,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29820,6 +33447,7 @@ export namespace Prisma {
   export type InstitutionLeadershipUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     institutionId?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -29827,6 +33455,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29836,6 +33465,7 @@ export namespace Prisma {
   export type InstitutionLeadershipCreateManyInput = {
     id?: string
     institutionId: string
+    sourceLeaderId?: string | null
     name?: string
     title: string
     position?: string
@@ -29843,6 +33473,7 @@ export namespace Prisma {
     contactEmail?: string
     contactPhone?: string
     imageUrl?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29851,6 +33482,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -29858,6 +33490,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29867,6 +33500,7 @@ export namespace Prisma {
   export type InstitutionLeadershipUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     institutionId?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -29874,6 +33508,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -29885,6 +33520,7 @@ export namespace Prisma {
     slug: string
     title: string
     description: string
+    eventDate?: string
     coverUrl: string
     published?: boolean
     sortOrder?: number
@@ -29898,6 +33534,7 @@ export namespace Prisma {
     slug: string
     title: string
     description: string
+    eventDate?: string
     coverUrl: string
     published?: boolean
     sortOrder?: number
@@ -29911,6 +33548,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    eventDate?: StringFieldUpdateOperationsInput | string
     coverUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
@@ -29924,6 +33562,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    eventDate?: StringFieldUpdateOperationsInput | string
     coverUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
@@ -29937,6 +33576,7 @@ export namespace Prisma {
     slug: string
     title: string
     description: string
+    eventDate?: string
     coverUrl: string
     published?: boolean
     sortOrder?: number
@@ -29949,6 +33589,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    eventDate?: StringFieldUpdateOperationsInput | string
     coverUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
@@ -29961,6 +33602,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    eventDate?: StringFieldUpdateOperationsInput | string
     coverUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
@@ -29974,6 +33616,7 @@ export namespace Prisma {
     url: string
     thumbUrl?: string
     caption?: string
+    description?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -29988,6 +33631,7 @@ export namespace Prisma {
     url: string
     thumbUrl?: string
     caption?: string
+    description?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -30000,6 +33644,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30014,6 +33659,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30027,6 +33673,7 @@ export namespace Prisma {
     url: string
     thumbUrl?: string
     caption?: string
+    description?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -30039,6 +33686,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30052,6 +33700,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30137,6 +33786,8 @@ export namespace Prisma {
     message: string
     teamSlug?: string
     isRead?: boolean
+    status?: string
+    privateNote?: string
     createdAt?: Date | string
   }
 
@@ -30149,6 +33800,8 @@ export namespace Prisma {
     message: string
     teamSlug?: string
     isRead?: boolean
+    status?: string
+    privateNote?: string
     createdAt?: Date | string
   }
 
@@ -30161,6 +33814,8 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     teamSlug?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -30173,6 +33828,8 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     teamSlug?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -30185,6 +33842,8 @@ export namespace Prisma {
     message: string
     teamSlug?: string
     isRead?: boolean
+    status?: string
+    privateNote?: string
     createdAt?: Date | string
   }
 
@@ -30197,6 +33856,8 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     teamSlug?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -30209,6 +33870,8 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     teamSlug?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
+    status?: StringFieldUpdateOperationsInput | string
+    privateNote?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -30223,6 +33886,7 @@ export namespace Prisma {
     excerpt: string
     content: string
     imageUrl?: string
+    imageAlt?: string
     mediaType?: string
     mediaUrl?: string
     inlineMedia?: string
@@ -30234,6 +33898,7 @@ export namespace Prisma {
     ministrySlug?: string
     published?: boolean
     publishedAt?: Date | string
+    expiresAt?: Date | string | null
     sortOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -30250,6 +33915,7 @@ export namespace Prisma {
     excerpt: string
     content: string
     imageUrl?: string
+    imageAlt?: string
     mediaType?: string
     mediaUrl?: string
     inlineMedia?: string
@@ -30261,6 +33927,7 @@ export namespace Prisma {
     ministrySlug?: string
     published?: boolean
     publishedAt?: Date | string
+    expiresAt?: Date | string | null
     sortOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -30277,6 +33944,7 @@ export namespace Prisma {
     excerpt?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    imageAlt?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
     inlineMedia?: StringFieldUpdateOperationsInput | string
@@ -30288,6 +33956,7 @@ export namespace Prisma {
     ministrySlug?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30304,6 +33973,7 @@ export namespace Prisma {
     excerpt?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    imageAlt?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
     inlineMedia?: StringFieldUpdateOperationsInput | string
@@ -30315,6 +33985,7 @@ export namespace Prisma {
     ministrySlug?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30331,6 +34002,7 @@ export namespace Prisma {
     excerpt: string
     content: string
     imageUrl?: string
+    imageAlt?: string
     mediaType?: string
     mediaUrl?: string
     inlineMedia?: string
@@ -30342,6 +34014,7 @@ export namespace Prisma {
     ministrySlug?: string
     published?: boolean
     publishedAt?: Date | string
+    expiresAt?: Date | string | null
     sortOrder?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -30358,6 +34031,7 @@ export namespace Prisma {
     excerpt?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    imageAlt?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
     inlineMedia?: StringFieldUpdateOperationsInput | string
@@ -30369,6 +34043,7 @@ export namespace Prisma {
     ministrySlug?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30385,6 +34060,7 @@ export namespace Prisma {
     excerpt?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    imageAlt?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
     inlineMedia?: StringFieldUpdateOperationsInput | string
@@ -30396,6 +34072,7 @@ export namespace Prisma {
     ministrySlug?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -30404,6 +34081,8 @@ export namespace Prisma {
   export type AnnouncementCreateInput = {
     id?: string
     title: string
+    shortMessage?: string
+    eventDate?: Date | string | null
     message: string
     mediaType?: string
     mediaUrl?: string
@@ -30421,6 +34100,8 @@ export namespace Prisma {
   export type AnnouncementUncheckedCreateInput = {
     id?: string
     title: string
+    shortMessage?: string
+    eventDate?: Date | string | null
     message: string
     mediaType?: string
     mediaUrl?: string
@@ -30438,6 +34119,8 @@ export namespace Prisma {
   export type AnnouncementUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    shortMessage?: StringFieldUpdateOperationsInput | string
+    eventDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     message?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
@@ -30455,6 +34138,8 @@ export namespace Prisma {
   export type AnnouncementUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    shortMessage?: StringFieldUpdateOperationsInput | string
+    eventDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     message?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
@@ -30472,6 +34157,8 @@ export namespace Prisma {
   export type AnnouncementCreateManyInput = {
     id?: string
     title: string
+    shortMessage?: string
+    eventDate?: Date | string | null
     message: string
     mediaType?: string
     mediaUrl?: string
@@ -30489,6 +34176,8 @@ export namespace Prisma {
   export type AnnouncementUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    shortMessage?: StringFieldUpdateOperationsInput | string
+    eventDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     message?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
@@ -30506,6 +34195,8 @@ export namespace Prisma {
   export type AnnouncementUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    shortMessage?: StringFieldUpdateOperationsInput | string
+    eventDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     message?: StringFieldUpdateOperationsInput | string
     mediaType?: StringFieldUpdateOperationsInput | string
     mediaUrl?: StringFieldUpdateOperationsInput | string
@@ -30611,6 +34302,11 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type EnumRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
     in?: $Enums.Role[]
@@ -30635,6 +34331,11 @@ export namespace Prisma {
     none?: SessionWhereInput
   }
 
+  export type AdminPasswordChangeChallengeNullableScalarRelationFilter = {
+    is?: AdminPasswordChangeChallengeWhereInput | null
+    isNot?: AdminPasswordChangeChallengeWhereInput | null
+  }
+
   export type SessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -30644,6 +34345,7 @@ export namespace Prisma {
     email?: SortOrder
     displayName?: SortOrder
     passwordHash?: SortOrder
+    isPastoralTeam?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -30654,6 +34356,7 @@ export namespace Prisma {
     email?: SortOrder
     displayName?: SortOrder
     passwordHash?: SortOrder
+    isPastoralTeam?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -30664,6 +34367,7 @@ export namespace Prisma {
     email?: SortOrder
     displayName?: SortOrder
     passwordHash?: SortOrder
+    isPastoralTeam?: SortOrder
     role?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -30684,6 +34388,14 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
@@ -30781,11 +34493,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -30797,6 +34504,57 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type AdminPasswordChangeChallengeCountOrderByAggregateInput = {
+    adminId?: SortOrder
+    codeHash?: SortOrder
+    newPasswordHash?: SortOrder
+    failedAttempts?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AdminPasswordChangeChallengeAvgOrderByAggregateInput = {
+    failedAttempts?: SortOrder
+  }
+
+  export type AdminPasswordChangeChallengeMaxOrderByAggregateInput = {
+    adminId?: SortOrder
+    codeHash?: SortOrder
+    newPasswordHash?: SortOrder
+    failedAttempts?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AdminPasswordChangeChallengeMinOrderByAggregateInput = {
+    adminId?: SortOrder
+    codeHash?: SortOrder
+    newPasswordHash?: SortOrder
+    failedAttempts?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AdminPasswordChangeChallengeSumOrderByAggregateInput = {
+    failedAttempts?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
   export type SermonRecordingCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
@@ -30804,6 +34562,8 @@ export namespace Prisma {
     dateLabel?: SortOrder
     series?: SortOrder
     description?: SortOrder
+    sermonNotes?: SortOrder
+    coverImageUrl?: SortOrder
     postedBy?: SortOrder
     audioUrl?: SortOrder
     mediaType?: SortOrder
@@ -30832,6 +34592,8 @@ export namespace Prisma {
     dateLabel?: SortOrder
     series?: SortOrder
     description?: SortOrder
+    sermonNotes?: SortOrder
+    coverImageUrl?: SortOrder
     postedBy?: SortOrder
     audioUrl?: SortOrder
     mediaType?: SortOrder
@@ -30856,6 +34618,8 @@ export namespace Prisma {
     dateLabel?: SortOrder
     series?: SortOrder
     description?: SortOrder
+    sermonNotes?: SortOrder
+    coverImageUrl?: SortOrder
     postedBy?: SortOrder
     audioUrl?: SortOrder
     mediaType?: SortOrder
@@ -30877,30 +34641,6 @@ export namespace Prisma {
     sortOrder?: SortOrder
   }
 
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
   export type ChurchEventCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
@@ -30909,6 +34649,7 @@ export namespace Prisma {
     location?: SortOrder
     description?: SortOrder
     category?: SortOrder
+    imageUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -30927,6 +34668,7 @@ export namespace Prisma {
     location?: SortOrder
     description?: SortOrder
     category?: SortOrder
+    imageUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -30941,6 +34683,7 @@ export namespace Prisma {
     location?: SortOrder
     description?: SortOrder
     category?: SortOrder
+    imageUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -30961,6 +34704,7 @@ export namespace Prisma {
     bio?: SortOrder
     contactEmail?: SortOrder
     contactPhone?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -30981,6 +34725,7 @@ export namespace Prisma {
     bio?: SortOrder
     contactEmail?: SortOrder
     contactPhone?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -30997,6 +34742,7 @@ export namespace Prisma {
     bio?: SortOrder
     contactEmail?: SortOrder
     contactPhone?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31039,6 +34785,9 @@ export namespace Prisma {
     message?: SortOrder
     confidential?: SortOrder
     isRead?: SortOrder
+    followUpStatus?: SortOrder
+    privateNote?: SortOrder
+    mayContact?: SortOrder
     ip?: SortOrder
     createdAt?: SortOrder
   }
@@ -31051,6 +34800,9 @@ export namespace Prisma {
     message?: SortOrder
     confidential?: SortOrder
     isRead?: SortOrder
+    followUpStatus?: SortOrder
+    privateNote?: SortOrder
+    mayContact?: SortOrder
     ip?: SortOrder
     createdAt?: SortOrder
   }
@@ -31063,6 +34815,9 @@ export namespace Prisma {
     message?: SortOrder
     confidential?: SortOrder
     isRead?: SortOrder
+    followUpStatus?: SortOrder
+    privateNote?: SortOrder
+    mayContact?: SortOrder
     ip?: SortOrder
     createdAt?: SortOrder
   }
@@ -31184,12 +34939,14 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     icon?: SortOrder
+    imageUrl?: SortOrder
     description?: SortOrder
     details?: SortOrder
     activities?: SortOrder
     teamLeadName?: SortOrder
     teamLeadEmail?: SortOrder
     teamLeadPhone?: SortOrder
+    showJoinButton?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     rolesCustomized?: SortOrder
@@ -31206,12 +34963,14 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     icon?: SortOrder
+    imageUrl?: SortOrder
     description?: SortOrder
     details?: SortOrder
     activities?: SortOrder
     teamLeadName?: SortOrder
     teamLeadEmail?: SortOrder
     teamLeadPhone?: SortOrder
+    showJoinButton?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     rolesCustomized?: SortOrder
@@ -31224,12 +34983,14 @@ export namespace Prisma {
     slug?: SortOrder
     name?: SortOrder
     icon?: SortOrder
+    imageUrl?: SortOrder
     description?: SortOrder
     details?: SortOrder
     activities?: SortOrder
     teamLeadName?: SortOrder
     teamLeadEmail?: SortOrder
     teamLeadPhone?: SortOrder
+    showJoinButton?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     rolesCustomized?: SortOrder
@@ -31318,6 +35079,9 @@ export namespace Prisma {
     details?: SortOrder
     aboutImageUrl?: SortOrder
     imageUrl?: SortOrder
+    location?: SortOrder
+    visitingHours?: SortOrder
+    websiteUrl?: SortOrder
     officeEmail?: SortOrder
     officePhone?: SortOrder
     published?: SortOrder
@@ -31339,6 +35103,9 @@ export namespace Prisma {
     details?: SortOrder
     aboutImageUrl?: SortOrder
     imageUrl?: SortOrder
+    location?: SortOrder
+    visitingHours?: SortOrder
+    websiteUrl?: SortOrder
     officeEmail?: SortOrder
     officePhone?: SortOrder
     published?: SortOrder
@@ -31356,6 +35123,9 @@ export namespace Prisma {
     details?: SortOrder
     aboutImageUrl?: SortOrder
     imageUrl?: SortOrder
+    location?: SortOrder
+    visitingHours?: SortOrder
+    websiteUrl?: SortOrder
     officeEmail?: SortOrder
     officePhone?: SortOrder
     published?: SortOrder
@@ -31368,6 +35138,95 @@ export namespace Prisma {
     sortOrder?: SortOrder
   }
 
+  export type ProgrammePageCountOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    updateTag?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    image?: SortOrder
+    status?: SortOrder
+    subtitle?: SortOrder
+    description?: SortOrder
+    storyHeading?: SortOrder
+    story?: SortOrder
+    audience?: SortOrder
+    approachHeading?: SortOrder
+    approach?: SortOrder
+    photos?: SortOrder
+    teamIntro?: SortOrder
+    team?: SortOrder
+    spotlightText?: SortOrder
+    showOnHome?: SortOrder
+    published?: SortOrder
+    deleted?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProgrammePageAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type ProgrammePageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    updateTag?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    image?: SortOrder
+    status?: SortOrder
+    subtitle?: SortOrder
+    description?: SortOrder
+    storyHeading?: SortOrder
+    story?: SortOrder
+    audience?: SortOrder
+    approachHeading?: SortOrder
+    approach?: SortOrder
+    photos?: SortOrder
+    teamIntro?: SortOrder
+    team?: SortOrder
+    spotlightText?: SortOrder
+    showOnHome?: SortOrder
+    published?: SortOrder
+    deleted?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProgrammePageMinOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    updateTag?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    image?: SortOrder
+    status?: SortOrder
+    subtitle?: SortOrder
+    description?: SortOrder
+    storyHeading?: SortOrder
+    story?: SortOrder
+    audience?: SortOrder
+    approachHeading?: SortOrder
+    approach?: SortOrder
+    photos?: SortOrder
+    teamIntro?: SortOrder
+    team?: SortOrder
+    spotlightText?: SortOrder
+    showOnHome?: SortOrder
+    published?: SortOrder
+    deleted?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProgrammePageSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
   export type InstitutionScalarRelationFilter = {
     is?: InstitutionWhereInput
     isNot?: InstitutionWhereInput
@@ -31376,6 +35235,7 @@ export namespace Prisma {
   export type InstitutionLeadershipCountOrderByAggregateInput = {
     id?: SortOrder
     institutionId?: SortOrder
+    sourceLeaderId?: SortOrder
     name?: SortOrder
     title?: SortOrder
     position?: SortOrder
@@ -31383,6 +35243,7 @@ export namespace Prisma {
     contactEmail?: SortOrder
     contactPhone?: SortOrder
     imageUrl?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31396,6 +35257,7 @@ export namespace Prisma {
   export type InstitutionLeadershipMaxOrderByAggregateInput = {
     id?: SortOrder
     institutionId?: SortOrder
+    sourceLeaderId?: SortOrder
     name?: SortOrder
     title?: SortOrder
     position?: SortOrder
@@ -31403,6 +35265,7 @@ export namespace Prisma {
     contactEmail?: SortOrder
     contactPhone?: SortOrder
     imageUrl?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31412,6 +35275,7 @@ export namespace Prisma {
   export type InstitutionLeadershipMinOrderByAggregateInput = {
     id?: SortOrder
     institutionId?: SortOrder
+    sourceLeaderId?: SortOrder
     name?: SortOrder
     title?: SortOrder
     position?: SortOrder
@@ -31419,6 +35283,7 @@ export namespace Prisma {
     contactEmail?: SortOrder
     contactPhone?: SortOrder
     imageUrl?: SortOrder
+    showContactDetails?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31444,6 +35309,7 @@ export namespace Prisma {
     slug?: SortOrder
     title?: SortOrder
     description?: SortOrder
+    eventDate?: SortOrder
     coverUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
@@ -31460,6 +35326,7 @@ export namespace Prisma {
     slug?: SortOrder
     title?: SortOrder
     description?: SortOrder
+    eventDate?: SortOrder
     coverUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
@@ -31472,6 +35339,7 @@ export namespace Prisma {
     slug?: SortOrder
     title?: SortOrder
     description?: SortOrder
+    eventDate?: SortOrder
     coverUrl?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
@@ -31495,6 +35363,7 @@ export namespace Prisma {
     url?: SortOrder
     thumbUrl?: SortOrder
     caption?: SortOrder
+    description?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31512,6 +35381,7 @@ export namespace Prisma {
     url?: SortOrder
     thumbUrl?: SortOrder
     caption?: SortOrder
+    description?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31525,6 +35395,7 @@ export namespace Prisma {
     url?: SortOrder
     thumbUrl?: SortOrder
     caption?: SortOrder
+    description?: SortOrder
     published?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -31574,6 +35445,8 @@ export namespace Prisma {
     message?: SortOrder
     teamSlug?: SortOrder
     isRead?: SortOrder
+    status?: SortOrder
+    privateNote?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -31586,6 +35459,8 @@ export namespace Prisma {
     message?: SortOrder
     teamSlug?: SortOrder
     isRead?: SortOrder
+    status?: SortOrder
+    privateNote?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -31598,7 +35473,20 @@ export namespace Prisma {
     message?: SortOrder
     teamSlug?: SortOrder
     isRead?: SortOrder
+    status?: SortOrder
+    privateNote?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | null
+    notIn?: Date[] | string[] | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NewsItemCountOrderByAggregateInput = {
@@ -31612,6 +35500,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     imageUrl?: SortOrder
+    imageAlt?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
     inlineMedia?: SortOrder
@@ -31623,6 +35512,7 @@ export namespace Prisma {
     ministrySlug?: SortOrder
     published?: SortOrder
     publishedAt?: SortOrder
+    expiresAt?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -31643,6 +35533,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     imageUrl?: SortOrder
+    imageAlt?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
     inlineMedia?: SortOrder
@@ -31654,6 +35545,7 @@ export namespace Prisma {
     ministrySlug?: SortOrder
     published?: SortOrder
     publishedAt?: SortOrder
+    expiresAt?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -31670,6 +35562,7 @@ export namespace Prisma {
     excerpt?: SortOrder
     content?: SortOrder
     imageUrl?: SortOrder
+    imageAlt?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
     inlineMedia?: SortOrder
@@ -31681,6 +35574,7 @@ export namespace Prisma {
     ministrySlug?: SortOrder
     published?: SortOrder
     publishedAt?: SortOrder
+    expiresAt?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -31690,7 +35584,7 @@ export namespace Prisma {
     sortOrder?: SortOrder
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | null
     notIn?: Date[] | string[] | null
@@ -31698,12 +35592,17 @@ export namespace Prisma {
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type AnnouncementCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    shortMessage?: SortOrder
+    eventDate?: SortOrder
     message?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
@@ -31725,6 +35624,8 @@ export namespace Prisma {
   export type AnnouncementMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    shortMessage?: SortOrder
+    eventDate?: SortOrder
     message?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
@@ -31742,6 +35643,8 @@ export namespace Prisma {
   export type AnnouncementMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    shortMessage?: SortOrder
+    eventDate?: SortOrder
     message?: SortOrder
     mediaType?: SortOrder
     mediaUrl?: SortOrder
@@ -31758,20 +35661,6 @@ export namespace Prisma {
 
   export type AnnouncementSumOrderByAggregateInput = {
     sortOrder?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type AuditLogCountOrderByAggregateInput = {
@@ -31814,6 +35703,12 @@ export namespace Prisma {
     connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
   }
 
+  export type AdminPasswordChangeChallengeCreateNestedOneWithoutAdminInput = {
+    create?: XOR<AdminPasswordChangeChallengeCreateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput>
+    connectOrCreate?: AdminPasswordChangeChallengeCreateOrConnectWithoutAdminInput
+    connect?: AdminPasswordChangeChallengeWhereUniqueInput
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutAdminInput = {
     create?: XOR<SessionCreateWithoutAdminInput, SessionUncheckedCreateWithoutAdminInput> | SessionCreateWithoutAdminInput[] | SessionUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutAdminInput | SessionCreateOrConnectWithoutAdminInput[]
@@ -31821,8 +35716,18 @@ export namespace Prisma {
     connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
   }
 
+  export type AdminPasswordChangeChallengeUncheckedCreateNestedOneWithoutAdminInput = {
+    create?: XOR<AdminPasswordChangeChallengeCreateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput>
+    connectOrCreate?: AdminPasswordChangeChallengeCreateOrConnectWithoutAdminInput
+    connect?: AdminPasswordChangeChallengeWhereUniqueInput
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type EnumRoleFieldUpdateOperationsInput = {
@@ -31847,6 +35752,16 @@ export namespace Prisma {
     deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
   }
 
+  export type AdminPasswordChangeChallengeUpdateOneWithoutAdminNestedInput = {
+    create?: XOR<AdminPasswordChangeChallengeCreateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput>
+    connectOrCreate?: AdminPasswordChangeChallengeCreateOrConnectWithoutAdminInput
+    upsert?: AdminPasswordChangeChallengeUpsertWithoutAdminInput
+    disconnect?: AdminPasswordChangeChallengeWhereInput | boolean
+    delete?: AdminPasswordChangeChallengeWhereInput | boolean
+    connect?: AdminPasswordChangeChallengeWhereUniqueInput
+    update?: XOR<XOR<AdminPasswordChangeChallengeUpdateToOneWithWhereWithoutAdminInput, AdminPasswordChangeChallengeUpdateWithoutAdminInput>, AdminPasswordChangeChallengeUncheckedUpdateWithoutAdminInput>
+  }
+
   export type SessionUncheckedUpdateManyWithoutAdminNestedInput = {
     create?: XOR<SessionCreateWithoutAdminInput, SessionUncheckedCreateWithoutAdminInput> | SessionCreateWithoutAdminInput[] | SessionUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutAdminInput | SessionCreateOrConnectWithoutAdminInput[]
@@ -31859,6 +35774,16 @@ export namespace Prisma {
     update?: SessionUpdateWithWhereUniqueWithoutAdminInput | SessionUpdateWithWhereUniqueWithoutAdminInput[]
     updateMany?: SessionUpdateManyWithWhereWithoutAdminInput | SessionUpdateManyWithWhereWithoutAdminInput[]
     deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
+  }
+
+  export type AdminPasswordChangeChallengeUncheckedUpdateOneWithoutAdminNestedInput = {
+    create?: XOR<AdminPasswordChangeChallengeCreateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput>
+    connectOrCreate?: AdminPasswordChangeChallengeCreateOrConnectWithoutAdminInput
+    upsert?: AdminPasswordChangeChallengeUpsertWithoutAdminInput
+    disconnect?: AdminPasswordChangeChallengeWhereInput | boolean
+    delete?: AdminPasswordChangeChallengeWhereInput | boolean
+    connect?: AdminPasswordChangeChallengeWhereUniqueInput
+    update?: XOR<XOR<AdminPasswordChangeChallengeUpdateToOneWithWhereWithoutAdminInput, AdminPasswordChangeChallengeUpdateWithoutAdminInput>, AdminPasswordChangeChallengeUncheckedUpdateWithoutAdminInput>
   }
 
   export type AdminCreateNestedOneWithoutSessionsInput = {
@@ -31879,8 +35804,10 @@ export namespace Prisma {
     update?: XOR<XOR<AdminUpdateToOneWithWhereWithoutSessionsInput, AdminUpdateWithoutSessionsInput>, AdminUncheckedUpdateWithoutSessionsInput>
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
+  export type AdminCreateNestedOneWithoutPasswordChangeChallengeInput = {
+    create?: XOR<AdminCreateWithoutPasswordChangeChallengeInput, AdminUncheckedCreateWithoutPasswordChangeChallengeInput>
+    connectOrCreate?: AdminCreateOrConnectWithoutPasswordChangeChallengeInput
+    connect?: AdminWhereUniqueInput
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -31889,6 +35816,14 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type AdminUpdateOneRequiredWithoutPasswordChangeChallengeNestedInput = {
+    create?: XOR<AdminCreateWithoutPasswordChangeChallengeInput, AdminUncheckedCreateWithoutPasswordChangeChallengeInput>
+    connectOrCreate?: AdminCreateOrConnectWithoutPasswordChangeChallengeInput
+    upsert?: AdminUpsertWithoutPasswordChangeChallengeInput
+    connect?: AdminWhereUniqueInput
+    update?: XOR<XOR<AdminUpdateToOneWithWhereWithoutPasswordChangeChallengeInput, AdminUpdateWithoutPasswordChangeChallengeInput>, AdminUncheckedUpdateWithoutPasswordChangeChallengeInput>
   }
 
   export type PrayerTestimonyReplyCreateNestedManyWithoutTestimonyInput = {
@@ -32189,6 +36124,11 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedEnumRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
     in?: $Enums.Role[]
@@ -32233,6 +36173,14 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
@@ -32299,19 +36247,6 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -32393,6 +36328,27 @@ export namespace Prisma {
     data: SessionCreateManyAdminInput | SessionCreateManyAdminInput[]
   }
 
+  export type AdminPasswordChangeChallengeCreateWithoutAdminInput = {
+    codeHash: string
+    newPasswordHash: string
+    failedAttempts?: number
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput = {
+    codeHash: string
+    newPasswordHash: string
+    failedAttempts?: number
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AdminPasswordChangeChallengeCreateOrConnectWithoutAdminInput = {
+    where: AdminPasswordChangeChallengeWhereUniqueInput
+    create: XOR<AdminPasswordChangeChallengeCreateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput>
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutAdminInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutAdminInput, SessionUncheckedUpdateWithoutAdminInput>
@@ -32422,14 +36378,43 @@ export namespace Prisma {
     userAgent?: StringNullableFilter<"Session"> | string | null
   }
 
+  export type AdminPasswordChangeChallengeUpsertWithoutAdminInput = {
+    update: XOR<AdminPasswordChangeChallengeUpdateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedUpdateWithoutAdminInput>
+    create: XOR<AdminPasswordChangeChallengeCreateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedCreateWithoutAdminInput>
+    where?: AdminPasswordChangeChallengeWhereInput
+  }
+
+  export type AdminPasswordChangeChallengeUpdateToOneWithWhereWithoutAdminInput = {
+    where?: AdminPasswordChangeChallengeWhereInput
+    data: XOR<AdminPasswordChangeChallengeUpdateWithoutAdminInput, AdminPasswordChangeChallengeUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type AdminPasswordChangeChallengeUpdateWithoutAdminInput = {
+    codeHash?: StringFieldUpdateOperationsInput | string
+    newPasswordHash?: StringFieldUpdateOperationsInput | string
+    failedAttempts?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminPasswordChangeChallengeUncheckedUpdateWithoutAdminInput = {
+    codeHash?: StringFieldUpdateOperationsInput | string
+    newPasswordHash?: StringFieldUpdateOperationsInput | string
+    failedAttempts?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AdminCreateWithoutSessionsInput = {
     id?: string
     email: string
     displayName?: string
     passwordHash: string
+    isPastoralTeam?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
     updatedAt?: Date | string
+    passwordChangeChallenge?: AdminPasswordChangeChallengeCreateNestedOneWithoutAdminInput
   }
 
   export type AdminUncheckedCreateWithoutSessionsInput = {
@@ -32437,9 +36422,11 @@ export namespace Prisma {
     email: string
     displayName?: string
     passwordHash: string
+    isPastoralTeam?: boolean
     role?: $Enums.Role
     createdAt?: Date | string
     updatedAt?: Date | string
+    passwordChangeChallenge?: AdminPasswordChangeChallengeUncheckedCreateNestedOneWithoutAdminInput
   }
 
   export type AdminCreateOrConnectWithoutSessionsInput = {
@@ -32463,9 +36450,11 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     displayName?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordChangeChallenge?: AdminPasswordChangeChallengeUpdateOneWithoutAdminNestedInput
   }
 
   export type AdminUncheckedUpdateWithoutSessionsInput = {
@@ -32473,9 +36462,75 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     displayName?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordChangeChallenge?: AdminPasswordChangeChallengeUncheckedUpdateOneWithoutAdminNestedInput
+  }
+
+  export type AdminCreateWithoutPasswordChangeChallengeInput = {
+    id?: string
+    email: string
+    displayName?: string
+    passwordHash: string
+    isPastoralTeam?: boolean
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminUncheckedCreateWithoutPasswordChangeChallengeInput = {
+    id?: string
+    email: string
+    displayName?: string
+    passwordHash: string
+    isPastoralTeam?: boolean
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminCreateOrConnectWithoutPasswordChangeChallengeInput = {
+    where: AdminWhereUniqueInput
+    create: XOR<AdminCreateWithoutPasswordChangeChallengeInput, AdminUncheckedCreateWithoutPasswordChangeChallengeInput>
+  }
+
+  export type AdminUpsertWithoutPasswordChangeChallengeInput = {
+    update: XOR<AdminUpdateWithoutPasswordChangeChallengeInput, AdminUncheckedUpdateWithoutPasswordChangeChallengeInput>
+    create: XOR<AdminCreateWithoutPasswordChangeChallengeInput, AdminUncheckedCreateWithoutPasswordChangeChallengeInput>
+    where?: AdminWhereInput
+  }
+
+  export type AdminUpdateToOneWithWhereWithoutPasswordChangeChallengeInput = {
+    where?: AdminWhereInput
+    data: XOR<AdminUpdateWithoutPasswordChangeChallengeInput, AdminUncheckedUpdateWithoutPasswordChangeChallengeInput>
+  }
+
+  export type AdminUpdateWithoutPasswordChangeChallengeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminUncheckedUpdateWithoutPasswordChangeChallengeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    isPastoralTeam?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type PrayerTestimonyReplyCreateWithoutTestimonyInput = {
@@ -32758,12 +36813,14 @@ export namespace Prisma {
     slug: string
     name: string
     icon?: string
+    imageUrl?: string
     description: string
     details: string
     activities?: string
     teamLeadName?: string
     teamLeadEmail?: string
     teamLeadPhone?: string
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: number
     rolesCustomized?: boolean
@@ -32776,12 +36833,14 @@ export namespace Prisma {
     slug: string
     name: string
     icon?: string
+    imageUrl?: string
     description: string
     details: string
     activities?: string
     teamLeadName?: string
     teamLeadEmail?: string
     teamLeadPhone?: string
+    showJoinButton?: boolean
     published?: boolean
     sortOrder?: number
     rolesCustomized?: boolean
@@ -32810,12 +36869,14 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     icon?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     details?: StringFieldUpdateOperationsInput | string
     activities?: StringFieldUpdateOperationsInput | string
     teamLeadName?: StringFieldUpdateOperationsInput | string
     teamLeadEmail?: StringFieldUpdateOperationsInput | string
     teamLeadPhone?: StringFieldUpdateOperationsInput | string
+    showJoinButton?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     rolesCustomized?: BoolFieldUpdateOperationsInput | boolean
@@ -32828,12 +36889,14 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     icon?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     details?: StringFieldUpdateOperationsInput | string
     activities?: StringFieldUpdateOperationsInput | string
     teamLeadName?: StringFieldUpdateOperationsInput | string
     teamLeadEmail?: StringFieldUpdateOperationsInput | string
     teamLeadPhone?: StringFieldUpdateOperationsInput | string
+    showJoinButton?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     rolesCustomized?: BoolFieldUpdateOperationsInput | boolean
@@ -32843,6 +36906,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipCreateWithoutInstitutionInput = {
     id?: string
+    sourceLeaderId?: string | null
     name?: string
     title: string
     position?: string
@@ -32850,6 +36914,7 @@ export namespace Prisma {
     contactEmail?: string
     contactPhone?: string
     imageUrl?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -32858,6 +36923,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipUncheckedCreateWithoutInstitutionInput = {
     id?: string
+    sourceLeaderId?: string | null
     name?: string
     title: string
     position?: string
@@ -32865,6 +36931,7 @@ export namespace Prisma {
     contactEmail?: string
     contactPhone?: string
     imageUrl?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -32902,6 +36969,7 @@ export namespace Prisma {
     NOT?: InstitutionLeadershipScalarWhereInput | InstitutionLeadershipScalarWhereInput[]
     id?: StringFilter<"InstitutionLeadership"> | string
     institutionId?: StringFilter<"InstitutionLeadership"> | string
+    sourceLeaderId?: StringNullableFilter<"InstitutionLeadership"> | string | null
     name?: StringFilter<"InstitutionLeadership"> | string
     title?: StringFilter<"InstitutionLeadership"> | string
     position?: StringFilter<"InstitutionLeadership"> | string
@@ -32909,6 +36977,7 @@ export namespace Prisma {
     contactEmail?: StringFilter<"InstitutionLeadership"> | string
     contactPhone?: StringFilter<"InstitutionLeadership"> | string
     imageUrl?: StringFilter<"InstitutionLeadership"> | string
+    showContactDetails?: BoolFilter<"InstitutionLeadership"> | boolean
     published?: BoolFilter<"InstitutionLeadership"> | boolean
     sortOrder?: IntFilter<"InstitutionLeadership"> | number
     createdAt?: DateTimeFilter<"InstitutionLeadership"> | Date | string
@@ -32924,6 +36993,9 @@ export namespace Prisma {
     details: string
     aboutImageUrl?: string
     imageUrl?: string
+    location?: string
+    visitingHours?: string
+    websiteUrl?: string
     officeEmail?: string
     officePhone?: string
     published?: boolean
@@ -32941,6 +37013,9 @@ export namespace Prisma {
     details: string
     aboutImageUrl?: string
     imageUrl?: string
+    location?: string
+    visitingHours?: string
+    websiteUrl?: string
     officeEmail?: string
     officePhone?: string
     published?: boolean
@@ -32974,6 +37049,9 @@ export namespace Prisma {
     details?: StringFieldUpdateOperationsInput | string
     aboutImageUrl?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    visitingHours?: StringFieldUpdateOperationsInput | string
+    websiteUrl?: StringFieldUpdateOperationsInput | string
     officeEmail?: StringFieldUpdateOperationsInput | string
     officePhone?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -32991,6 +37069,9 @@ export namespace Prisma {
     details?: StringFieldUpdateOperationsInput | string
     aboutImageUrl?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    visitingHours?: StringFieldUpdateOperationsInput | string
+    websiteUrl?: StringFieldUpdateOperationsInput | string
     officeEmail?: StringFieldUpdateOperationsInput | string
     officePhone?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
@@ -33005,6 +37086,7 @@ export namespace Prisma {
     url: string
     thumbUrl?: string
     caption?: string
+    description?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -33017,6 +37099,7 @@ export namespace Prisma {
     url: string
     thumbUrl?: string
     caption?: string
+    description?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -33058,6 +37141,7 @@ export namespace Prisma {
     url?: StringFilter<"GalleryItem"> | string
     thumbUrl?: StringFilter<"GalleryItem"> | string
     caption?: StringFilter<"GalleryItem"> | string
+    description?: StringFilter<"GalleryItem"> | string
     published?: BoolFilter<"GalleryItem"> | boolean
     sortOrder?: IntFilter<"GalleryItem"> | number
     createdAt?: DateTimeFilter<"GalleryItem"> | Date | string
@@ -33069,6 +37153,7 @@ export namespace Prisma {
     slug: string
     title: string
     description: string
+    eventDate?: string
     coverUrl: string
     published?: boolean
     sortOrder?: number
@@ -33081,6 +37166,7 @@ export namespace Prisma {
     slug: string
     title: string
     description: string
+    eventDate?: string
     coverUrl: string
     published?: boolean
     sortOrder?: number
@@ -33109,6 +37195,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    eventDate?: StringFieldUpdateOperationsInput | string
     coverUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
@@ -33121,6 +37208,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
+    eventDate?: StringFieldUpdateOperationsInput | string
     coverUrl?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
@@ -33278,6 +37366,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipCreateManyInstitutionInput = {
     id?: string
+    sourceLeaderId?: string | null
     name?: string
     title: string
     position?: string
@@ -33285,6 +37374,7 @@ export namespace Prisma {
     contactEmail?: string
     contactPhone?: string
     imageUrl?: string
+    showContactDetails?: boolean
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -33293,6 +37383,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipUpdateWithoutInstitutionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -33300,6 +37391,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33308,6 +37400,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipUncheckedUpdateWithoutInstitutionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -33315,6 +37408,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33323,6 +37417,7 @@ export namespace Prisma {
 
   export type InstitutionLeadershipUncheckedUpdateManyWithoutInstitutionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sourceLeaderId?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     position?: StringFieldUpdateOperationsInput | string
@@ -33330,6 +37425,7 @@ export namespace Prisma {
     contactEmail?: StringFieldUpdateOperationsInput | string
     contactPhone?: StringFieldUpdateOperationsInput | string
     imageUrl?: StringFieldUpdateOperationsInput | string
+    showContactDetails?: BoolFieldUpdateOperationsInput | boolean
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33342,6 +37438,7 @@ export namespace Prisma {
     url: string
     thumbUrl?: string
     caption?: string
+    description?: string
     published?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -33354,6 +37451,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33366,6 +37464,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -33378,6 +37477,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     thumbUrl?: StringFieldUpdateOperationsInput | string
     caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     published?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

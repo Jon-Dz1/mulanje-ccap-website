@@ -14,6 +14,8 @@ const buttonVariants = cva(
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
           "border bg-background text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+        destructiveOutline:
+          "border border-red-500/60 bg-transparent text-red-300 hover:bg-red-950/40 hover:text-red-200",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:
@@ -49,7 +51,12 @@ function Button({
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({ variant, size, className }),
+        (variant ?? "default") === "default" && "admin-primary-button",
+        variant === "outline" && "admin-outline-button",
+        variant === "destructiveOutline" && "admin-destructive-outline-button",
+      )}
       {...props}
     />
   );

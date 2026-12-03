@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: starter
     buildCommand: npm ci --include=dev && npm run db:generate && npm run build
-    startCommand: npm run db:push:deploy && npm run db:bootstrap-admin && npm run server:start
+    startCommand: npm run db:push:deploy && npm run db:expire-past-notices && npm run db:bootstrap-admin && npm run server:start
     healthCheckPath: /api/health
     disk:
       name: mulanje-ccap-data

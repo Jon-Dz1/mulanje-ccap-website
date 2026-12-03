@@ -1,7 +1,7 @@
 /** Thematic Unsplash backgrounds for page headers (replace with parish photography if preferred). */
 export const PAGE_HEADER_IMAGES = {
   hospital: "/mulanje-mission-hospital.jpg",
-  nursingCollege: "/mulanje-mission-nursing-college.jpg",
+  nursingCollege: "/mulanje-mission-nursing-college-detail.jpg",
   secondarySchool: "/mulanje-mission-secondary-school.jpg",
   primarySchool: "/mulanje-mission-primary-school.jpg",
   about:
@@ -13,7 +13,7 @@ export const PAGE_HEADER_IMAGES = {
   ministries:
     "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=640&fit=crop&q=80",
   gallery:
-    "https://images.unsplash.com/photo-1452587925148-ce544e77f70e?w=1920&h=640&fit=crop&q=80",
+    "/hero-worship.png",
   give:
     "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1920&h=640&fit=crop&q=80",
   contact:

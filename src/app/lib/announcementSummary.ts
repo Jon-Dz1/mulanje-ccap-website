@@ -40,9 +40,9 @@ export function getAnnouncementKeyMessage(message: string, title: string): strin
   });
 
   const keyMessage = ranked.reduce((best, candidate) => candidate.score > best.score ? candidate : best).sentence;
-  if (keyMessage.length <= 110) return keyMessage;
+  if (keyMessage.length <= 90) return keyMessage;
 
-  const shortened = keyMessage.slice(0, 107);
+  const shortened = keyMessage.slice(0, 87);
   const lastSpace = shortened.lastIndexOf(" ");
-  return `${shortened.slice(0, lastSpace > 70 ? lastSpace : 107).replace(/[.,;:!?-]+$/, "")}...`;
+  return `${shortened.slice(0, lastSpace > 60 ? lastSpace : 87).replace(/[.,;:!?-]+$/, "")}...`;
 }

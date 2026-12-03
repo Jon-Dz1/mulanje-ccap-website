@@ -14,6 +14,7 @@ type Pan = { x: number; y: number };
 
 type ImageUploadEditorProps = {
   accept: string;
+  aspectRatio?: number;
   ariaLabel?: string;
   className?: string;
   disabled?: boolean;
@@ -24,7 +25,7 @@ const OUTPUT_WIDTH = 1600;
 const OUTPUT_HEIGHT = 1200;
 const MIN_PAN_RANGE = 0.12;
 
-export default function ImageUploadEditor({ accept, ariaLabel, className, disabled, onFileReady }: ImageUploadEditorProps) {
+export default function ImageUploadEditor({ accept, aspectRatio = 4 / 3, ariaLabel, className, disabled, onFileReady }: ImageUploadEditorProps) {
   const [source, setSource] = useState<ImageSource | null>(null);
   const [editing, setEditing] = useState(false);
   const [zoom, setZoom] = useState(1);
@@ -52,7 +53,7 @@ export default function ImageUploadEditor({ accept, ariaLabel, className, disabl
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [source]);
+  }, [source, editing]);
 
   useEffect(() => {
     if (!source) return;
@@ -63,9 +64,13 @@ export default function ImageUploadEditor({ accept, ariaLabel, className, disabl
     setError(null);
     setEditing(false);
     if (!file.type.startsWith("image/")) {
-      void Promise.resolve(onFileReady(file)).catch((cause: unknown) => {
-        setError(cause instanceof Error ? cause.message : "The file could not be uploaded.");
-      });
+      setProcessing(true);
+      void Promise.resolve()
+        .then(() => onFileReady(file))
+        .catch((cause: unknown) => {
+          setError(cause instanceof Error ? cause.message : "The file could not be uploaded.");
+        })
+        .finally(() => setProcessing(false));
       return;
     }
 
@@ -208,7 +213,8 @@ export default function ImageUploadEditor({ accept, ariaLabel, className, disabl
         {editing ? <>
           <div
             ref={viewportRef}
-            className="relative mx-auto aspect-[4/3] w-full max-w-xl touch-none cursor-move overflow-hidden rounded-md border border-orange-900/50 bg-black"
+            className="relative mx-auto w-full max-w-xl touch-none cursor-move overflow-hidden rounded-md border border-orange-900/50 bg-black"
+            style={{ aspectRatio }}
             onPointerDown={startDrag}
             onPointerMove={moveDrag}
             onPointerUp={(event) => { if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null; }}

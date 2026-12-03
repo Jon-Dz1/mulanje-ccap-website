@@ -1,3 +1,51 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+.admin-modal {
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-modal-form {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-modal-body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-modal-footer {
+  flex-shrink: 0;
+}
+
+.news-editor-dialog,
+.news-editor-dialog * {
+  box-sizing: border-box;
+}
+
+.news-editor-body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.news-editor-body form,
+.news-editor-body .field,
+.news-editor-body .grid > * {
+  min-width: 0;
+}
+
+.news-editor-body textarea,
+.news-editor-body input,
+.news-editor-body select,
+.news-editor-body .editor {
+  max-width: 100%;
+}

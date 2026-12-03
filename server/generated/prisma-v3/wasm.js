@@ -122,6 +122,7 @@ exports.Prisma.AdminScalarFieldEnum = {
   email: 'email',
   displayName: 'displayName',
   passwordHash: 'passwordHash',
+  isPastoralTeam: 'isPastoralTeam',
   role: 'role',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -137,6 +138,15 @@ exports.Prisma.SessionScalarFieldEnum = {
   userAgent: 'userAgent'
 };
 
+exports.Prisma.AdminPasswordChangeChallengeScalarFieldEnum = {
+  adminId: 'adminId',
+  codeHash: 'codeHash',
+  newPasswordHash: 'newPasswordHash',
+  failedAttempts: 'failedAttempts',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SermonRecordingScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -144,6 +154,8 @@ exports.Prisma.SermonRecordingScalarFieldEnum = {
   dateLabel: 'dateLabel',
   series: 'series',
   description: 'description',
+  sermonNotes: 'sermonNotes',
+  coverImageUrl: 'coverImageUrl',
   postedBy: 'postedBy',
   audioUrl: 'audioUrl',
   mediaType: 'mediaType',
@@ -169,6 +181,7 @@ exports.Prisma.ChurchEventScalarFieldEnum = {
   location: 'location',
   description: 'description',
   category: 'category',
+  imageUrl: 'imageUrl',
   published: 'published',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -185,6 +198,7 @@ exports.Prisma.LeadershipPersonScalarFieldEnum = {
   bio: 'bio',
   contactEmail: 'contactEmail',
   contactPhone: 'contactPhone',
+  showContactDetails: 'showContactDetails',
   published: 'published',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -207,6 +221,9 @@ exports.Prisma.PrayerSubmissionScalarFieldEnum = {
   message: 'message',
   confidential: 'confidential',
   isRead: 'isRead',
+  followUpStatus: 'followUpStatus',
+  privateNote: 'privateNote',
+  mayContact: 'mayContact',
   ip: 'ip',
   createdAt: 'createdAt'
 };
@@ -240,12 +257,14 @@ exports.Prisma.MinistryScalarFieldEnum = {
   slug: 'slug',
   name: 'name',
   icon: 'icon',
+  imageUrl: 'imageUrl',
   description: 'description',
   details: 'details',
   activities: 'activities',
   teamLeadName: 'teamLeadName',
   teamLeadEmail: 'teamLeadEmail',
   teamLeadPhone: 'teamLeadPhone',
+  showJoinButton: 'showJoinButton',
   published: 'published',
   sortOrder: 'sortOrder',
   rolesCustomized: 'rolesCustomized',
@@ -277,6 +296,9 @@ exports.Prisma.InstitutionScalarFieldEnum = {
   details: 'details',
   aboutImageUrl: 'aboutImageUrl',
   imageUrl: 'imageUrl',
+  location: 'location',
+  visitingHours: 'visitingHours',
+  websiteUrl: 'websiteUrl',
   officeEmail: 'officeEmail',
   officePhone: 'officePhone',
   published: 'published',
@@ -285,9 +307,37 @@ exports.Prisma.InstitutionScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ProgrammePageScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  updateTag: 'updateTag',
+  title: 'title',
+  summary: 'summary',
+  image: 'image',
+  status: 'status',
+  subtitle: 'subtitle',
+  description: 'description',
+  storyHeading: 'storyHeading',
+  story: 'story',
+  audience: 'audience',
+  approachHeading: 'approachHeading',
+  approach: 'approach',
+  photos: 'photos',
+  teamIntro: 'teamIntro',
+  team: 'team',
+  spotlightText: 'spotlightText',
+  showOnHome: 'showOnHome',
+  published: 'published',
+  deleted: 'deleted',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.InstitutionLeadershipScalarFieldEnum = {
   id: 'id',
   institutionId: 'institutionId',
+  sourceLeaderId: 'sourceLeaderId',
   name: 'name',
   title: 'title',
   position: 'position',
@@ -295,6 +345,7 @@ exports.Prisma.InstitutionLeadershipScalarFieldEnum = {
   contactEmail: 'contactEmail',
   contactPhone: 'contactPhone',
   imageUrl: 'imageUrl',
+  showContactDetails: 'showContactDetails',
   published: 'published',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -306,6 +357,7 @@ exports.Prisma.GalleryFolderScalarFieldEnum = {
   slug: 'slug',
   title: 'title',
   description: 'description',
+  eventDate: 'eventDate',
   coverUrl: 'coverUrl',
   published: 'published',
   sortOrder: 'sortOrder',
@@ -320,6 +372,7 @@ exports.Prisma.GalleryItemScalarFieldEnum = {
   url: 'url',
   thumbUrl: 'thumbUrl',
   caption: 'caption',
+  description: 'description',
   published: 'published',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -345,6 +398,8 @@ exports.Prisma.ContactSubmissionScalarFieldEnum = {
   message: 'message',
   teamSlug: 'teamSlug',
   isRead: 'isRead',
+  status: 'status',
+  privateNote: 'privateNote',
   createdAt: 'createdAt'
 };
 
@@ -359,6 +414,7 @@ exports.Prisma.NewsItemScalarFieldEnum = {
   excerpt: 'excerpt',
   content: 'content',
   imageUrl: 'imageUrl',
+  imageAlt: 'imageAlt',
   mediaType: 'mediaType',
   mediaUrl: 'mediaUrl',
   inlineMedia: 'inlineMedia',
@@ -370,6 +426,7 @@ exports.Prisma.NewsItemScalarFieldEnum = {
   ministrySlug: 'ministrySlug',
   published: 'published',
   publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -378,6 +435,8 @@ exports.Prisma.NewsItemScalarFieldEnum = {
 exports.Prisma.AnnouncementScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  shortMessage: 'shortMessage',
+  eventDate: 'eventDate',
   message: 'message',
   mediaType: 'mediaType',
   mediaUrl: 'mediaUrl',
@@ -419,6 +478,7 @@ exports.Role = exports.$Enums.Role = {
 exports.Prisma.ModelName = {
   Admin: 'Admin',
   Session: 'Session',
+  AdminPasswordChangeChallenge: 'AdminPasswordChangeChallenge',
   SermonRecording: 'SermonRecording',
   ChurchEvent: 'ChurchEvent',
   LeadershipPerson: 'LeadershipPerson',
@@ -430,6 +490,7 @@ exports.Prisma.ModelName = {
   Ministry: 'Ministry',
   MinistryRole: 'MinistryRole',
   Institution: 'Institution',
+  ProgrammePage: 'ProgrammePage',
   InstitutionLeadership: 'InstitutionLeadership',
   GalleryFolder: 'GalleryFolder',
   GalleryItem: 'GalleryItem',

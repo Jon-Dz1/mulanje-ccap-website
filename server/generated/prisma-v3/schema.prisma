@@ -13,14 +13,16 @@ enum Role {
 }
 
 model Admin {
-  id           String    @id @default(cuid())
-  email        String    @unique
-  displayName  String    @default("")
-  passwordHash String
-  role         Role      @default(ADMIN)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  sessions     Session[]
+  id                      String                        @id @default(cuid())
+  email                   String                        @unique
+  displayName             String                        @default("")
+  passwordHash            String
+  isPastoralTeam          Boolean                       @default(false)
+  role                    Role                          @default(ADMIN)
+  createdAt               DateTime                      @default(now())
+  updatedAt               DateTime                      @updatedAt
+  sessions                Session[]
+  passwordChangeChallenge AdminPasswordChangeChallenge?
 }
 
 model Session {
@@ -34,6 +36,16 @@ model Session {
   userAgent String?
 }
 
+model AdminPasswordChangeChallenge {
+  adminId         String   @id
+  admin           Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  codeHash        String
+  newPasswordHash String
+  failedAttempts  Int      @default(0)
+  expiresAt       DateTime
+  createdAt       DateTime @default(now())
+}
+
 model SermonRecording {
   id             String   @id @default(cuid())
   title          String
@@ -41,6 +53,8 @@ model SermonRecording {
   dateLabel      String
   series         String   @default("")
   description    String   @default("")
+  sermonNotes    String   @default("")
+  coverImageUrl  String   @default("")
   postedBy       String   @default("Parish admin")
   audioUrl       String   @default("")
   mediaType      String   @default("audio")
@@ -66,6 +80,7 @@ model ChurchEvent {
   location    String
   description String
   category    String
+  imageUrl    String   @default("")
   published   Boolean  @default(true)
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
@@ -73,19 +88,20 @@ model ChurchEvent {
 }
 
 model LeadershipPerson {
-  id           String   @id @default(cuid())
-  name         String   @default("")
-  title        String
-  position     String
-  category     String   @default("Spiritual & Governing Leadership")
-  imageUrl     String   @default("")
-  bio          String   @default("")
-  contactEmail String   @default("")
-  contactPhone String   @default("")
-  published    Boolean  @default(true)
-  sortOrder    Int      @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                 String   @id @default(cuid())
+  name               String   @default("")
+  title              String
+  position           String
+  category           String   @default("Spiritual & Governing Leadership")
+  imageUrl           String   @default("")
+  bio                String   @default("")
+  contactEmail       String   @default("")
+  contactPhone       String   @default("")
+  showContactDetails Boolean  @default(false)
+  published          Boolean  @default(true)
+  sortOrder          Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 }
 
 model SiteSetting {
@@ -97,15 +113,18 @@ model SiteSetting {
 }
 
 model PrayerSubmission {
-  id           String   @id @default(cuid())
-  name         String?
-  email        String?
-  phone        String?
-  message      String
-  confidential Boolean  @default(false)
-  isRead       Boolean  @default(false)
-  ip           String?
-  createdAt    DateTime @default(now())
+  id             String   @id @default(cuid())
+  name           String?
+  email          String?
+  phone          String?
+  message        String
+  confidential   Boolean  @default(false)
+  isRead         Boolean  @default(false)
+  followUpStatus String   @default("NEW")
+  privateNote    String   @default("")
+  mayContact     Boolean  @default(false)
+  ip             String?
+  createdAt      DateTime @default(now())
 }
 
 model PrayerTestimony {
@@ -148,12 +167,14 @@ model Ministry {
   slug            String         @unique
   name            String
   icon            String         @default("Users")
+  imageUrl        String         @default("")
   description     String
   details         String
   activities      String         @default("")
   teamLeadName    String         @default("")
   teamLeadEmail   String         @default("")
   teamLeadPhone   String         @default("")
+  showJoinButton  Boolean        @default(false)
   published       Boolean        @default(true)
   sortOrder       Int            @default(0)
   rolesCustomized Boolean        @default(false)
@@ -181,37 +202,72 @@ model MinistryRole {
 }
 
 model Institution {
-  id          String                  @id @default(cuid())
-  slug        String                  @unique
-  name        String
-  category    String
-  description String
-  details     String
-  imageUrl    String                  @default("")
-  officeEmail String                  @default("")
-  officePhone String                  @default("")
-  published   Boolean                 @default(true)
-  sortOrder   Int                     @default(0)
-  createdAt   DateTime                @default(now())
-  updatedAt   DateTime                @updatedAt
-  leadership  InstitutionLeadership[]
+  id            String                  @id @default(cuid())
+  slug          String                  @unique
+  name          String
+  category      String
+  description   String
+  details       String
+  aboutImageUrl String                  @default("")
+  imageUrl      String                  @default("")
+  location      String                  @default("")
+  visitingHours String                  @default("")
+  websiteUrl    String                  @default("")
+  officeEmail   String                  @default("")
+  officePhone   String                  @default("")
+  published     Boolean                 @default(true)
+  sortOrder     Int                     @default(0)
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  leadership    InstitutionLeadership[]
+}
+
+model ProgrammePage {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  updateTag       String   @unique
+  title           String
+  summary         String
+  image           String   @default("")
+  status          String   @default("Active")
+  subtitle        String   @default("")
+  description     String   @default("[]")
+  storyHeading    String   @default("")
+  story           String   @default("[]")
+  audience        String   @default("")
+  approachHeading String   @default("How it works")
+  approach        String   @default("[]")
+  photos          String   @default("[]")
+  teamIntro       String   @default("")
+  team            String   @default("[]")
+  spotlightText   String   @default("[]")
+  showOnHome      Boolean  @default(false)
+  published       Boolean  @default(true)
+  deleted         Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 model InstitutionLeadership {
-  id            String      @id @default(cuid())
-  institutionId String
-  institution   Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
-  name          String      @default("")
-  title         String
-  position      String      @default("")
-  bio           String      @default("")
-  contactEmail  String      @default("")
-  contactPhone  String      @default("")
-  imageUrl      String      @default("")
-  published     Boolean     @default(true)
-  sortOrder     Int         @default(0)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  id                 String      @id @default(cuid())
+  institutionId      String
+  institution        Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  sourceLeaderId     String?
+  name               String      @default("")
+  title              String
+  position           String      @default("")
+  bio                String      @default("")
+  contactEmail       String      @default("")
+  contactPhone       String      @default("")
+  imageUrl           String      @default("")
+  showContactDetails Boolean     @default(false)
+  published          Boolean     @default(true)
+  sortOrder          Int         @default(0)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  @@index([sourceLeaderId])
 }
 
 model GalleryFolder {
@@ -219,6 +275,7 @@ model GalleryFolder {
   slug        String        @unique
   title       String
   description String
+  eventDate   String        @default("")
   coverUrl    String
   published   Boolean       @default(true)
   sortOrder   Int           @default(0)
@@ -228,17 +285,18 @@ model GalleryFolder {
 }
 
 model GalleryItem {
-  id        String        @id @default(cuid())
-  folderId  String
-  folder    GalleryFolder @relation(fields: [folderId], references: [id], onDelete: Cascade)
-  kind      String
-  url       String
-  thumbUrl  String        @default("")
-  caption   String        @default("")
-  published Boolean       @default(true)
-  sortOrder Int           @default(0)
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  id          String        @id @default(cuid())
+  folderId    String
+  folder      GalleryFolder @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  kind        String
+  url         String
+  thumbUrl    String        @default("")
+  caption     String        @default("")
+  description String        @default("")
+  published   Boolean       @default(true)
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 }
 
 model PageContent {
@@ -252,47 +310,52 @@ model PageContent {
 }
 
 model ContactSubmission {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  phone     String?
-  subject   String
-  message   String
-  teamSlug  String   @default("")
-  isRead    Boolean  @default(false)
-  createdAt DateTime @default(now())
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String
+  message     String
+  teamSlug    String   @default("")
+  isRead      Boolean  @default(false)
+  status      String   @default("NEW")
+  privateNote String   @default("")
+  createdAt   DateTime @default(now())
 }
 
 model NewsItem {
-  id                 String   @id @default(cuid())
+  id                 String    @id @default(cuid())
   title              String
-  slug               String   @unique
-  authorName         String   @default("")
-  authorRole         String   @default("")
-  authorImageUrl     String   @default("")
-  publishedBy        String   @default("")
+  slug               String    @unique
+  authorName         String    @default("")
+  authorRole         String    @default("")
+  authorImageUrl     String    @default("")
+  publishedBy        String    @default("")
   excerpt            String
   content            String
-  imageUrl           String   @default("")
-  mediaType          String   @default("")
-  mediaUrl           String   @default("")
-  inlineMedia        String   @default("[]")
-  tags               String   @default("[]")
-  serviceTitle       String   @default("")
-  serviceDate        String   @default("")
-  serviceWhatToBring String   @default("")
-  serviceLocation    String   @default("")
-  ministrySlug       String   @default("")
-  published          Boolean  @default(true)
-  publishedAt        DateTime @default(now())
-  sortOrder          Int      @default(0)
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  imageUrl           String    @default("")
+  imageAlt           String    @default("")
+  mediaType          String    @default("")
+  mediaUrl           String    @default("")
+  inlineMedia        String    @default("[]")
+  tags               String    @default("[]")
+  serviceTitle       String    @default("")
+  serviceDate        String    @default("")
+  serviceWhatToBring String    @default("")
+  serviceLocation    String    @default("")
+  ministrySlug       String    @default("")
+  published          Boolean   @default(true)
+  publishedAt        DateTime  @default(now())
+  expiresAt          DateTime?
+  sortOrder          Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 }
 
 model Announcement {
   id           String    @id @default(cuid())
   title        String
+  shortMessage String    @default("")
   message      String
   mediaType    String    @default("")
   mediaUrl     String    @default("")

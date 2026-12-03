@@ -4,7 +4,7 @@ import { CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, Clock, MapPin } 
 import { apiUrl } from "@/lib/apiBase";
 import PageHeader from "../components/PageHeader";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
-import { eventDateKey, formatEventDate, parseEventDate } from "../lib/eventDates";
+import { eventDateKey, formatEventDate, formatEventDateWithWeekday, formatEventTime, parseEventDate } from "../lib/eventDates";
 
 type ChurchEvent = {
   id: string;
@@ -14,21 +14,83 @@ type ChurchEvent = {
   location: string;
   description: string;
   category: string;
+  imageUrl: string;
 };
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const EVENT_COLORS = [
-  "bg-orange-600",
-  "bg-emerald-600",
-  "bg-sky-700",
-  "bg-fuchsia-700",
-  "bg-amber-600",
-  "bg-indigo-600",
-];
 
-function categoryColor(category: string) {
-  const hash = [...category].reduce((total, char) => total + char.charCodeAt(0), 0);
-  return EVENT_COLORS[hash % EVENT_COLORS.length];
+function categoryColor() {
+  return "bg-orange-700";
+}
+
+function isWeeklyWorshipEvent(event: ChurchEvent) {
+  return event.id.startsWith("weekly-worship-");
+}
+
+function calendarEventLabel(event: ChurchEvent) {
+  if (event.id.startsWith("weekly-worship-english-")) return "English 6:00";
+  if (event.id.startsWith("weekly-worship-chichewa-")) return "Chichewa 8:00";
+  return event.title;
+}
+
+function isUnconfirmed(value: string) {
+  return !value.trim() || value.trim().toLocaleLowerCase() === "to be confirmed";
+}
+
+function isAllDayEvent(event: ChurchEvent) {
+  return event.time.trim().toLocaleLowerCase() === "all day";
+}
+
+function eventDetailsConfirmation(event: ChurchEvent) {
+  const timeUnconfirmed = isUnconfirmed(event.time);
+  const venueUnconfirmed = isUnconfirmed(event.location);
+  if (timeUnconfirmed && venueUnconfirmed) return "Time and venue to be confirmed";
+  if (timeUnconfirmed) return "Time to be confirmed";
+  if (venueUnconfirmed) return "Venue to be confirmed";
+  return null;
+}
+
+function calendarGridStart(month: Date) {
+  const firstDay = new Date(month.getFullYear(), month.getMonth(), 1);
+  const gridStart = new Date(firstDay);
+  gridStart.setDate(firstDay.getDate() - firstDay.getDay());
+  return gridStart;
+}
+
+function weeklyWorshipEvents(startDate: Date, dayCount: number): ChurchEvent[] {
+  const firstSunday = new Date(startDate);
+  firstSunday.setDate(firstSunday.getDate() + ((7 - firstSunday.getDay()) % 7));
+  const services: ChurchEvent[] = [];
+
+  for (let dayOffset = 0; dayOffset < dayCount; dayOffset += 7) {
+    const date = new Date(firstSunday);
+    date.setDate(firstSunday.getDate() + dayOffset);
+    const dateKey = eventDateKey(date);
+    services.push(
+      {
+        id: `weekly-worship-english-${dateKey}`,
+        title: "Sunday Worship Service (English)",
+        date: dateKey,
+        time: "6:00–8:00 AM",
+        location: "Mulanje Mission CCAP",
+        description: "Weekly English-language worship service.",
+        category: "Worship",
+        imageUrl: "",
+      },
+      {
+        id: `weekly-worship-chichewa-${dateKey}`,
+        title: "Sunday Worship Service (Chichewa)",
+        date: dateKey,
+        time: "8:00–10:00 AM",
+        location: "Mulanje Mission CCAP",
+        description: "Weekly Chichewa-language worship service.",
+        category: "Worship",
+        imageUrl: "",
+      },
+    );
+  }
+
+  return services;
 }
 
 export default function Events() {
@@ -54,7 +116,7 @@ export default function Events() {
           .map((event) => ({ event, date: parseEventDate(event.date) }))
           .filter((entry): entry is { event: ChurchEvent; date: Date } => entry.date !== null)
           .sort((left, right) => left.date.getTime() - right.date.getTime());
-        const initialEvent = datedEvents.find((entry) => entry.date >= today) ?? datedEvents.at(-1);
+        const initialEvent = datedEvents.find((entry) => entry.date >= today);
         if (initialEvent) {
           setMonth(new Date(initialEvent.date.getFullYear(), initialEvent.date.getMonth(), 1));
           setSelectedDate(initialEvent.date);
@@ -71,20 +133,18 @@ export default function Events() {
 
   const eventsByDate = useMemo(() => {
     const grouped = new Map<string, ChurchEvent[]>();
-    for (const event of events) {
+    for (const event of [...events, ...weeklyWorshipEvents(calendarGridStart(month), 42)]) {
       const date = parseEventDate(event.date);
       if (!date) continue;
       const key = eventDateKey(date);
       grouped.set(key, [...(grouped.get(key) ?? []), event]);
     }
     return grouped;
-  }, [events]);
+  }, [events, month]);
   const unplacedEvents = events.filter((event) => !parseEventDate(event.date));
 
   const calendarDays = useMemo(() => {
-    const firstDay = new Date(month.getFullYear(), month.getMonth(), 1);
-    const gridStart = new Date(firstDay);
-    gridStart.setDate(firstDay.getDate() - firstDay.getDay());
+    const gridStart = calendarGridStart(month);
     return Array.from({ length: 42 }, (_, index) => {
       const date = new Date(gridStart);
       date.setDate(gridStart.getDate() + index);
@@ -92,19 +152,15 @@ export default function Events() {
     });
   }, [month]);
   const selectedEvents = eventsByDate.get(eventDateKey(selectedDate)) ?? [];
+  const upcomingMobileEvents = [...events, ...weeklyWorshipEvents(today, 42)]
+    .map((event) => ({ event, date: parseEventDate(event.date) }))
+    .filter((entry): entry is { event: ChurchEvent; date: Date } => entry.date !== null && entry.date >= today)
+    .sort((left, right) => left.date.getTime() - right.date.getTime());
   const datedEvents = events
     .map((event) => ({ event, date: parseEventDate(event.date) }))
     .filter((entry): entry is { event: ChurchEvent; date: Date } => entry.date !== null)
     .sort((left, right) => left.date.getTime() - right.date.getTime());
-  const featuredEvent = datedEvents.find((entry) => entry.date >= today)?.event ?? datedEvents.at(-1)?.event ?? events[0] ?? null;
-  const orderedEvents = [...events].sort((left, right) => {
-    const leftDate = parseEventDate(left.date)?.getTime() ?? Number.MAX_SAFE_INTEGER;
-    const rightDate = parseEventDate(right.date)?.getTime() ?? Number.MAX_SAFE_INTEGER;
-    const leftUpcoming = leftDate >= today.getTime();
-    const rightUpcoming = rightDate >= today.getTime();
-    if (leftUpcoming !== rightUpcoming) return leftUpcoming ? -1 : 1;
-    return leftUpcoming ? leftDate - rightDate : rightDate - leftDate;
-  });
+  const featuredEvent = datedEvents.find((entry) => entry.date >= today)?.event ?? null;
 
   async function registerForEvent(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,24 +201,33 @@ export default function Events() {
 
       {featuredEvent ? (
         <section className="bg-white py-10">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-lg bg-gradient-to-br from-orange-600 to-amber-900 p-8 text-white md:p-10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-lg bg-gradient-to-br from-orange-700 to-amber-900 p-8 text-white md:p-10">
               <p className="mb-3 inline-flex rounded-full bg-white px-3 py-1 text-sm text-orange-700">Featured event</p>
+              {featuredEvent.imageUrl ? <img src={featuredEvent.imageUrl} alt="" className="mb-5 max-h-72 w-full rounded-lg object-cover" /> : null}
               <h2 className="mb-4 text-3xl font-semibold md:text-4xl">{featuredEvent.title}</h2>
               <div className="mb-5 grid gap-3 md:grid-cols-3">
                 <p className="flex items-center gap-2"><CalendarDays size={18} aria-hidden />{formatEventDate(featuredEvent.date)}</p>
-                <p className="flex items-center gap-2"><Clock size={18} aria-hidden />{featuredEvent.time}</p>
-                <p className="flex items-center gap-2"><MapPin size={18} aria-hidden />{featuredEvent.location}</p>
+                {!isUnconfirmed(featuredEvent.time) ? <p className="flex items-center gap-2"><Clock size={18} aria-hidden />{formatEventTime(featuredEvent.time)}</p> : null}
+                {!isUnconfirmed(featuredEvent.location) ? <p className="flex items-center gap-2"><MapPin size={18} aria-hidden />{featuredEvent.location}</p> : null}
+                {eventDetailsConfirmation(featuredEvent) ? (
+                  <p className="flex items-center gap-2">
+                    {isUnconfirmed(featuredEvent.time) ? <Clock size={18} aria-hidden /> : <MapPin size={18} aria-hidden />}
+                    {eventDetailsConfirmation(featuredEvent)}
+                  </p>
+                ) : null}
               </div>
               {featuredEvent.description ? <p className="mb-5 text-amber-100">{featuredEvent.description}</p> : null}
-              <button
-                type="button"
-                onClick={() => { setRegistrationEvent(registrationEvent?.id === featuredEvent.id ? null : featuredEvent); setRegistrationMessage(null); }}
-                className="rounded-lg bg-white px-5 py-2.5 font-medium text-orange-700 hover:bg-orange-50"
-              >
-                {registrationEvent?.id === featuredEvent.id ? "Close registration" : "Register"}
-              </button>
-              {registrationEvent?.id === featuredEvent.id ? (
+              {!isUnconfirmed(featuredEvent.time) && !isAllDayEvent(featuredEvent) && !isUnconfirmed(featuredEvent.location) ? (
+                <button
+                  type="button"
+                  onClick={() => { setRegistrationEvent(registrationEvent?.id === featuredEvent.id ? null : featuredEvent); setRegistrationMessage(null); }}
+                  className="rounded-lg bg-white px-5 py-2.5 font-medium text-orange-700 hover:bg-orange-50"
+                >
+                  {registrationEvent?.id === featuredEvent.id ? "Close registration" : "Register"}
+                </button>
+              ) : null}
+              {registrationEvent?.id === featuredEvent.id && !isAllDayEvent(featuredEvent) ? (
                 <form onSubmit={registerForEvent} className="mt-5 grid gap-3 rounded-lg bg-white/10 p-4 md:grid-cols-3">
                   <label className="text-sm"><span className="mb-1 block text-amber-100">Name</span><input name="name" required maxLength={200} className="w-full rounded-md border-0 px-3 py-2 text-slate-900" /></label>
                   <label className="text-sm"><span className="mb-1 block text-amber-100">Email</span><input name="email" type="email" required maxLength={320} className="w-full rounded-md border-0 px-3 py-2 text-slate-900" /></label>
@@ -181,12 +246,27 @@ export default function Events() {
       <section className="bg-orange-50 py-12 md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
-            <p className="mb-2 text-sm font-medium uppercase tracking-wide text-orange-700">Church calendar</p>
+            <p className="eyebrow mb-2">What&apos;s on</p>
             <h2 className="text-3xl font-semibold text-slate-900">Events calendar</h2>
-            <p className="mt-2 text-slate-600">Events published by the parish office appear here automatically.</p>
+            <p className="mt-2 text-slate-600">See what&apos;s coming up at the parish.</p>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="mb-4 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm min-[700px]:hidden">
+            {upcomingMobileEvents.map(({ event }) => (
+              <article key={event.id} className="px-4 py-4">
+                <h3 className="font-semibold text-slate-900">{event.title}</h3>
+                <p className="mt-1 text-sm text-slate-700">
+                  {formatEventDate(event.date)}{event.time ? ` · ${formatEventTime(event.time)}` : ""}
+                </p>
+                {event.location ? <p className="mt-1 text-sm text-slate-600">{event.location}</p> : null}
+              </article>
+            ))}
+            {!loading && !loadError && upcomingMobileEvents.length === 0 ? (
+              <p className="px-4 py-5 text-sm text-slate-600">There are no upcoming events yet.</p>
+            ) : null}
+          </div>
+
+          <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm min-[700px]:block">
             <div className="flex items-center justify-between border-b border-slate-200 px-3 py-3 sm:px-5">
               <button type="button" onClick={() => changeMonth(-1)} aria-label="Previous month" className="rounded-md p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600">
                 <ChevronLeft className="size-5" aria-hidden />
@@ -221,9 +301,9 @@ export default function Events() {
                         <button
                           type="button"
                           onClick={() => setSelectedDate(date)}
-                          aria-label={new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(date)}
+                          aria-label={formatEventDate(eventDateKey(date))}
                           aria-pressed={isSelected}
-                          className={`mb-1 flex size-7 items-center justify-center rounded-full text-xs ${isToday ? "bg-orange-600 font-bold text-white" : isCurrentMonth ? "text-slate-800 hover:bg-slate-100" : "text-slate-400 hover:bg-slate-100"}`}
+                          className={`mb-1 flex size-7 items-center justify-center rounded-full text-xs ${isToday ? "bg-orange-700 font-bold text-white" : isCurrentMonth ? "text-slate-800 hover:bg-slate-100" : "text-slate-400 hover:bg-slate-100"}`}
                         >
                           {date.getDate()}
                         </button>
@@ -233,10 +313,10 @@ export default function Events() {
                               key={event.id}
                               type="button"
                               onClick={() => setSelectedDate(date)}
-                              title={`${event.title}${event.time ? ` · ${event.time}` : ""}`}
-                              className={`block w-full truncate rounded-sm px-1.5 py-1 text-left text-[11px] leading-tight text-white hover:brightness-110 ${categoryColor(event.category)}`}
+                              title={`${event.title}${event.time ? ` · ${formatEventTime(event.time)}` : ""}`}
+                              className={`block w-full truncate rounded-sm px-1 py-1 text-left text-[10px] leading-tight hover:brightness-110 ${isWeeklyWorshipEvent(event) ? "bg-orange-100 text-orange-900" : `${categoryColor()} text-white`} ${isCurrentMonth ? "" : "opacity-50"}`}
                             >
-                              {event.title}
+                              {calendarEventLabel(event)}
                             </button>
                           ))}
                           {dayEvents.length > 3 ? <p className="px-1 text-[11px] font-medium text-slate-600">+{dayEvents.length - 3} more</p> : null}
@@ -250,20 +330,27 @@ export default function Events() {
 
             <div className="border-t border-slate-200 bg-white p-4 sm:p-6">
               <h3 className="mb-4 text-lg font-semibold text-slate-900">
-                {new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(selectedDate)}
+                {formatEventDateWithWeekday(eventDateKey(selectedDate))}
               </h3>
               {loading ? <p className="text-sm text-slate-600">Loading events...</p> : null}
               {!loading && !loadError && selectedEvents.length === 0 ? <p className="text-sm text-slate-600">No events scheduled for this day.</p> : null}
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3">
                 {selectedEvents.map((event) => (
                   <article key={event.id} className="rounded-lg border border-slate-200 p-4">
+                    {event.imageUrl ? <img src={event.imageUrl} alt="" className="mb-4 max-h-48 w-full rounded-md object-cover" loading="lazy" /> : null}
                     <div className="flex items-start gap-3">
-                      <span className={`mt-1.5 size-3 shrink-0 rounded-sm ${categoryColor(event.category)}`} aria-hidden />
+                      <span className={`mt-1.5 size-3 shrink-0 rounded-sm ${isWeeklyWorshipEvent(event) ? "bg-orange-200" : categoryColor()}`} aria-hidden />
                       <div className="min-w-0">
                         <h4 className="font-semibold text-slate-900">{event.title}</h4>
                         {event.category ? <p className="mt-1 text-xs font-medium text-orange-700">{event.category}</p> : null}
-                        <p className="mt-2 flex items-center gap-2 text-sm text-slate-600"><Clock className="size-4 shrink-0" aria-hidden />{event.time}</p>
-                        <p className="mt-1 flex items-center gap-2 text-sm text-slate-600"><MapPin className="size-4 shrink-0" aria-hidden />{event.location}</p>
+                        {!isUnconfirmed(event.time) ? <p className="mt-2 flex items-center gap-2 text-sm text-slate-600"><Clock className="size-4 shrink-0" aria-hidden />{formatEventTime(event.time)}</p> : null}
+                        {!isUnconfirmed(event.location) ? <p className="mt-1 flex items-center gap-2 text-sm text-slate-600"><MapPin className="size-4 shrink-0" aria-hidden />{event.location}</p> : null}
+                        {eventDetailsConfirmation(event) ? (
+                          <p className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+                            {isUnconfirmed(event.time) ? <Clock className="size-4 shrink-0" aria-hidden /> : <MapPin className="size-4 shrink-0" aria-hidden />}
+                            {eventDetailsConfirmation(event)}
+                          </p>
+                        ) : null}
                         {event.description ? <p className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{event.description}</p> : null}
                       </div>
                     </div>
@@ -283,23 +370,21 @@ export default function Events() {
         </div>
       </section>
 
-      <section className="bg-orange-50 py-12 text-center md:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-orange-100 text-orange-700">
-            <CalendarDays className="size-8" aria-hidden />
-          </div>
+      <section className="bg-white pb-0 pt-8 text-center md:pt-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="eyebrow mb-2">Updates</p>
           <h2 className="mb-4 text-3xl font-semibold text-slate-900">Stay connected</h2>
-          <p className="mx-auto mb-7 max-w-2xl text-lg text-slate-700">Subscribe to parish events and receive updates in your calendar app.</p>
+          <p className="mx-auto mb-4 max-w-2xl text-lg text-slate-700">Subscribe to parish events and receive updates in your calendar app.</p>
           <a
             href={apiUrl("/api/public/events.ics")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-8 py-3 font-medium text-white shadow-sm transition-colors hover:bg-orange-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-orange-700 px-8 py-3 font-medium text-white shadow-sm transition-colors hover:bg-orange-800"
           >
             <CalendarPlus className="size-5" aria-hidden />
             Subscribe to Calendar
           </a>
-          <p className="mt-3 text-sm text-slate-500">Add the parish calendar to Google Calendar, Apple Calendar, or Outlook.</p>
+          <p className="mt-2 text-sm text-slate-500">Add the parish calendar to Google Calendar, Apple Calendar, or Outlook.</p>
         </div>
       </section>
     </div>

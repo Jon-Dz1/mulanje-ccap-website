@@ -84,7 +84,7 @@ export default function EventAlertButton() {
         ? `${unreadCount} new ${unreadCount === 1 ? "event" : "events"}. View upcoming events`
         : `View ${upcomingEvents.length} upcoming ${upcomingEvents.length === 1 ? "event" : "events"}`}
       title={unreadCount > 0 ? "New events — view calendar" : "View upcoming events"}
-      className={`fixed bottom-5 right-4 z-40 flex size-12 items-center justify-center rounded-full border text-white shadow-lg transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-7 sm:right-7 ${
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 flex size-12 items-center justify-center rounded-full border text-white shadow-lg transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:right-[max(1.25rem,env(safe-area-inset-right))] ${
         unreadCount > 0
           ? "border-amber-300 bg-amber-400 text-orange-950 shadow-amber-950/25 hover:bg-amber-300 focus-visible:outline-amber-500"
           : "border-orange-300/70 bg-orange-700 shadow-orange-950/25 hover:bg-orange-800 focus-visible:outline-orange-700"

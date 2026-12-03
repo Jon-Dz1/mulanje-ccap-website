@@ -8,6 +8,7 @@ type PageHeaderProps = {
   /** Extra content above the title (e.g. back link) */
   eyebrow?: ReactNode;
   className?: string;
+  overlayClassName?: string;
 };
 
 export default function PageHeader({
@@ -16,6 +17,7 @@ export default function PageHeader({
   imageUrl,
   eyebrow,
   className,
+  overlayClassName,
 }: PageHeaderProps) {
   return (
     <section
@@ -24,14 +26,21 @@ export default function PageHeader({
         className,
       )}
     >
+      {imageUrl ? (
+        <div
+          className="absolute inset-0 bg-cover bg-center scale-105"
+          style={{ backgroundImage: `url(${imageUrl})` }}
+          role="img"
+          aria-hidden
+        />
+      ) : null}
       <div
-        className="absolute inset-0 bg-cover bg-center scale-105"
-        style={{ backgroundImage: `url(${imageUrl})` }}
-        role="img"
-        aria-hidden
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/78 to-amber-950/60"
+        className={cn(
+          "absolute inset-0",
+          overlayClassName || (imageUrl
+            ? "bg-gradient-to-r from-slate-950/90 via-slate-900/78 to-amber-950/60"
+            : "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800"),
+        )}
         aria-hidden
       />
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">

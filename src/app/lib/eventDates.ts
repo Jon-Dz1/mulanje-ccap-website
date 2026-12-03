@@ -31,6 +31,25 @@ export function eventDateKey(date: Date): string {
 export function formatEventDate(value: string): string {
   const date = parseEventDate(value);
   return date
-    ? new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date)
+    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(date)
     : value;
+}
+
+export function formatEventDateWithWeekday(value: string): string {
+  const date = parseEventDate(value);
+  return date
+    ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "short", year: "numeric" }).format(date)
+    : value;
+}
+
+export function formatEventTime(value: string): string {
+  const range = value.trim().match(/^(\d{1,2}:\d{2})\s*(AM|PM)\s*-\s*(\d{1,2}:\d{2})\s*(AM|PM)$/i);
+  if (!range) return value;
+
+  const [, startTime, startPeriod, endTime, endPeriod] = range;
+  const start = startPeriod.toLocaleUpperCase();
+  const end = endPeriod.toLocaleUpperCase();
+  return start === end
+    ? `${startTime}–${endTime} ${end}`
+    : `${startTime} ${start}–${endTime} ${end}`;
 }

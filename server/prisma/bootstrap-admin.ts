@@ -1,15 +1,21 @@
 import { PrismaClient } from "../generated/prisma-v3";
 import { hashPassword } from "../lib/password";
+import { z } from "zod";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = process.env.BOOTSTRAP_ADMIN_EMAIL?.trim();
+  const email = process.env.BOOTSTRAP_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.BOOTSTRAP_ADMIN_PASSWORD;
   const displayName = process.env.BOOTSTRAP_ADMIN_NAME?.trim() ?? "";
 
-  if (!email || !password || password.length < 12) {
-    throw new Error("Set BOOTSTRAP_ADMIN_EMAIL and a BOOTSTRAP_ADMIN_PASSWORD of at least 12 characters.");
+  if (!email || !z.string().email().safeParse(email).success || email.endsWith("@localhost") || !password || password.length < 12) {
+    throw new Error("Set BOOTSTRAP_ADMIN_EMAIL to a real email address and BOOTSTRAP_ADMIN_PASSWORD to at least 12 characters.");
+  }
+
+  const removedDefaults = await prisma.admin.deleteMany({ where: { email: "admin@localhost" } });
+  if (removedDefaults.count > 0) {
+    console.log("Removed the default localhost administrator account.");
   }
 
   const existing = await prisma.admin.findUnique({ where: { email } });
