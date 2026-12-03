@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Accessibility, ArrowRight, BookOpen, Building, Calendar, Clock3, Mail, Phone, Users, Images, MapPin, Hospital, GraduationCap } from "lucide-react";
 import { SITE, useSiteSettings } from "../site";
-import { formatLeaderName, isModeratorRole, LEADERSHIP_ROLES } from "../data/leadership";
+import { formatLeaderName, isModeratorRole, type LeadershipRole } from "../data/leadership";
 import { getDailyVerse } from "../data/dailyVerses";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import ProgrammeSpotlights from "../components/ProgrammeSpotlights";
@@ -54,6 +54,7 @@ const SECTION_EYEBROW_CLASS = "eyebrow";
 
 type InlineNewsMedia = { url: string; mediaType: "image" | "video"; caption: string };
 type NewsItem = { id: string; title: string; slug: string; authorName: string; excerpt: string; content: string; imageUrl: string; imageAlt: string; mediaType: "" | "image" | "video"; mediaUrl: string; inlineMedia: string; publishedAt: string };
+type FeaturedLeader = LeadershipRole & { name: string };
 function parseInlineNewsMedia(value: string): InlineNewsMedia[] {
   try { const parsed = JSON.parse(value) as unknown; return Array.isArray(parsed) ? parsed as InlineNewsMedia[] : []; } catch { return []; }
 }
@@ -63,7 +64,9 @@ export default function Home() {
   const [api, setApi] = useState<CarouselApi>();
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   const [news, setNews] = useState<NewsItem[]>([]);
-  const [featuredLeader, setFeaturedLeader] = useState(LEADERSHIP_ROLES[0]);
+  const [newsStatus, setNewsStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [featuredLeader, setFeaturedLeader] = useState<FeaturedLeader | null>(null);
+  const [leadershipUnavailable, setLeadershipUnavailable] = useState(false);
   const [pageCopy, setPageCopy] = useState<{ title: string; content: string } | null>(null);
   const [today, setToday] = useState(() => new Date());
 
@@ -103,8 +106,11 @@ export default function Home() {
   useEffect(() => {
     fetch(apiUrl("/api/public/news"))
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("news")))
-      .then((data: { items: NewsItem[] }) => setNews(data.items))
-      .catch(() => undefined);
+      .then((data: { items: NewsItem[] }) => {
+        setNews(data.items);
+        setNewsStatus("ready");
+      })
+      .catch(() => setNewsStatus("unavailable"));
   }, []);
 
   useEffect(() => {
@@ -117,11 +123,13 @@ export default function Home() {
   useEffect(() => {
     fetch(apiUrl("/api/public/leadership"))
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("leadership")))
-      .then((data: { items: typeof LEADERSHIP_ROLES }) => {
-        const moderator = data.items.find(isModeratorRole);
-        if (moderator) setFeaturedLeader(moderator);
+      .then((data: { items: FeaturedLeader[] }) => {
+        if (!Array.isArray(data.items)) throw new Error("Invalid leadership response");
+        const moderator = data.items.find((person) => isModeratorRole(person) && Boolean(person.imageUrl))
+          ?? data.items.find(isModeratorRole);
+        setFeaturedLeader(moderator ?? null);
       })
-      .catch(() => undefined);
+      .catch(() => setLeadershipUnavailable(true));
   }, []);
 
   return (
@@ -232,13 +240,15 @@ export default function Home() {
           <p className={`${SECTION_EYEBROW_CLASS} mb-3 text-center`}>A word of welcome</p>
           <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1.4fr] gap-10 items-center">
             <div className="home-image-frame relative h-[280px] w-full overflow-hidden rounded-2xl shadow-lg shadow-orange-900/10 border border-orange-100 bg-slate-100 order-2 md:order-1 sm:h-[320px] lg:h-[360px]">
-              {featuredLeader.imageUrl
+              {featuredLeader?.imageUrl
                 ? <MediaImage src={featuredLeader.imageUrl} alt={featuredLeader.name || featuredLeader.title} sizes="(max-width: 768px) 100vw, 45vw" className="home-image-zoom absolute inset-0 h-full w-full object-cover object-center" />
                 : <div className="absolute inset-0 flex items-center justify-center bg-orange-100 text-orange-800"><Users className="size-20" aria-hidden /></div>}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-4 text-white">
                 <div className="rounded-lg bg-black/25 px-3 py-2 backdrop-blur-[1px]">
-                  <p className="text-2xl font-bold leading-tight tracking-tight">{featuredLeader.name ? formatLeaderName(featuredLeader.name, featuredLeader.title, featuredLeader.position) : featuredLeader.title}</p>
-                  <p className="mt-1 text-base font-medium text-orange-100">{featuredLeader.title}</p>
+                  {featuredLeader ? <>
+                    <p className="text-2xl font-bold leading-tight tracking-tight">{featuredLeader.name ? formatLeaderName(featuredLeader.name, featuredLeader.title, featuredLeader.position) : featuredLeader.title}</p>
+                    <p className="mt-1 text-base font-medium text-orange-100">{featuredLeader.title}</p>
+                  </> : <p role={leadershipUnavailable ? "alert" : "status"} className="text-sm">{leadershipUnavailable ? "Leadership information is temporarily unavailable." : "No moderator profile is available."}</p>}
                 </div>
               </div>
             </div>
@@ -358,7 +368,7 @@ export default function Home() {
                   );
                 })}
               </div>
-            ) : <p className="text-center text-[#4b5563]">Church news will appear here.</p>}
+            ) : <p role={newsStatus === "unavailable" ? "alert" : "status"} className="text-center text-[#4b5563]">{newsStatus === "loading" ? "Loading news..." : newsStatus === "unavailable" ? "News is temporarily unavailable." : "There are no news records to display."}</p>}
           </div>
         </div>
       </section>

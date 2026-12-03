@@ -5,10 +5,15 @@ import PageHeader from "../components/PageHeader";
 import MediaImage from "../components/MediaImage";
 import { Button } from "../components/ui/button";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
-import { formatLeaderName, getLeadershipPagePeople, getLeadershipDisplayTitle, getLeaderPhotoPositionClass, LEADERSHIP_ROLES } from "../data/leadership";
+import { formatLeaderName, getLeadershipDisplayTitle, getLeaderPhotoPositionClass } from "../data/leadership";
 import { apiUrl } from "@/lib/apiBase";
 
-type PublicLeader = typeof LEADERSHIP_ROLES[number] & {
+type PublicLeader = {
+  id: string;
+  name: string;
+  title: string;
+  position: string;
+  imageUrl: string;
   category?: string;
   contactEmail?: string;
   contactPhone?: string;
@@ -25,15 +30,21 @@ function getCategoryHeading(category: string): string {
 }
 
 export default function Leadership() {
-  const [people, setPeople] = useState<PublicLeader[]>(getLeadershipPagePeople(LEADERSHIP_ROLES));
+  const [people, setPeople] = useState<PublicLeader[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
 
   useEffect(() => {
-    fetch(apiUrl("/api/public/leadership"))
+    const controller = new AbortController();
+    fetch(apiUrl("/api/public/leadership"), { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("leadership"))))
       .then((data: { items: PublicLeader[] }) => {
-        if (data.items.length > 0) setPeople(getLeadershipPagePeople(data.items));
+        if (controller.signal.aborted) return;
+        if (!Array.isArray(data.items)) throw new Error("Invalid leadership response");
+        setPeople(data.items);
+        setStatus("ready");
       })
-      .catch(() => undefined);
+      .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
+    return () => controller.abort();
   }, []);
 
   const groups = Object.entries(people.reduce<Record<string, typeof people>>((grouped, person) => {
@@ -58,13 +69,16 @@ export default function Leadership() {
         }
       />
 
-      {groups.length === 0 ? (
+      {status === "loading" ? <p role="status" className="bg-white py-12 text-center text-slate-600">Loading leadership...</p> : null}
+      {status === "unavailable" ? <p role="alert" className="bg-white py-12 text-center text-slate-600">Leadership information is temporarily unavailable.</p> : null}
+      {status === "ready" && groups.length === 0 ? (
         <section className="bg-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-center text-slate-600">There are no additional leadership roles to display at this time.</p>
+            <p className="text-center text-slate-600">There are no leadership records to display.</p>
           </div>
         </section>
-      ) : groups.map(([category, group], index) => {
+      ) : null}
+      {status === "ready" ? groups.map(([category, group], index) => {
         const isLastGroup = index === groups.length - 1;
         return (
           <section key={category} className={`${index % 2 === 0 ? "bg-white" : "bg-[#FFF7ED]"} py-16`}>
@@ -104,7 +118,7 @@ export default function Leadership() {
             </div>
           </section>
         );
-      })}
+      }) : null}
     </div>
   );
 }

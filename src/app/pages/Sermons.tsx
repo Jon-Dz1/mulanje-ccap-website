@@ -242,7 +242,7 @@ export default function Sermons() {
             })}
           </div>
 
-          {useApi && archive.totalItems === 0 ? <p className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">No sermons have been published yet.</p> : null}
+          {useApi && archive.totalItems === 0 ? <p className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">There are no sermons to display yet.</p> : null}
           {archive.totalPages > 1 ? (
             <div className="mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-8 border-t border-slate-200">
               <p className="text-sm text-slate-600">

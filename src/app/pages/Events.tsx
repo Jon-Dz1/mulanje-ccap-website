@@ -58,42 +58,6 @@ function calendarGridStart(month: Date) {
   return gridStart;
 }
 
-function weeklyWorshipEvents(startDate: Date, dayCount: number): ChurchEvent[] {
-  const firstSunday = new Date(startDate);
-  firstSunday.setDate(firstSunday.getDate() + ((7 - firstSunday.getDay()) % 7));
-  const services: ChurchEvent[] = [];
-
-  for (let dayOffset = 0; dayOffset < dayCount; dayOffset += 7) {
-    const date = new Date(firstSunday);
-    date.setDate(firstSunday.getDate() + dayOffset);
-    const dateKey = eventDateKey(date);
-    services.push(
-      {
-        id: `weekly-worship-english-${dateKey}`,
-        title: "Sunday Worship Service (English)",
-        date: dateKey,
-        time: "6:00–8:00 AM",
-        location: "Mulanje Mission CCAP",
-        description: "Weekly English-language worship service.",
-        category: "Worship",
-        imageUrl: "",
-      },
-      {
-        id: `weekly-worship-chichewa-${dateKey}`,
-        title: "Sunday Worship Service (Chichewa)",
-        date: dateKey,
-        time: "8:00–10:00 AM",
-        location: "Mulanje Mission CCAP",
-        description: "Weekly Chichewa-language worship service.",
-        category: "Worship",
-        imageUrl: "",
-      },
-    );
-  }
-
-  return services;
-}
-
 export default function Events() {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -134,7 +98,7 @@ export default function Events() {
 
   const eventsByDate = useMemo(() => {
     const grouped = new Map<string, ChurchEvent[]>();
-    for (const event of [...events, ...weeklyWorshipEvents(calendarGridStart(month), 42)]) {
+    for (const event of events) {
       const date = parseEventDate(event.date);
       if (!date) continue;
       const key = eventDateKey(date);
@@ -153,7 +117,7 @@ export default function Events() {
     });
   }, [month]);
   const selectedEvents = eventsByDate.get(eventDateKey(selectedDate)) ?? [];
-  const upcomingMobileEvents = [...events, ...weeklyWorshipEvents(today, 42)]
+  const upcomingMobileEvents = events
     .map((event) => ({ event, date: parseEventDate(event.date) }))
     .filter((entry): entry is { event: ChurchEvent; date: Date } => entry.date !== null && entry.date >= today)
     .sort((left, right) => left.date.getTime() - right.date.getTime());
@@ -366,8 +330,8 @@ export default function Events() {
               {unplacedEvents.length} event(s) do not have a specific date and cannot be placed on the month grid: {unplacedEvents.map((event) => event.title).join(", ")}.
             </p>
           ) : null}
-          {loading ? <p className="mt-5 text-center text-sm text-slate-600">Loading published events...</p> : null}
-          {!loading && !loadError && events.length === 0 ? <p className="mt-5 text-center text-sm text-slate-600">There are no published events yet. Please check back soon.</p> : null}
+          {loading ? <p className="mt-5 text-center text-sm text-slate-600">Loading events...</p> : null}
+          {!loading && !loadError && events.length === 0 ? <p className="mt-5 text-center text-sm text-slate-600">There are no events to display yet.</p> : null}
         </div>
       </section>
 
