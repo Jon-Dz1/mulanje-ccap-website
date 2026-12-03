@@ -4,7 +4,7 @@ import { Link, Navigate } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
 import PageHeader from "../components/PageHeader";
 import ProgrammeTeam from "../components/ProgrammeTeam";
-import { DEFAULT_PROGRAMME_PAGES, type ProgrammePageContent } from "../data/programmeDefaults";
+import type { ProgrammePageContent } from "../data/programmeDefaults";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { safeArticleHtml } from "../lib/safeArticleHtml";
 
@@ -21,21 +21,22 @@ const IMPACT_ITEMS = [
 const STEP_TITLES = ["Learn", "Build", "Grow"];
 
 export default function DisabilityEmpowerment() {
-  const [programme, setProgramme] = useState<ProgrammePageContent | null>(DEFAULT_PROGRAMME_PAGES[0]);
-  const [programmeLeaders, setProgrammeLeaders] = useState(DEFAULT_PROGRAMME_PAGES[0].team);
+  const [programme, setProgramme] = useState<ProgrammePageContent | null>(null);
+  const [programmeLeaders, setProgrammeLeaders] = useState<ProgrammePageContent["team"]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable" | "not-found">("loading");
 
   useEffect(() => {
     const controller = new AbortController();
     fetch(apiUrl("/api/public/programmes/disability-inclusive-livelihoods"), { signal: controller.signal })
       .then((response) => {
         if (response.status === 404) {
-          setProgramme(null);
+          if (!controller.signal.aborted) setStatus("not-found");
           return null;
         }
         return response.ok ? response.json() : Promise.reject(new Error("programme"));
       })
       .then((data: ProgrammePageContent | null) => {
-        if (!data) return;
+        if (!data || controller.signal.aborted) return;
         setProgramme(data);
         setProgrammeLeaders(data.team
           .filter((person) => person.name.trim() && !/^name to be confirmed$/i.test(person.name.trim()))
@@ -52,17 +53,28 @@ export default function DisabilityEmpowerment() {
             };
             return person;
           }));
+        setStatus("ready");
       })
-      .catch(() => undefined);
+      .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
     return () => controller.abort();
   }, []);
 
-  if (!programme) return <Navigate to="/programmes" replace />;
+  if (status === "loading") return <p role="status" className="px-4 py-16 text-center text-slate-700">Loading live project content…</p>;
+  if (status === "unavailable") {
+    return (
+      <main role="alert" className="mx-auto max-w-2xl px-6 py-20 text-center text-slate-900">
+        <h1 className="text-2xl font-semibold">Project temporarily unavailable</h1>
+        <p className="mt-3 text-slate-700">The live project content could not be loaded. Please try again later.</p>
+        <Link to="/programmes" className="mt-5 inline-flex text-orange-800 underline underline-offset-4">Back to programmes</Link>
+      </main>
+    );
+  }
+  if (status === "not-found" || !programme) return <Navigate to="/programmes" replace />;
 
   return (
     <div>
       <PageHeader
-        title="Disability-inclusive livelihoods"
+        title={programme.title}
         subtitle={programme.subtitle}
         imageUrl={programme.image ? programmeMediaUrl(programme.image) : PAGE_HEADER_IMAGES.ministries}
         eyebrow={<Link to="/programmes" className="inline-flex items-center gap-2 text-sm text-amber-100 transition-colors hover:text-white"><ArrowLeft className="size-4" aria-hidden />Back to Programmes</Link>}

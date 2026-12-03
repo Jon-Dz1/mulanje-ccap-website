@@ -2,21 +2,28 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Megaphone } from "lucide-react";
 import { Link } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
-import { DEFAULT_PROGRAMME_PAGES, type ProgrammePageContent } from "../data/programmeDefaults";
+import type { ProgrammePageContent } from "../data/programmeDefaults";
 
 export default function ProgrammeSpotlights() {
-  const [programmes, setProgrammes] = useState(DEFAULT_PROGRAMME_PAGES.filter((programme) => programme.showOnHome));
+  const [programmes, setProgrammes] = useState<ProgrammePageContent[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
 
   useEffect(() => {
     const controller = new AbortController();
     fetch(apiUrl("/api/public/programmes"), { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("programmes")))
       .then((data: { items: ProgrammePageContent[] }) => {
-        if (!controller.signal.aborted) setProgrammes(data.items.filter((programme) => programme.showOnHome));
+        if (controller.signal.aborted) return;
+        setProgrammes(data.items.filter((programme) => programme.showOnHome));
+        setStatus("ready");
       })
-      .catch(() => undefined);
+      .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
     return () => controller.abort();
   }, []);
+
+  if (status === "loading") return <p role="status" className="self-center text-sm text-slate-600">Loading live projects…</p>;
+  if (status === "unavailable") return <p role="alert" className="self-center text-sm text-slate-700">Live projects are temporarily unavailable.</p>;
+  if (programmes.length === 0) return <p role="status" className="self-center text-sm text-slate-600">No published projects are available right now.</p>;
 
   return (
     <div className="grid h-full grid-cols-1">

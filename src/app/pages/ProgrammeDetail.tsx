@@ -4,7 +4,7 @@ import { Link, Navigate, useParams } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
 import PageHeader from "../components/PageHeader";
 import ProgrammeTeam from "../components/ProgrammeTeam";
-import { DEFAULT_PROGRAMME_PAGES, type ProgrammePageContent } from "../data/programmeDefaults";
+import type { ProgrammePageContent } from "../data/programmeDefaults";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { safeArticleHtml } from "../lib/safeArticleHtml";
 
@@ -26,31 +26,51 @@ const IMPACT_ITEMS: Record<string, Array<{ icon: typeof Sprout; title: string; d
 
 export default function ProgrammeDetail() {
   const { programmeSlug } = useParams();
-  const fallback = DEFAULT_PROGRAMME_PAGES.find((item) => item.slug === programmeSlug);
-  const [programme, setProgramme] = useState<ProgrammePageContent | null>(fallback ?? null);
-  const [error, setError] = useState(false);
+  const [page, setPage] = useState<{
+    slug: string;
+    status: "loading" | "ready" | "unavailable" | "not-found";
+    programme: ProgrammePageContent | null;
+  }>({ slug: "", status: "loading", programme: null });
 
   useEffect(() => {
-    if (!programmeSlug) return;
+    const slug = programmeSlug ?? "";
+    if (!slug) {
+      setPage({ slug, status: "not-found", programme: null });
+      return;
+    }
     const controller = new AbortController();
-    setProgramme(DEFAULT_PROGRAMME_PAGES.find((item) => item.slug === programmeSlug) ?? null);
-    setError(false);
-    fetch(apiUrl(`/api/public/programmes/${programmeSlug}`), { signal: controller.signal })
+    setPage({ slug, status: "loading", programme: null });
+    fetch(apiUrl(`/api/public/programmes/${slug}`), { signal: controller.signal })
       .then((response) => {
         if (response.status === 404) {
-          setProgramme(null);
-          return null;
+          setPage({ slug, status: "not-found", programme: null });
+          return;
         }
         return response.ok ? response.json() : Promise.reject(new Error("programme"));
       })
-      .then((data: ProgrammePageContent | null) => { if (data) setProgramme(data); })
+      .then((data: ProgrammePageContent | undefined) => {
+        if (data && !controller.signal.aborted) setPage({ slug, status: "ready", programme: data });
+      })
       .catch(() => {
-        if (!controller.signal.aborted) setError(true);
+        if (!controller.signal.aborted) setPage({ slug, status: "unavailable", programme: null });
       });
     return () => controller.abort();
   }, [programmeSlug]);
 
-  if (!programme || programme.status === "Coming Soon") return <Navigate to="/programmes" replace />;
+  if (page.slug !== (programmeSlug ?? "") || page.status === "loading") {
+    return <p role="status" className="px-4 py-16 text-center text-slate-700">Loading live project content…</p>;
+  }
+  if (page.status === "unavailable") {
+    return (
+      <main role="alert" className="mx-auto max-w-2xl px-6 py-20 text-center text-slate-900">
+        <h1 className="text-2xl font-semibold">Project temporarily unavailable</h1>
+        <p className="mt-3 text-slate-700">The live project content could not be loaded. Please try again later.</p>
+        <Link to="/programmes" className="mt-5 inline-flex text-orange-800 underline underline-offset-4">Back to programmes</Link>
+      </main>
+    );
+  }
+  const programme = page.programme;
+  if (page.status === "not-found" || !programme || programme.status === "Coming Soon") return <Navigate to="/programmes" replace />;
 
   const people = programme.team
     .filter((person) => !/^name to be confirmed|^to be announced$/i.test(person.name.trim()))
@@ -75,7 +95,6 @@ export default function ProgrammeDetail() {
       }
       return { ...person };
     });
-  const visiblePeople = people.length > 0 ? people : DEFAULT_PROGRAMME_PAGES.find((item) => item.slug === programmeSlug)?.team ?? [];
   const displayTitle = ({
     "widows-enterprise-groups": "Widows’ enterprise groups",
     "beekeeping-training": "Beekeeping training",
@@ -93,8 +112,6 @@ export default function ProgrammeDetail() {
         eyebrow={<Link to="/programmes" className="inline-flex items-center gap-2 text-sm text-amber-100 transition-colors hover:text-white"><ArrowLeft className="size-4" aria-hidden />Back to Programmes</Link>}
         className="text-center [&_h1]:mx-auto [&_p]:mx-auto"
       />
-      {error ? <p role="status" className="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Project content could not be refreshed. Showing the saved site copy for now.</p> : null}
-
       <section className="bg-white py-16" aria-labelledby="programme-story-heading">
         <div className="mx-auto max-w-[750px] px-4 text-center sm:px-6 lg:px-8">
           <p className="mb-2 text-base font-semibold uppercase tracking-[0.14em] text-orange-800">
@@ -176,7 +193,7 @@ export default function ProgrammeDetail() {
         </div>
       </section>
 
-      <ProgrammeTeam people={visiblePeople} />
+      <ProgrammeTeam people={people} />
 
       <section className="bg-white py-16 text-slate-900" aria-labelledby="programme-support-heading">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
