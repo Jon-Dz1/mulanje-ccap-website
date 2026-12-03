@@ -232,12 +232,9 @@ export default function Home() {
           <p className={`${SECTION_EYEBROW_CLASS} mb-3 text-center`}>A word of welcome</p>
           <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1.4fr] gap-10 items-center">
             <div className="home-image-frame relative h-[280px] w-full overflow-hidden rounded-2xl shadow-lg shadow-orange-900/10 border border-orange-100 bg-slate-100 order-2 md:order-1 sm:h-[320px] lg:h-[360px]">
-              <img
-                src={featuredLeader.imageUrl}
-                alt={featuredLeader.name || featuredLeader.title}
-                className="home-image-zoom absolute inset-0 h-full w-full object-cover object-center"
-                loading="lazy"
-              />
+              {featuredLeader.imageUrl
+                ? <MediaImage src={featuredLeader.imageUrl} alt={featuredLeader.name || featuredLeader.title} sizes="(max-width: 768px) 100vw, 45vw" className="home-image-zoom absolute inset-0 h-full w-full object-cover object-center" />
+                : <div className="absolute inset-0 flex items-center justify-center bg-orange-100 text-orange-800"><Users className="size-20" aria-hidden /></div>}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-4 text-white">
                 <div className="rounded-lg bg-black/25 px-3 py-2 backdrop-blur-[1px]">
                   <p className="text-2xl font-bold leading-tight tracking-tight">{featuredLeader.name ? formatLeaderName(featuredLeader.name, featuredLeader.title, featuredLeader.position) : featuredLeader.title}</p>

@@ -23,7 +23,6 @@ export default function Programmes() {
       .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
     return () => controller.abort();
   }, []);
-  const visibleProgrammes = programmes.filter((programme) => programme.status !== "Coming Soon");
 
   return (
     <div>
@@ -42,7 +41,7 @@ export default function Programmes() {
             <h2 className="text-3xl font-semibold text-slate-900">Programmes that change lives</h2>
           </div>
           <div>
-            {status === "ready" ? visibleProgrammes.map((programme, index) => (
+            {status === "ready" ? programmes.map((programme, index) => (
               <article key={programme.slug} className={`relative left-1/2 w-screen -translate-x-1/2 py-12 ${index % 2 === 1 ? "bg-[#FFF7ED]" : "bg-white"}`}>
                 <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
                   {programme.image ? (
@@ -55,12 +54,12 @@ export default function Programmes() {
                     <div className="mt-4 max-w-xl space-y-3 leading-relaxed text-slate-700">
                       <p>{programme.summary || programme.description[0] || programme.subtitle}</p>
                     </div>
-                    {programme.status !== "Coming Soon" ? <Link to={`/programmes/${programme.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-900">View programme <ArrowRight className="size-4" aria-hidden /></Link> : null}
+                    <Link to={`/programmes/${programme.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-900">{programme.status === "Coming Soon" ? "Learn more" : "View programme"} <ArrowRight className="size-4" aria-hidden /></Link>
                   </div>
                 </div>
               </article>
             )) : null}
-            {status === "ready" && visibleProgrammes.length === 0
+            {status === "ready" && programmes.length === 0
               ? <p role="status" className="py-8 text-center text-slate-700">No published projects are available right now.</p>
               : null}
           </div>

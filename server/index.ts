@@ -1779,7 +1779,7 @@ async function buildApp() {
     await ensureProgrammeDefaults();
     const { slug } = req.params as { slug: string };
     const page = await prisma.programmePage.findFirst({
-      where: { slug, published: true, deleted: false, status: { not: "Coming Soon" } },
+      where: { slug, published: true, deleted: false },
     });
     if (!page) return reply.code(404).send({ error: "Programme not found" });
     return publicProgrammePage(page);
@@ -1851,7 +1851,7 @@ async function buildApp() {
 
   app.get("/api/public/news", async () => ({
     items: (await prisma.newsItem.findMany({
-      where: { published: true, publishedAt: { lte: new Date() }, ministrySlug: { notIn: ["disability-empowerment", "accessibility-ministries"] } },
+      where: { published: true, publishedAt: { lte: new Date() } },
       orderBy: [{ sortOrder: "desc" }, { publishedAt: "desc" }],
       take: 3,
     })).map(publicNewsItem),
@@ -1859,7 +1859,7 @@ async function buildApp() {
 
   app.get("/api/public/news/all", async () => ({
     items: (await prisma.newsItem.findMany({
-      where: { published: true, publishedAt: { lte: new Date() }, ministrySlug: { notIn: ["disability-empowerment", "accessibility-ministries"] } },
+      where: { published: true, publishedAt: { lte: new Date() } },
       orderBy: [{ sortOrder: "desc" }, { publishedAt: "desc" }],
     })).map(publicNewsItem),
   }));
@@ -1869,7 +1869,6 @@ async function buildApp() {
     const where = {
       published: true,
       publishedAt: { lte: new Date() },
-      ministrySlug: { notIn: ["disability-empowerment", "accessibility-ministries"] },
     };
     const stories = await prisma.newsItem.findMany({
       where,
@@ -1904,7 +1903,6 @@ async function buildApp() {
         slug,
         published: true,
         publishedAt: { lte: new Date() },
-        ministrySlug: { notIn: ["disability-empowerment", "accessibility-ministries"] },
       },
     });
     if (!item) return reply.code(404).send({ error: "News article not found" });
