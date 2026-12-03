@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
+import MediaImage from "../components/MediaImage";
 import PageHeader from "../components/PageHeader";
 import type { ProgrammePageContent } from "../data/programmeDefaults";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
@@ -46,7 +47,7 @@ export default function Programmes() {
                 <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
                   {programme.image ? (
                     <div className={`aspect-[5/3] max-h-[300px] overflow-hidden bg-slate-100 ${index % 2 === 1 ? "md:order-2" : ""}`}>
-                      <img src={programme.image.startsWith("/media/") ? apiUrl(programme.image) : programme.image} alt="" loading="lazy" className={`h-full w-full object-cover ${index === 0 ? "object-[center_20%]" : ""}`} />
+                      <MediaImage src={programme.image.startsWith("/media/") ? apiUrl(programme.image) : programme.image} alt="" sizes="(max-width: 768px) 100vw, 50vw" className={`h-full w-full object-cover ${index === 0 ? "object-[center_20%]" : ""}`} />
                     </div>
                   ) : null}
                   <div className={`${programme.status !== "Coming Soon" && index % 2 === 1 ? "md:order-1" : ""}`}>

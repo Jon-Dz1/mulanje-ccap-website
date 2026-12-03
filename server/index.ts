@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { createWriteStream } from "node:fs";
+import { createReadStream, createWriteStream } from "node:fs";
 import { randomBytes, randomInt } from "node:crypto";
 import { mkdir, stat, unlink } from "node:fs/promises";
 import { extname, resolve } from "node:path";
@@ -15,7 +15,6 @@ import multipart from "@fastify/multipart";
 import rateLimit from "@fastify/rate-limit";
 import fastifyStatic from "@fastify/static";
 import ffmpegPath from "ffmpeg-static";
-import sharp from "sharp";
 import { ZipArchive } from "archiver";
 import { z } from "zod";
 import { Prisma } from "./generated/prisma-v3";
@@ -25,6 +24,7 @@ import { hashPassword, verifyPassword } from "./lib/password";
 import { createOpaqueToken, hashToken } from "./lib/sessionToken";
 import { sanitizePlainText } from "./lib/sanitize";
 import { writeAudit } from "./lib/audit";
+import { createVideoPoster, optimizeImage, transcodeAudio, transcodeVideo } from "./lib/mediaProcessing";
 import { DEFAULT_PROGRAMME_PAGES } from "../src/app/data/programmeDefaults";
 import { normalizeLeaderName } from "../src/app/lib/leaderNames";
 import { isValidMalawiPhone } from "../src/app/lib/malawiPhone";
@@ -43,8 +43,10 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".wav", ".ogg", ".webm"]);
 const VIDEO_EXTENSIONS = new Set([".mp4", ".m4v", ".mov", ".webm", ".mkv"]);
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp"]);
 const NEWS_MEDIA_MAX_BYTES = 100_000_000;
-const SERMON_COVER_MAX_BYTES = 2_000_000;
+const SERMON_COVER_MAX_BYTES = 10_000_000;
 const LEADERSHIP_IMAGE_MAX_BYTES = 10_000_000;
+const GALLERY_IMAGE_MAX_BYTES = 10_000_000;
+const GALLERY_VIDEO_MAX_BYTES = 100_000_000;
 const LEADERSHIP_IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/webp"]);
 const require = createRequire(import.meta.url);
 const nodemailer = require("nodemailer") as {
@@ -414,16 +416,6 @@ async function probeAudio(source: string) {
   });
 }
 
-async function transcodeVideo(source: string, destination: string, height: 480 | 720 | 1080) {
-  const executable = ffmpegPath;
-  if (!executable) throw new Error("FFmpeg is unavailable");
-  await new Promise<void>((resolvePromise, reject) => {
-    const process = spawn(executable, ["-y", "-i", source, "-vf", `scale=-2:min(${height}\\,ih)`, "-c:v", "libx264", "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", height === 1080 ? "22" : height === 720 ? "25" : "28", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", destination], { stdio: "ignore" });
-    process.once("error", reject);
-    process.once("exit", (code) => code === 0 ? resolvePromise() : reject(new Error(`FFmpeg exited with ${code}`)));
-  });
-}
-
 type AdminSessionUser = { id: string; email: string; isPastoralTeam: boolean };
 type AuthedRequest = FastifyRequest & { adminUser?: AdminSessionUser };
 
@@ -656,11 +648,11 @@ function optimizeGalleryFolder<T extends { coverUrl: string; items: Array<{ url:
   const optimizeImageUrl = (url: string) => optimizedGalleryImageUrls[url] ?? url;
   return {
     ...folder,
-    coverUrl: optimizeImageUrl(folder.coverUrl),
+    coverUrl: publicMediaUrl(optimizeImageUrl(folder.coverUrl)),
     items: folder.items.map((item) => ({
       ...item,
-      url: optimizeImageUrl(item.url),
-      thumbUrl: optimizeImageUrl(item.thumbUrl),
+      url: publicMediaUrl(optimizeImageUrl(item.url)),
+      thumbUrl: publicMediaUrl(optimizeImageUrl(item.thumbUrl)),
     })),
   };
 }
@@ -700,6 +692,11 @@ function publicMediaUrl(value: string): string {
   return value;
 }
 
+function mediaUploadUrl(filename: string): string {
+  const configuredBase = config.MEDIA_PUBLIC_BASE_URL.replace(/\/$/, "");
+  return configuredBase ? `${configuredBase}/media/${filename}` : `/media/${filename}`;
+}
+
 function parseNewsTags(value: string): string[] {
   try {
     const parsed = JSON.parse(value) as unknown;
@@ -713,8 +710,12 @@ function parseNewsTags(value: string): string[] {
 function publicNewsItem<T extends { imageUrl: string; mediaUrl: string; inlineMedia: string; authorImageUrl?: string }>(item: T): T {
   let inlineMedia = item.inlineMedia;
   try {
-    const parsed = JSON.parse(item.inlineMedia) as Array<{ url: string }>;
-    inlineMedia = JSON.stringify(parsed.map((media) => ({ ...media, url: publicMediaUrl(media.url) })));
+    const parsed = JSON.parse(item.inlineMedia) as Array<{ url: string; posterUrl?: string }>;
+    inlineMedia = JSON.stringify(parsed.map((media) => ({
+      ...media,
+      url: publicMediaUrl(media.url),
+      ...(media.posterUrl ? { posterUrl: publicMediaUrl(media.posterUrl) } : {}),
+    })));
   } catch {
     inlineMedia = "[]";
   }
@@ -905,6 +906,7 @@ async function buildApp() {
 
   const mediaRoot = resolve(config.MEDIA_STORAGE_DIR);
   await mkdir(mediaRoot, { recursive: true });
+  const mediaImageTasks = new Map<string, Promise<void>>();
   await app.register(multipart, {
     limits: { fileSize: MAX_MEDIA_BYTES, files: 1, fields: 8 },
   });
@@ -915,7 +917,61 @@ async function buildApp() {
     setHeaders(response) {
       response.setHeader("Access-Control-Allow-Origin", "*");
       response.setHeader("Access-Control-Expose-Headers", "Accept-Ranges, Content-Length, Content-Range");
+      response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
     },
+  });
+
+  app.get("/api/public/media/image", async (req, reply) => {
+    const parsed = z.object({
+      filename: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$/),
+      width: z.enum(["480", "960", "1440"]).transform(Number),
+    }).safeParse(req.query);
+    if (!parsed.success || !IMAGE_EXTENSIONS.has(extname(parsed.data?.filename ?? "").toLowerCase())) {
+      return reply.code(400).send({ error: "Choose a valid image and responsive size" });
+    }
+
+    const { filename, width } = parsed.data;
+    const source = resolve(mediaRoot, filename);
+    const optimized = resolve(mediaRoot, `${filename.slice(0, -extname(filename).length)}-responsive-${width}.webp`);
+    try {
+      try {
+        await stat(source);
+      } catch (error) {
+        if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+          return reply.code(404).send({ error: "Image not found" });
+        }
+        throw error;
+      }
+
+      try {
+        await stat(optimized);
+      } catch (error) {
+        if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+        let task = mediaImageTasks.get(optimized);
+        if (!task) {
+          task = optimizeImage(source, optimized, {
+            width,
+            height: Math.ceil(width * 1.5),
+            quality: width <= 480 ? 70 : width <= 960 ? 76 : 80,
+          }).then(() => undefined);
+          mediaImageTasks.set(optimized, task);
+        }
+        try {
+          await task;
+        } finally {
+          if (mediaImageTasks.get(optimized) === task) mediaImageTasks.delete(optimized);
+        }
+      }
+      const file = await stat(optimized);
+      return reply
+        .type("image/webp")
+        .header("Cache-Control", "public, max-age=31536000, immutable")
+        .header("Content-Length", file.size)
+        .send(createReadStream(optimized));
+    } catch (error) {
+      req.log.error(error);
+      return reply.code(500).send({ error: "Image could not be optimized" });
+    }
   });
 
   await app.register(helmet, {
@@ -1058,62 +1114,64 @@ async function buildApp() {
   });
 
   app.post("/api/admin/media-upload", { preHandler: adminPreHandler }, async (req, reply) => {
-    const parts = req.parts();
+    const parts = req.parts({ limits: { fileSize: UPLOAD_MEDIA_MAX_BYTES, files: 1 } });
+    const part = await parts.next();
+    if (part.done || part.value.type !== "file") return reply.code(400).send({ error: "Choose an audio or video file" });
     let uploadedUrl: string | null = null;
     let uploadedBytes = 0;
     let durationLabel = "";
     let mediaType: "audio" | "video" | null = null;
     let variants: { source: string; video480pUrl: string; video720pUrl: string; video1080pUrl: string } | null = null;
+    const extension = extname(part.value.filename).toLowerCase();
+    if (part.value.mimetype.startsWith("video/") && VIDEO_EXTENSIONS.has(extension)) mediaType = "video";
+    else if (part.value.mimetype.startsWith("audio/") && AUDIO_EXTENSIONS.has(extension)) mediaType = "audio";
+    else return reply.code(400).send({ error: "Choose a supported audio or video file" });
+    const stem = `${Date.now()}-${crypto.randomUUID()}`;
+    const sourceFilename = mediaType === "video" ? `${stem}${extension}` : `${stem}.source${extension}`;
+    const source = resolve(mediaRoot, sourceFilename);
+    const audioFilename = `${stem}.mp3`;
+    const audioPath = resolve(mediaRoot, audioFilename);
+    const outputPaths: string[] = [];
+    let tooLarge = false;
+    part.value.file.on("limit", () => { tooLarge = true; });
 
     try {
-      for await (const part of parts) {
-        if (part.type !== "file") continue;
-        const extension = extname(part.filename).toLowerCase();
-        if (AUDIO_EXTENSIONS.has(extension)) mediaType = "audio";
-        else if (VIDEO_EXTENSIONS.has(extension)) mediaType = "video";
-        else return reply.code(400).send({ error: "Unsupported media format" });
-
-        const filename = `${Date.now()}-${crypto.randomUUID()}${extension}`;
-        const destination = resolve(mediaRoot, filename);
-        await pipelineAsync(part.file, createWriteStream(destination));
-        if (part.file.truncated) {
-          await unlink(destination).catch(() => undefined);
-          return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
+      await pipelineAsync(part.value.file, createWriteStream(source));
+      if (part.value.file.truncated || tooLarge) {
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
+      }
+      uploadedBytes = Number((await stat(source)).size);
+      if (uploadedBytes > UPLOAD_MEDIA_MAX_BYTES) {
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
+      }
+      if (mediaType === "video") {
+        const variantUrls: string[] = [];
+        for (const height of [480, 720, 1080] as const) {
+          const variantName = `${stem}-${height}p.mp4`;
+          const variantPath = resolve(mediaRoot, variantName);
+          outputPaths.push(variantPath);
+          await transcodeVideo(source, variantPath, ffmpegPath, height);
+          variantUrls.push(mediaUploadUrl(variantName));
         }
-        uploadedBytes = Number((await stat(destination)).size);
-        if (uploadedBytes > UPLOAD_MEDIA_MAX_BYTES) {
-          await unlink(destination).catch(() => undefined);
-          return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
-        }
-        const configuredBase = config.MEDIA_PUBLIC_BASE_URL.replace(/\/$/, "");
-        const base = configuredBase || `${req.protocol}://${req.headers.host}`;
-        if (mediaType === "video") {
-          const stem = filename.replace(extension, "");
-          const variantUrls = await Promise.all([480, 720, 1080].map(async (height) => {
-            const variantName = `${stem}-${height}p.mp4`;
-            const variantPath = resolve(mediaRoot, variantName);
-            try {
-              await transcodeVideo(destination, variantPath, height as 480 | 720 | 1080);
-            } catch (error) {
-              await unlink(variantPath).catch(() => undefined);
-              throw error;
-            }
-            return `${base}/media/${variantName}`;
-          }));
-          variants = { source: `${base}/media/${filename}`, video480pUrl: variantUrls[0], video720pUrl: variantUrls[1], video1080pUrl: variantUrls[2] };
-          uploadedUrl = variants.source;
-        } else {
-          try {
-            durationLabel = await probeAudio(destination);
-          } catch {
-            await unlink(destination).catch(() => undefined);
-            return reply.code(400).send({ error: "The audio file could not be read. Choose a valid MP3 or M4A file." });
-          }
-          uploadedUrl = `${base}/media/${filename}`;
-        }
+        variants = {
+          source: mediaUploadUrl(sourceFilename),
+          video480pUrl: variantUrls[0],
+          video720pUrl: variantUrls[1],
+          video1080pUrl: variantUrls[2],
+        };
+        uploadedUrl = variants.source;
+      } else {
+        outputPaths.push(audioPath);
+        await transcodeAudio(source, audioPath, ffmpegPath);
+        await unlink(source);
+        durationLabel = await probeAudio(audioPath);
+        uploadedUrl = mediaUploadUrl(audioFilename);
       }
     } catch (error) {
       req.log.error(error);
+      await Promise.all([source, ...outputPaths].map((path) => unlink(path).catch(() => undefined)));
       return reply.code(400).send({ error: "Upload failed" });
     }
 
@@ -1154,70 +1212,102 @@ async function buildApp() {
       return reply.code(400).send({ error: "Choose a JPG, PNG, or WebP image" });
     }
 
-    const filename = `sermon-cover-${Date.now()}-${crypto.randomUUID()}${extension}`;
+    const stem = `sermon-cover-${Date.now()}-${crypto.randomUUID()}`;
+    const filename = `${stem}.webp`;
     const destination = resolve(mediaRoot, filename);
+    const source = resolve(mediaRoot, `${stem}.upload${extension}`);
     let tooLarge = false;
     part.value.file.on("limit", () => { tooLarge = true; });
     try {
-      await pipelineAsync(part.value.file, createWriteStream(destination));
+      await pipelineAsync(part.value.file, createWriteStream(source));
       if (part.value.file.truncated) {
-        await unlink(destination).catch(() => undefined);
-        return reply.code(413).send({ error: "Cover images must be 2 MB or smaller" });
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: "Cover images must be 10 MB or smaller" });
       }
-      const bytes = Number((await stat(destination)).size);
+      const bytes = Number((await stat(source)).size);
       if (bytes > SERMON_COVER_MAX_BYTES) {
-        await unlink(destination).catch(() => undefined);
-        return reply.code(413).send({ error: "Cover images must be 2 MB or smaller" });
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: "Cover images must be 10 MB or smaller" });
       }
+      await optimizeImage(source, destination, { width: 1280, height: 960, quality: 78 });
+      await unlink(source);
 
-      const base = config.MEDIA_PUBLIC_BASE_URL.replace(/\/$/, "") || `${req.protocol}://${req.headers.host}`;
-      const url = config.MEDIA_PUBLIC_BASE_URL ? `${base}/media/${filename}` : `/media/${filename}`;
       const admin = (req as AuthedRequest).adminUser!;
       await writeAudit(prisma, {
         adminId: admin.id,
         action: "upload",
         entity: "SermonCover",
-        meta: JSON.stringify({ bytes }),
+        meta: JSON.stringify({ bytes, optimizedBytes: Number((await stat(destination)).size) }),
         ip: req.ip,
       });
-      return { url, mediaType: "image" as const };
+      return { url: mediaUploadUrl(filename), mediaType: "image" as const };
     } catch (error) {
       req.log.error(error);
+      await unlink(source).catch(() => undefined);
       await unlink(destination).catch(() => undefined);
-      if (tooLarge) return reply.code(413).send({ error: "Cover images must be 2 MB or smaller" });
+      if (tooLarge) return reply.code(413).send({ error: "Cover images must be 10 MB or smaller" });
       return reply.code(400).send({ error: "The cover image could not be uploaded" });
     }
   });
 
   app.post("/api/admin/news-media-upload", { preHandler: adminPreHandler }, async (req, reply) => {
-    const parts = req.parts();
+    const parts = req.parts({ limits: { fileSize: NEWS_MEDIA_MAX_BYTES, files: 1 } });
     const part = await parts.next();
-    if (part.done || part.value.type !== "file") return reply.code(400).send({ error: "Choose an image or video file" });
+    if (part.done || part.value.type !== "file") return reply.code(400).send({ error: "Choose an image, video, or audio file" });
     const extension = extname(part.value.filename).toLowerCase();
-    const mediaType = IMAGE_EXTENSIONS.has(extension) ? "image" : VIDEO_EXTENSIONS.has(extension) ? "video" : null;
-    if (!mediaType) return reply.code(400).send({ error: "Unsupported news media format" });
-    const filename = `news-${Date.now()}-${crypto.randomUUID()}${extension}`;
+    const mediaType = part.value.mimetype.startsWith("image/") && IMAGE_EXTENSIONS.has(extension)
+      ? "image"
+      : part.value.mimetype.startsWith("video/") && VIDEO_EXTENSIONS.has(extension)
+        ? "video"
+        : part.value.mimetype.startsWith("audio/") && AUDIO_EXTENSIONS.has(extension)
+          ? "audio"
+          : null;
+    if (!mediaType) return reply.code(400).send({ error: "Unsupported image, video, or audio format" });
+    const stem = `news-${Date.now()}-${crypto.randomUUID()}`;
+    const sourceFilename = `${stem}.upload${extension}`;
+    const source = resolve(mediaRoot, sourceFilename);
+    const filename = mediaType === "video" ? `${stem}.mp4` : mediaType === "audio" ? `${stem}.mp3` : `${stem}.webp`;
     const destination = resolve(mediaRoot, filename);
+    const thumbFilename = mediaType === "image" ? `${stem}-thumb.webp` : `${stem}-poster.webp`;
+    const thumbPath = resolve(mediaRoot, thumbFilename);
+    let tooLarge = false;
+    part.value.file.on("limit", () => { tooLarge = true; });
     try {
-      await pipelineAsync(part.value.file, createWriteStream(destination));
-      if (part.value.file.truncated) {
-        await unlink(destination).catch(() => undefined);
+      await pipelineAsync(part.value.file, createWriteStream(source));
+      if (part.value.file.truncated || tooLarge) {
+        await unlink(source).catch(() => undefined);
         return reply.code(413).send({ error: "News media files must be 100 MB or smaller" });
       }
-      const bytes = Number((await stat(destination)).size);
-      if (bytes > NEWS_MEDIA_MAX_BYTES) {
-        await unlink(destination).catch(() => undefined);
-        return reply.code(413).send({ error: "News media files must be 100 MB or smaller" });
+      const bytes = Number((await stat(source)).size);
+      const maxBytes = mediaType === "image" ? 10_000_000 : NEWS_MEDIA_MAX_BYTES;
+      if (bytes > maxBytes) {
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: mediaType === "image" ? "News images must be 10 MB or smaller" : "News media files must be 100 MB or smaller" });
       }
-      const base = config.MEDIA_PUBLIC_BASE_URL.replace(/\/$/, "") || `${req.protocol}://${req.headers.host}`;
-      const url = `${base}/media/${filename}`;
+      if (mediaType === "image") {
+        await optimizeImage(source, destination, { width: 1440, height: 1080, quality: 80 });
+        await optimizeImage(source, thumbPath, { width: 960, height: 720, quality: 74 });
+      } else if (mediaType === "video") {
+        await transcodeVideo(source, destination, ffmpegPath, 720);
+        await createVideoPoster(source, thumbPath, ffmpegPath);
+      } else {
+        await transcodeAudio(source, destination, ffmpegPath);
+      }
+      await unlink(source);
+      const optimizedBytes = Number((await stat(destination)).size);
       const admin = (req as AuthedRequest).adminUser!;
-      await writeAudit(prisma, { adminId: admin.id, action: "upload", entity: "NewsMedia", meta: JSON.stringify({ mediaType, bytes }), ip: req.ip });
-      return { url: config.MEDIA_PUBLIC_BASE_URL ? url : `/media/${filename}`, mediaType };
+      await writeAudit(prisma, { adminId: admin.id, action: "upload", entity: "NewsMedia", meta: JSON.stringify({ mediaType, bytes, optimizedBytes }), ip: req.ip });
+      return {
+        url: mediaUploadUrl(filename),
+        thumbUrl: mediaType === "image" ? mediaUploadUrl(thumbFilename) : "",
+        posterUrl: mediaType === "video" ? mediaUploadUrl(thumbFilename) : "",
+        mediaType,
+      };
     } catch (error) {
-      await unlink(destination).catch(() => undefined);
+      await Promise.all([source, destination, thumbPath].map((path) => unlink(path).catch(() => undefined)));
       req.log.error(error);
-      return reply.code(400).send({ error: "News media upload failed" });
+      if (tooLarge) return reply.code(413).send({ error: "News media files must be 100 MB or smaller" });
+      return reply.code(400).send({ error: "News media could not be uploaded or optimized" });
     }
   });
 
@@ -1631,7 +1721,7 @@ async function buildApp() {
       where: { published: true },
       orderBy: [{ sortOrder: "desc" }, { createdAt: "desc" }],
     });
-    return { items: rows };
+    return { items: rows.map((row) => ({ ...row, imageUrl: publicMediaUrl(row.imageUrl) })) };
   });
 
   app.get("/api/public/events.ics", async (_request, reply) => {
@@ -2462,9 +2552,10 @@ async function buildApp() {
     if (!IMAGE_EXTENSIONS.has(extension) || !LEADERSHIP_IMAGE_MIME_TYPES.has(part.value.mimetype)) {
       return reply.code(400).send({ error: "Choose a JPG, PNG, GIF, or WebP image" });
     }
-    const filename = `leadership-${Date.now()}-${crypto.randomUUID()}.webp`;
+    const stem = `leadership-${Date.now()}-${crypto.randomUUID()}`;
+    const filename = `${stem}.webp`;
     const destination = resolve(mediaRoot, filename);
-    const source = resolve(mediaRoot, `${filename}.upload${extension}`);
+    const source = resolve(mediaRoot, `${stem}.upload${extension}`);
     let tooLarge = false;
     part.value.file.on("limit", () => { tooLarge = true; });
     try {
@@ -2478,11 +2569,11 @@ async function buildApp() {
         await unlink(source).catch(() => undefined);
         return reply.code(413).send({ error: "Leadership images must be 10 MB or smaller" });
       }
-      await sharp(source).rotate().resize(800, 800, { fit: "cover" }).webp({ quality: 85 }).toFile(destination);
+      await optimizeImage(source, destination, { width: 800, height: 800, quality: 80, fit: "cover" });
       await unlink(source);
-      const url = `/media/${filename}`;
+      const url = mediaUploadUrl(filename);
       const admin = (req as AuthedRequest).adminUser!;
-      await writeAudit(prisma, { adminId: admin.id, action: "upload", entity: "LeadershipImage", meta: JSON.stringify({ bytes }), ip: req.ip });
+      await writeAudit(prisma, { adminId: admin.id, action: "upload", entity: "LeadershipImage", meta: JSON.stringify({ bytes, optimizedBytes: Number((await stat(destination)).size) }), ip: req.ip });
       return { url, mediaType: "image" as const };
     } catch (error) {
       req.log.error(error);
@@ -2780,6 +2871,88 @@ async function buildApp() {
       await writeAudit(prisma, { adminId: admin.id, action: "delete", entity: "Institution", entityId: id, ip: req.ip });
       return { ok: true };
     } catch { return reply.code(404).send({ error: "Not found" }); }
+  });
+
+  app.post("/api/admin/gallery/media-upload", { preHandler: adminPreHandler }, async (req, reply) => {
+    const parts = req.parts({ limits: { fileSize: GALLERY_VIDEO_MAX_BYTES, files: 1 } });
+    const part = await parts.next();
+    if (part.done || part.value.type !== "file") return reply.code(400).send({ error: "Choose an image or MP4 video" });
+    const extension = extname(part.value.filename).toLowerCase();
+    const mediaType = part.value.mimetype.startsWith("image/") && IMAGE_EXTENSIONS.has(extension)
+      ? "image"
+      : part.value.mimetype === "video/mp4" && extension === ".mp4"
+        ? "video"
+        : null;
+    if (!mediaType) return reply.code(400).send({ error: "Choose a JPG, PNG, GIF, or WebP photo, or an MP4 video" });
+    const stem = `gallery-${Date.now()}-${crypto.randomUUID()}`;
+    const source = resolve(mediaRoot, `${stem}.upload${extension}`);
+    const filename = mediaType === "image" ? `${stem}.webp` : `${stem}.mp4`;
+    const thumbFilename = `${stem}-thumb.webp`;
+    const destination = resolve(mediaRoot, filename);
+    const thumbPath = resolve(mediaRoot, thumbFilename);
+    let tooLarge = false;
+    part.value.file.on("limit", () => { tooLarge = true; });
+    try {
+      await pipelineAsync(part.value.file, createWriteStream(source));
+      if (part.value.file.truncated || tooLarge) {
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: "Gallery videos must be 100 MB or smaller" });
+      }
+      const bytes = Number((await stat(source)).size);
+      if (bytes > (mediaType === "image" ? GALLERY_IMAGE_MAX_BYTES : GALLERY_VIDEO_MAX_BYTES)) {
+        await unlink(source).catch(() => undefined);
+        return reply.code(413).send({ error: mediaType === "image" ? "Gallery images must be 10 MB or smaller" : "Gallery videos must be 100 MB or smaller" });
+      }
+      if (mediaType === "image") {
+        await optimizeImage(source, destination, { width: 1600, height: 1200, quality: 80 });
+        await optimizeImage(source, thumbPath, { width: 640, height: 480, quality: 72 });
+      } else {
+        await transcodeVideo(source, destination, ffmpegPath, 720);
+        await createVideoPoster(source, thumbPath, ffmpegPath);
+      }
+      await unlink(source);
+      const admin = (req as AuthedRequest).adminUser!;
+      await writeAudit(prisma, { adminId: admin.id, action: "upload", entity: "GalleryMedia", meta: JSON.stringify({ mediaType, bytes, optimizedBytes: Number((await stat(destination)).size) }), ip: req.ip });
+      return { url: mediaUploadUrl(filename), thumbUrl: mediaUploadUrl(thumbFilename), mediaType };
+    } catch (error) {
+      await Promise.all([source, destination, thumbPath].map((path) => unlink(path).catch(() => undefined)));
+      req.log.error(error);
+      if (tooLarge) return reply.code(413).send({ error: "Gallery media files exceed their size limit" });
+      return reply.code(400).send({ error: "Gallery media could not be uploaded or optimized" });
+    }
+  });
+
+  app.delete("/api/admin/gallery/uploads", { preHandler: adminPreHandler }, async (req, reply) => {
+    const parsed = z.object({ urls: z.array(z.string().max(2000)).min(1).max(60) }).safeParse(req.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Choose valid gallery uploads to remove" });
+    const stems = new Set<string>();
+    for (const value of parsed.data.urls) {
+      let filename = "";
+      try {
+        filename = decodeURIComponent(new URL(value, "http://localhost").pathname.split("/").pop() ?? "");
+      } catch {
+        return reply.code(400).send({ error: "Choose valid gallery uploads to remove" });
+      }
+      const match = /^(gallery-\d+-[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?:-thumb)?\.(?:webp|mp4)$/i.exec(filename);
+      if (!match) return reply.code(400).send({ error: "Choose valid gallery uploads to remove" });
+      stems.add(match[1]);
+    }
+    try {
+      for (const stem of stems) {
+        for (const filename of [`${stem}.webp`, `${stem}.mp4`, `${stem}-thumb.webp`]) {
+          try {
+            await unlink(resolve(mediaRoot, filename));
+          } catch (error) {
+            const missing = error instanceof Error && "code" in error && error.code === "ENOENT";
+            if (!missing) throw error;
+          }
+        }
+      }
+      return { ok: true };
+    } catch (error) {
+      req.log.error(error);
+      return reply.code(500).send({ error: "Gallery uploads could not be removed" });
+    }
   });
 
   app.get("/api/admin/gallery/folders", { preHandler: adminPreHandler }, async () => ({

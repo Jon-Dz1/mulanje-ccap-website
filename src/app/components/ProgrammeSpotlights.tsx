@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Megaphone } from "lucide-react";
 import { Link } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
+import MediaImage from "./MediaImage";
 import type { ProgrammePageContent } from "../data/programmeDefaults";
 
 export default function ProgrammeSpotlights() {
@@ -33,7 +34,7 @@ export default function ProgrammeSpotlights() {
         return (
           <article key={programme.slug} className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-orange-100 bg-white shadow-sm">
             <div className="relative flex h-[200px] shrink-0 items-end bg-slate-200 px-3 py-2">
-              <img src={programme.image.startsWith("/media/") ? apiUrl(programme.image) : programme.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <MediaImage src={programme.image.startsWith("/media/") ? apiUrl(programme.image) : programme.image} alt="" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 to-transparent" aria-hidden />
               <div className="relative flex items-center gap-2">
                 <span className="flex size-8 items-center justify-center rounded-full bg-orange-100 text-orange-700"><Megaphone className="size-4" aria-hidden /></span>

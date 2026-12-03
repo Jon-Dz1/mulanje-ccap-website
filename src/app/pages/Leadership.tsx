@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, UserRound } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import MediaImage from "../components/MediaImage";
 import { Button } from "../components/ui/button";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { formatLeaderName, getLeadershipPagePeople, getLeadershipDisplayTitle, getLeaderPhotoPositionClass, LEADERSHIP_ROLES } from "../data/leadership";
@@ -78,7 +79,7 @@ export default function Leadership() {
                     className="flex w-full flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
                   >
                     <div className="flex h-[200px] items-center justify-center overflow-hidden bg-orange-50">
-                      {person.imageUrl ? <img src={person.imageUrl} alt={person.name || person.title} className={`h-full w-full object-cover ${getLeaderPhotoPositionClass(person.name)}`} loading="lazy" /> : <UserRound className="size-14 text-orange-400" strokeWidth={1.5} aria-hidden />}
+                      {person.imageUrl ? <MediaImage src={person.imageUrl} alt={person.name || person.title} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className={`h-full w-full object-cover ${getLeaderPhotoPositionClass(person.name)}`} /> : <UserRound className="size-14 text-orange-400" strokeWidth={1.5} aria-hidden />}
                     </div>
                     <div className="p-6 flex flex-col flex-1">
                       <h3 className="mb-1 text-xl font-semibold text-slate-900">{person.name ? formatLeaderName(person.name, person.title, person.position) : getLeadershipDisplayTitle(person.title)}</h3>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Archive, ArrowRight, ChevronDown, Megaphone } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import MediaImage from "../components/MediaImage";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { formatLeaderName } from "../data/leadership";
 import { apiUrl } from "@/lib/apiBase";
@@ -18,10 +19,10 @@ function formatNewsDate(value: string) {
 }
 
 function NewsMedia({ item }: { item: NewsItem }) {
-  const url = item.mediaUrl || item.imageUrl;
+  const url = item.mediaType === "image" ? item.imageUrl || item.mediaUrl : item.mediaUrl || item.imageUrl;
   if (!url) return null;
-  if (item.mediaType === "video") return <video src={url} controls className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />;
-  return <img src={url} alt={item.imageAlt || item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />;
+  if (item.mediaType === "video") return <video src={url} poster={item.imageUrl || undefined} controls preload="none" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />;
+  return <MediaImage src={url} alt={item.imageAlt || item.title} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" onError={(event) => { event.currentTarget.style.display = "none"; }} />;
 }
 
 export default function News() {

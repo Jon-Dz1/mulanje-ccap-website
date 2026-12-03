@@ -11,7 +11,7 @@ import { Textarea } from "../components/ui/textarea";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "../components/ui/dialog";
 import ImageUploadEditor from "./ImageUploadEditor";
 
-type InlineMedia = { id?: string; url: string; mediaType: "image" | "video" | "audio"; caption: string; afterParagraph?: number };
+type InlineMedia = { id?: string; url: string; mediaType: "image" | "video" | "audio"; caption: string; afterParagraph?: number; posterUrl?: string };
 
 type News = { id: string; title: string; slug: string; authorName: string; authorRole: string; authorImageUrl: string; publishedBy: string; excerpt: string; content: string; imageUrl: string; imageAlt: string; mediaType: "" | "image" | "video"; mediaUrl: string; inlineMedia: string; tags: string; serviceTitle: string; serviceDate: string; serviceWhatToBring: string; serviceLocation: string; ministrySlug: string; published: boolean; publishedAt: string; sortOrder: number };
 type Form = Omit<News, "id" | "publishedBy">;
@@ -189,29 +189,29 @@ export default function AdminNews() {
   }
 
   async function upload(file: File, inline: boolean, authorPortrait = false, inlineType?: InlineMedia["mediaType"]) {
-    if (!inline && !authorPortrait && file.type.startsWith("image/") && file.size > 2 * 1024 * 1024) {
-      setMsg("Cover images must be 2 MB or smaller.");
+    if (!inline && !authorPortrait && file.type.startsWith("image/") && file.size > 10 * 1024 * 1024) {
+      setMsg("Cover images must be 10 MB or smaller.");
       return;
     }
     setUploading(true); setMsg(null);
     try {
       const body = new FormData(); body.append("file", file);
       const response = await fetch(apiUrl("/api/admin/news-media-upload"), { method: "POST", credentials: "include", body });
-      const result = await response.json().catch(() => ({})) as { url?: string; mediaType?: "image" | "video" | "audio"; error?: string };
+      const result = await response.json().catch(() => ({})) as { url?: string; thumbUrl?: string; posterUrl?: string; mediaType?: "image" | "video" | "audio"; error?: string };
       if (!response.ok || !result.url || !result.mediaType) throw new Error(result.error ?? "Upload failed.");
       if (authorPortrait && result.mediaType !== "image") throw new Error("Author photos must be image files.");
       if (inline && inlineType && result.mediaType !== inlineType) throw new Error(`Choose a ${inlineType} file.`);
       const uploadedUrl = result.url;
       const uploadedType = result.mediaType;
       if (inline) {
-        const item = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, url: uploadedUrl, mediaType: uploadedType, caption: "" } satisfies InlineMedia;
+        const item = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, url: uploadedUrl, mediaType: uploadedType, caption: "", ...(uploadedType === "video" && result.posterUrl ? { posterUrl: result.posterUrl } : {}) } satisfies InlineMedia;
         setForm((value) => ({ ...value, inlineMedia: JSON.stringify([...parseMedia(value.inlineMedia), item]) }));
         insertInlineMedia(item);
       } else if (authorPortrait) {
-        setForm((value) => ({ ...value, authorImageUrl: uploadedUrl }));
+        setForm((value) => ({ ...value, authorImageUrl: result.thumbUrl || uploadedUrl }));
       } else {
         if (uploadedType === "audio") throw new Error("Audio can only be inserted in the article content.");
-        setForm((value) => ({ ...value, mediaUrl: uploadedUrl, mediaType: uploadedType, imageUrl: uploadedType === "image" ? uploadedUrl : "", imageAlt: uploadedType === "image" ? value.imageAlt : "" }));
+        setForm((value) => ({ ...value, mediaUrl: uploadedUrl, mediaType: uploadedType, imageUrl: uploadedType === "image" ? result.thumbUrl || uploadedUrl : uploadedType === "video" ? result.posterUrl || "" : "", imageAlt: uploadedType === "image" ? value.imageAlt : "" }));
       }
       setMsg("Media uploaded. Save the article to keep it.");
     } catch (cause) {
@@ -415,9 +415,9 @@ export default function AdminNews() {
           {(form.mediaUrl || form.imageUrl) && (form.mediaType === "image" || !form.mediaType) ? (
             <img src={form.mediaUrl || form.imageUrl} alt={form.imageAlt || "Cover image preview"} className="max-h-48 w-full rounded-md border border-orange-900/40 object-cover" />
           ) : form.mediaUrl && form.mediaType === "video" ? (
-            <video src={form.mediaUrl} controls className="max-h-48 w-full rounded-md border border-orange-900/40 bg-black object-contain" />
+            <video src={form.mediaUrl} poster={form.imageUrl || undefined} controls preload="none" className="max-h-48 w-full rounded-md border border-orange-900/40 bg-black object-contain" />
           ) : null}
-          <p className="text-xs text-stone-400">Cover images must be 2 MB or smaller.</p>
+          <p className="text-xs text-stone-400">Cover images must be 10 MB or smaller (optimized automatically).</p>
           {form.mediaType === "image" || form.imageUrl ? (
             <div className="space-y-2">
               <Label htmlFor="news-image-alt" className="text-amber-100/90">Describe the image (optional)</Label>

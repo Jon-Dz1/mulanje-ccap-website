@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { ChevronRight, FolderOpen, ImageIcon, Play, Video } from "lucide-react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router";
 import PageHeader from "../components/PageHeader";
+import MediaImage from "../components/MediaImage";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { Button } from "../components/ui/button";
 import type { GalleryFolder } from "../data/galleryFolders";
@@ -49,11 +50,11 @@ function GalleryRoot({ folders }: { folders: GalleryFolder[] }) {
                     <>
                   <div className="aspect-[16/10] bg-slate-200 relative overflow-hidden">
                     {folder.coverUrl ? (
-                      <img
+                      <MediaImage
                         src={folder.coverUrl}
                         alt={`${folder.title} at Mulanje Mission`}
+                        sizes="(max-width: 768px) 100vw, 25vw"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                        loading="lazy"
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center">
@@ -130,11 +131,11 @@ function MediaTile({
     >
       <div className="aspect-[4/3] overflow-hidden bg-slate-200 relative">
         {item.thumbUrl ? (
-          <img
+          <MediaImage
             src={item.thumbUrl}
             alt={item.description || item.caption || (item.kind === "video" ? "Gallery video" : "Gallery photo")}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-            loading="lazy"
           />
         ) : (
           <div className="flex h-full items-center justify-center" aria-hidden="true">
@@ -288,7 +289,7 @@ function GalleryFolderView({ folder }: { folder: GalleryFolder }) {
               </DialogHeader>
               <div className="relative bg-black">
                 {lightbox.kind === "image" ? (
-                  <img src={lightbox.mediaUrl} alt={lightbox.description || lightbox.caption || "Gallery photo"} className="w-full max-h-[70vh] object-contain" />
+                  <MediaImage src={lightbox.mediaUrl} alt={lightbox.description || lightbox.caption || "Gallery photo"} sizes="100vw" className="w-full max-h-[70vh] object-contain" />
                 ) : lightboxYouTubeUrl ? (
                   <iframe
                     className="aspect-video w-full"
@@ -304,6 +305,7 @@ function GalleryFolderView({ folder }: { folder: GalleryFolder }) {
                     controls
                     playsInline
                     poster={lightbox.thumbUrl}
+                    preload="none"
                     src={lightbox.videoUrl}
                     aria-label={lightbox.description || lightbox.caption || "Gallery video"}
                   />

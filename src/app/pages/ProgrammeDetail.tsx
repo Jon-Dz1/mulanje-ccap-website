@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
 import PageHeader from "../components/PageHeader";
 import ProgrammeTeam from "../components/ProgrammeTeam";
+import MediaImage from "../components/MediaImage";
 import type { ProgrammePageContent } from "../data/programmeDefaults";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { safeArticleHtml } from "../lib/safeArticleHtml";
@@ -181,11 +182,11 @@ export default function ProgrammeDetail() {
           </h2>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, index) => (
-              <img
+              <MediaImage
                 key={`${index}-${photo.src}`}
                 src={photo.src.startsWith("/media/") ? apiUrl(photo.src) : photo.src}
                 alt={photo.alt}
-                loading="lazy"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className={`aspect-[4/3] w-full bg-slate-100 object-cover ${programme.slug === "widows-enterprise-groups" && index === 2 ? "object-[center_25%]" : ""}`}
               />
             ))}

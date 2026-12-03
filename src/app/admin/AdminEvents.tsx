@@ -168,7 +168,7 @@ export default function AdminEvents() {
 
   async function uploadCover(file: File) {
     if (file.type !== "image/jpeg" && file.type !== "image/png") throw new Error("Choose a JPG or PNG image.");
-    if (file.size > 2 * 1024 * 1024) throw new Error("Cover images must be 2 MB or smaller.");
+    if (file.size > 10 * 1024 * 1024) throw new Error("Cover images must be 10 MB or smaller.");
     setUploading(true);
     setMsg(null);
     try {
@@ -348,7 +348,7 @@ export default function AdminEvents() {
             <div className="space-y-2 sm:col-span-2">
               <Label className="text-amber-100/90">Cover image (optional)</Label>
               <ImageUploadEditor accept="image/jpeg,image/png" disabled={uploading || saving} ariaLabel="Upload event cover image" onFileReady={uploadCover} className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-orange-600 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-white hover:file:bg-orange-500`} />
-              <p className="text-xs text-stone-400">JPG or PNG, max 2 MB</p>
+              <p className="text-xs text-stone-400">JPG or PNG, max 10 MB (optimized automatically)</p>
               {form.imageUrl ? (
                 <div className="space-y-2">
                   <img src={form.imageUrl} alt="Event cover preview" className="max-h-48 w-full rounded-md border border-orange-900/40 object-cover" />

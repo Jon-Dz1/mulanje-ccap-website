@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, Clock, MapPin } from "lucide-react";
 import { apiUrl } from "@/lib/apiBase";
 import PageHeader from "../components/PageHeader";
+import MediaImage from "../components/MediaImage";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { eventDateKey, formatEventDate, formatEventDateWithWeekday, formatEventTime, parseEventDate } from "../lib/eventDates";
 
@@ -204,7 +205,7 @@ export default function Events() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-lg bg-gradient-to-br from-orange-700 to-amber-900 p-8 text-white md:p-10">
               <p className="mb-3 inline-flex rounded-full bg-white px-3 py-1 text-sm text-orange-700">Featured event</p>
-              {featuredEvent.imageUrl ? <img src={featuredEvent.imageUrl} alt="" loading="lazy" decoding="async" className="mb-5 max-h-72 w-full rounded-lg object-cover" /> : null}
+              {featuredEvent.imageUrl ? <MediaImage src={featuredEvent.imageUrl} alt="" sizes="(max-width: 768px) 100vw, 1120px" className="mb-5 max-h-72 w-full rounded-lg object-cover" /> : null}
               <h2 className="mb-4 text-3xl font-semibold md:text-4xl">{featuredEvent.title}</h2>
               <div className="mb-5 grid gap-3 md:grid-cols-3">
                 <p className="flex items-center gap-2"><CalendarDays size={18} aria-hidden />{formatEventDate(featuredEvent.date)}</p>
@@ -337,7 +338,7 @@ export default function Events() {
               <div className="grid gap-3">
                 {selectedEvents.map((event) => (
                   <article key={event.id} className="rounded-lg border border-slate-200 p-4">
-                    {event.imageUrl ? <img src={event.imageUrl} alt="" className="mb-4 max-h-48 w-full rounded-md object-cover" loading="lazy" /> : null}
+                    {event.imageUrl ? <MediaImage src={event.imageUrl} alt="" sizes="(max-width: 768px) 100vw, 33vw" className="mb-4 max-h-48 w-full rounded-md object-cover" /> : null}
                     <div className="flex items-start gap-3">
                       <span className={`mt-1.5 size-3 shrink-0 rounded-sm ${isWeeklyWorshipEvent(event) ? "bg-orange-200" : categoryColor()}`} aria-hidden />
                       <div className="min-w-0">

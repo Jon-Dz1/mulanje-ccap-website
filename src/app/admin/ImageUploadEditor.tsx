@@ -207,7 +207,7 @@ export default function ImageUploadEditor({ accept, aspectRatio = 4 / 3, ariaLab
           <DialogDescription className="text-amber-100/70">
             {editing
               ? "Drag to reposition, then adjust the zoom. Position controls zoom in automatically when needed. The preview shows exactly what will be uploaded."
-              : "Would you like to edit this image before uploading, or upload the original as it is?"}
+              : "Images are automatically resized and compressed before saving. Crop the image if needed, or upload it without editing."}
           </DialogDescription>
         </DialogHeader>
         {editing ? <>
@@ -261,7 +261,7 @@ export default function ImageUploadEditor({ accept, aspectRatio = 4 / 3, ariaLab
               Reset crop
             </Button>
           </div>
-          <p className="text-xs text-amber-200/60">The edited crop is saved as a high-quality JPEG.</p>
+          <p className="text-xs text-amber-200/60">The edited crop is converted to an optimized WebP image when saved.</p>
           {error ? <p role="alert" className="text-sm text-red-300">{error}</p> : null}
           <DialogFooter>
             <Button type="button" variant="outline" disabled={processing} onClick={() => { setEditing(false); setError(null); }}>Back</Button>
@@ -278,7 +278,7 @@ export default function ImageUploadEditor({ accept, aspectRatio = 4 / 3, ariaLab
               Edit image
             </Button>
             <Button type="button" disabled={processing} className="bg-orange-600 text-white hover:bg-orange-500" onClick={() => void uploadOriginal()}>
-              {processing ? "Uploading image..." : "Upload original"}
+              {processing ? "Uploading image..." : "Upload without editing"}
             </Button>
           </DialogFooter>
         </>}

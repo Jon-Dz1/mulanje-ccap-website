@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import PageHeader from "../components/PageHeader";
+import MediaImage from "../components/MediaImage";
 import { apiUrl } from "@/lib/apiBase";
 
 type Announcement = {
@@ -105,7 +106,7 @@ export default function Updates() {
         className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-orange-100 bg-white shadow-sm"
       >
         {hasImage ? (
-          <img className="aspect-video w-full bg-orange-50 object-cover" src={item.mediaUrl} alt="" loading="lazy" decoding="async" />
+          <MediaImage className="aspect-video w-full bg-orange-50 object-cover" src={item.mediaUrl} alt="" sizes="(max-width: 640px) 100vw, 33vw" />
         ) : item.mediaUrl && item.mediaType === "video" ? (
           <video className="aspect-video w-full object-cover" controls preload="none" src={item.mediaUrl} />
         ) : (

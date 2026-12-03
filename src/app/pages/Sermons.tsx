@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Calendar, Download, Music2, Pause, Play, User, Volume1, Volume2, VolumeX } from "lucide-react";
 import { useSearchParams } from "react-router";
 import PageHeader from "../components/PageHeader";
+import MediaImage from "../components/MediaImage";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import { apiUrl } from "@/lib/apiBase";
 import { Button } from "../components/ui/button";
@@ -161,7 +162,7 @@ export default function Sermons() {
               ) : null}
             </div>
             <h2 className="text-2xl font-semibold text-slate-900 mb-2">{featuredFromApi.title}</h2>
-            {featuredFromApi.coverImageUrl && featuredFromApi.mediaType !== "video" ? <img src={featuredFromApi.coverImageUrl} alt="" loading="lazy" decoding="async" className="mb-4 max-h-80 w-full rounded-lg object-cover" /> : null}
+            {featuredFromApi.coverImageUrl && featuredFromApi.mediaType !== "video" ? <MediaImage src={featuredFromApi.coverImageUrl} alt="" sizes="(max-width: 768px) 100vw, 768px" className="mb-4 max-h-80 w-full rounded-lg object-cover" /> : null}
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-700 text-sm mb-3">
               <span className="inline-flex items-center gap-2">
                 <User size={16} className="text-slate-500" aria-hidden />
@@ -290,7 +291,7 @@ export default function Sermons() {
 }
 
 function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?: boolean }) {
-  const [quality, setQuality] = useState<"480p" | "720p" | "1080p">("1080p");
+  const [quality, setQuality] = useState<"480p" | "720p" | "1080p">("480p");
   const [volume, setVolume] = useState(1);
   const [playbackError, setPlaybackError] = useState(false);
   const [playerOpen, setPlayerOpen] = useState(false);
@@ -308,7 +309,7 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
       >
         {selected ? (
           sermon.coverImageUrl
-            ? <img className="aspect-[2/1] w-full object-cover" src={sermon.coverImageUrl} alt="" loading="lazy" decoding="async" />
+            ? <MediaImage className="aspect-[2/1] w-full object-cover" src={sermon.coverImageUrl} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
             : <VideoThumbnail title={sermon.title} className="aspect-[2/1] w-full" />
         ) : <span className="flex aspect-[2/1] items-center justify-center text-sm text-white">Video unavailable.</span>}
         <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/35">
@@ -326,7 +327,7 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
       >
         {selected ? (
           sermon.coverImageUrl
-            ? <img className="h-full w-full object-cover" src={sermon.coverImageUrl} alt="" loading="lazy" decoding="async" />
+            ? <MediaImage className="h-full w-full object-cover" src={sermon.coverImageUrl} alt="" sizes="(max-width: 768px) 100vw, 448px" />
             : <VideoThumbnail title={sermon.title} className="h-full w-full" />
         ) : null}
         <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/35">
@@ -363,7 +364,7 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
               controls
               autoPlay
               playsInline
-              preload="auto"
+              preload="metadata"
               crossOrigin="anonymous"
               poster={sermon.coverImageUrl || PAGE_HEADER_IMAGES.sermons}
               onLoadedMetadata={(event) => { event.currentTarget.volume = volume; }}

@@ -6,6 +6,7 @@ import { formatLeaderName, isModeratorRole, LEADERSHIP_ROLES } from "../data/lea
 import { getDailyVerse } from "../data/dailyVerses";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import ProgrammeSpotlights from "../components/ProgrammeSpotlights";
+import MediaImage from "../components/MediaImage";
 import { apiUrl } from "@/lib/apiBase";
 import {
   type CarouselApi,
@@ -344,8 +345,8 @@ export default function Home() {
                     <article key={item.id} className="group relative z-0 aspect-[4/3] overflow-hidden border border-orange-100 bg-stone-900 shadow-sm transition duration-300 ease-out hover:z-10 hover:-translate-y-3 hover:scale-[1.15] hover:shadow-2xl hover:shadow-orange-950/35 motion-reduce:transition-none motion-reduce:hover:transform-none">
                       {coverUrl
                         ? item.mediaType === "video"
-                          ? <video src={coverUrl} controls className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-                          : <img src={coverUrl} alt={item.imageAlt || item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                          ? <video src={coverUrl} poster={item.imageUrl || undefined} controls preload="none" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                          : <MediaImage src={coverUrl} alt={item.imageAlt || item.title} sizes="(max-width: 640px) 100vw, 33vw" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" onError={(event) => { event.currentTarget.style.display = "none"; }} />
                         : <div className="absolute inset-0 bg-orange-950" />}
                       <div className="absolute inset-0 bg-black/55" />
                       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
