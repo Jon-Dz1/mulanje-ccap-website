@@ -42,7 +42,7 @@ const HERO_SLIDES = [
     title: "A community rooted in Christ",
     subtitle: "Join us for Lord's Day worship, prayer, and service alongside neighbours and families.",
     image: {
-      src: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1920&h=1080&fit=crop&q=80",
+      src: "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1600&h=900&q=70",
     },
   },
 ] as const;
@@ -148,6 +148,7 @@ export default function Home() {
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover object-center scale-105 motion-safe:transition-transform duration-700"
                         loading={index === activeHeroIndex ? "eager" : "lazy"}
+                        fetchPriority={index === activeHeroIndex ? "high" : "auto"}
                         decoding="async"
                       />
                     </picture>
@@ -211,11 +212,13 @@ export default function Home() {
             </div>
             <div className="home-image-frame h-[280px] w-full overflow-hidden rounded-2xl border border-orange-100 bg-slate-100 shadow-lg shadow-orange-900/10 sm:h-[320px] lg:h-[360px]">
               <img
-                src="/our-story.png"
+                src="/our-story-1280.jpg"
                 alt="Community members standing together at sunset"
                 className="home-image-zoom block h-full w-full object-cover object-[center_58%]"
                 loading="lazy"
                 decoding="async"
+                width={1280}
+                height={719}
               />
             </div>
           </div>

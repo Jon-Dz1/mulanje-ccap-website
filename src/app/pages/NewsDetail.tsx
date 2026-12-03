@@ -171,7 +171,7 @@ export default function NewsDetail() {
     const imageUrl = story.mediaUrl || story.imageUrl;
     return <Link key={story.id} to={`/news/${story.slug}`} className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
       <div className="relative aspect-[16/9] bg-stone-900">
-        {imageUrl ? story.mediaType === "video" ? <video src={imageUrl} className="h-full w-full object-cover" muted /> : <img src={imageUrl} alt="" className="h-full w-full object-cover transition group-hover:scale-105" loading="lazy" /> : null}
+        {imageUrl ? story.mediaType === "video" ? <video src={imageUrl} className="h-full w-full object-cover" muted preload="none" /> : <img src={imageUrl} alt="" className="h-full w-full object-cover transition group-hover:scale-105" loading="lazy" decoding="async" /> : null}
       </div>
       <div className="p-4">
         <p className="text-xs text-orange-700">{new Date(story.publishedAt).toLocaleDateString()}</p>
@@ -184,9 +184,9 @@ export default function NewsDetail() {
     <article className="bg-white py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="mb-6 text-sm text-orange-700">{new Date(item.publishedAt).toLocaleDateString()}</p>
-        {coverUrl ? item.mediaType === "video" ? <video src={coverUrl} controls className="mb-10 max-h-[36rem] w-full bg-slate-950 object-contain" /> : <img src={coverUrl} alt={item.imageAlt || item.title} className="mb-10 max-h-[36rem] w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}
+        {coverUrl ? item.mediaType === "video" ? <video src={coverUrl} controls preload="metadata" className="mb-10 max-h-[36rem] w-full bg-slate-950 object-contain" /> : <img src={coverUrl} alt={item.imageAlt || item.title} className="mb-10 max-h-[36rem] w-full object-cover" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}
         <section className="mb-8 flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-label="Article author">
-          {item.authorImageUrl ? <img src={item.authorImageUrl} alt="" className="size-14 shrink-0 rounded-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-full bg-orange-100 text-lg font-semibold text-orange-800">{(item.authorName || "Parish team").split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</div>}
+          {item.authorImageUrl ? <img src={item.authorImageUrl} alt="" className="size-14 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-full bg-orange-100 text-lg font-semibold text-orange-800">{(item.authorName || "Parish team").split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</div>}
           <div>
             <p className="font-semibold text-slate-900">{item.authorName ? formatLeaderName(item.authorName, item.authorRole) : "Parish team"}</p>
             {item.authorRole ? <p className="text-sm text-slate-600">{item.authorRole}</p> : null}

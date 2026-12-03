@@ -105,9 +105,9 @@ export default function Updates() {
         className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-orange-100 bg-white shadow-sm"
       >
         {hasImage ? (
-          <img className="aspect-video w-full bg-orange-50 object-cover" src={item.mediaUrl} alt="" />
+          <img className="aspect-video w-full bg-orange-50 object-cover" src={item.mediaUrl} alt="" loading="lazy" decoding="async" />
         ) : item.mediaUrl && item.mediaType === "video" ? (
-          <video className="aspect-video w-full object-cover" controls src={item.mediaUrl} />
+          <video className="aspect-video w-full object-cover" controls preload="none" src={item.mediaUrl} />
         ) : (
           <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-orange-100 text-orange-800" aria-hidden="true">
             <CalendarDays className="size-10" />

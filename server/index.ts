@@ -646,6 +646,25 @@ const galleryItemSchema = z.object({
   sortOrder: z.number().int().default(0),
 });
 
+const optimizedGalleryImageUrls: Record<string, string> = {
+  "/hero-worship.png": "/hero-worship-1037.webp",
+  "/our-story.png": "/our-story-1280.jpg",
+  "/mulanje-mission-primary-school.jpg": "/mulanje-mission-primary-school-optimized.jpg",
+};
+
+function optimizeGalleryFolder<T extends { coverUrl: string; items: Array<{ url: string; thumbUrl: string }> }>(folder: T) {
+  const optimizeImageUrl = (url: string) => optimizedGalleryImageUrls[url] ?? url;
+  return {
+    ...folder,
+    coverUrl: optimizeImageUrl(folder.coverUrl),
+    items: folder.items.map((item) => ({
+      ...item,
+      url: optimizeImageUrl(item.url),
+      thumbUrl: optimizeImageUrl(item.thumbUrl),
+    })),
+  };
+}
+
 const pageContentSchema = z.object({
   slug: z.enum(["home", "about", "give", "contact"]),
   title: z.string().min(1).max(200),
@@ -1723,11 +1742,14 @@ async function buildApp() {
       where: { published: true },
       orderBy: [{ sortOrder: "desc" }, { createdAt: "asc" }],
       include: { items: { where: { published: true }, orderBy: [{ sortOrder: "desc" }, { createdAt: "asc" }] } },
-    })).map((folder) => ({
-      ...folder,
-      imageCount: folder.items.filter((item) => item.kind === "image").length,
-      videoCount: folder.items.filter((item) => item.kind === "video").length,
-    })),
+    })).map((folder) => {
+      const optimizedFolder = optimizeGalleryFolder(folder);
+      return {
+        ...optimizedFolder,
+        imageCount: folder.items.filter((item) => item.kind === "image").length,
+        videoCount: folder.items.filter((item) => item.kind === "video").length,
+      };
+    }),
   }));
 
   app.get("/api/public/pages/:slug", async (req, reply) => {
@@ -2761,7 +2783,7 @@ async function buildApp() {
   });
 
   app.get("/api/admin/gallery/folders", { preHandler: adminPreHandler }, async () => ({
-    items: await prisma.galleryFolder.findMany({ orderBy: [{ sortOrder: "desc" }, { createdAt: "asc" }], include: { items: true } }),
+    items: (await prisma.galleryFolder.findMany({ orderBy: [{ sortOrder: "desc" }, { createdAt: "asc" }], include: { items: true } })).map(optimizeGalleryFolder),
   }));
 
   app.post("/api/admin/gallery/folders", { preHandler: adminPreHandler }, async (req, reply) => {

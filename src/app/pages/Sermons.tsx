@@ -161,7 +161,7 @@ export default function Sermons() {
               ) : null}
             </div>
             <h2 className="text-2xl font-semibold text-slate-900 mb-2">{featuredFromApi.title}</h2>
-            {featuredFromApi.coverImageUrl && featuredFromApi.mediaType !== "video" ? <img src={featuredFromApi.coverImageUrl} alt="" className="mb-4 max-h-80 w-full rounded-lg object-cover" /> : null}
+            {featuredFromApi.coverImageUrl && featuredFromApi.mediaType !== "video" ? <img src={featuredFromApi.coverImageUrl} alt="" loading="lazy" decoding="async" className="mb-4 max-h-80 w-full rounded-lg object-cover" /> : null}
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-700 text-sm mb-3">
               <span className="inline-flex items-center gap-2">
                 <User size={16} className="text-slate-500" aria-hidden />
@@ -177,7 +177,7 @@ export default function Sermons() {
             {featuredFromApi.mediaType === "video" ? (
               <VideoPlayer sermon={featuredFromApi} />
             ) : (
-              <AudioPlayer url={mediaUrl(featuredFromApi.audioUrl)} />
+              <AudioPlayer url={mediaUrl(featuredFromApi.audioUrl)} durationLabel={featuredFromApi.durationLabel} />
             )}
           </div>
         </div>
@@ -233,7 +233,7 @@ export default function Sermons() {
                 <p className="mb-2 min-h-10 line-clamp-2 text-sm leading-5 text-slate-600">{sermon.description}</p>
                 {sermon.sermonNotes ? <details className="mb-2 rounded-lg border border-slate-200 p-2"><summary className="cursor-pointer text-xs font-medium text-slate-800">Sermon notes</summary><p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-slate-600">{sermon.sermonNotes}</p></details> : null}
                 <div className="mt-auto space-y-3">
-                  {isVideo ? <VideoPlayer sermon={sermon} compact /> : <AudioPlayer url={sermon.audioUrl} card />}
+                  {isVideo ? <VideoPlayer sermon={sermon} compact /> : <AudioPlayer url={sermon.audioUrl} durationLabel={sermon.durationLabel} card />}
                   {downloadUrl ? <a href={downloadUrl} download className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"><Download size={16} aria-hidden /> Download {isVideo ? "video" : "audio"}</a> : null}
                 </div>
               </article>
@@ -298,7 +298,6 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
   const sources = { "480p": sermon.video480pUrl, "720p": sermon.video720pUrl, "1080p": sermon.video1080pUrl };
   const available = (["480p", "720p", "1080p"] as const).filter((item) => sources[item]);
   const selected = sources[quality] || sources[available[0]];
-  const thumbnailVideo = sources["480p"] || sources["720p"] || sources["1080p"] || selected;
   return <div className="space-y-3">
     {compact ? (
       <button
@@ -309,8 +308,8 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
       >
         {selected ? (
           sermon.coverImageUrl
-            ? <img className="aspect-[2/1] w-full object-cover" src={sermon.coverImageUrl} alt="" />
-            : <VideoThumbnail src={thumbnailVideo} title={sermon.title} className="aspect-[2/1] w-full" />
+            ? <img className="aspect-[2/1] w-full object-cover" src={sermon.coverImageUrl} alt="" loading="lazy" decoding="async" />
+            : <VideoThumbnail title={sermon.title} className="aspect-[2/1] w-full" />
         ) : <span className="flex aspect-[2/1] items-center justify-center text-sm text-white">Video unavailable.</span>}
         <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/35">
           <span className="flex size-11 items-center justify-center rounded-full bg-white/95 text-orange-700 shadow-lg transition group-hover:scale-110">
@@ -327,8 +326,8 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
       >
         {selected ? (
           sermon.coverImageUrl
-            ? <img className="h-full w-full object-cover" src={sermon.coverImageUrl} alt="" />
-            : <VideoThumbnail src={thumbnailVideo} title={sermon.title} className="h-full w-full" />
+            ? <img className="h-full w-full object-cover" src={sermon.coverImageUrl} alt="" loading="lazy" decoding="async" />
+            : <VideoThumbnail title={sermon.title} className="h-full w-full" />
         ) : null}
         <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/35">
           <span className="flex size-14 items-center justify-center rounded-full bg-white/95 text-orange-700 shadow-lg transition group-hover:scale-110">
@@ -410,62 +409,10 @@ function VideoPlayer({ sermon, compact = false }: { sermon: ApiSermon; compact?:
   </div>;
 }
 
-function VideoThumbnail({ src, title, className }: { src: string; title: string; className: string }) {
-  const [frame, setFrame] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const captureFrame = () => {
-    const video = videoRef.current;
-    if (!video || video.videoWidth === 0 || video.videoHeight === 0) return;
-    try {
-      const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const context = canvas.getContext("2d");
-      if (!context) {
-        setFailed(true);
-        return;
-      }
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      setFrame(canvas.toDataURL("image/jpeg", 0.82));
-    } catch {
-      setFailed(true);
-    }
-  };
-
+function VideoThumbnail({ title, className }: { title: string; className: string }) {
   return (
-    <div className={`relative overflow-hidden bg-slate-200 ${className}`}>
-      {frame ? (
-        <img src={frame} alt="" className="absolute inset-0 size-full object-cover" />
-      ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center text-slate-600">
-          <Play size={24} className="fill-current" aria-hidden />
-          {failed ? <span className="text-xs">Video preview unavailable</span> : <span className="line-clamp-2 text-xs">{title}</span>}
-        </div>
-      )}
-      <video
-        ref={videoRef}
-        className="absolute inset-0 size-full opacity-0"
-        crossOrigin="anonymous"
-        muted
-        playsInline
-        preload="metadata"
-        src={src}
-        onLoadedMetadata={(event) => {
-          const video = event.currentTarget;
-          if (!Number.isFinite(video.duration) || video.duration <= 0.25) {
-            captureFrame();
-            return;
-          }
-          video.currentTime = Math.min(1, video.duration / 10);
-        }}
-        onLoadedData={(event) => {
-          if (!Number.isFinite(event.currentTarget.duration) || event.currentTarget.duration <= 0.25) captureFrame();
-        }}
-        onSeeked={captureFrame}
-        onError={() => setFailed(true)}
-      />
+    <div className={`flex items-center justify-center bg-slate-800 px-4 text-center text-sm text-white/85 ${className}`} aria-hidden="true">
+      {title}
     </div>
   );
 }
@@ -480,7 +427,7 @@ function formatAudioTime(seconds: number) {
     : `${minutes}:${String(remainder).padStart(2, "0")}`;
 }
 
-function AudioPlayer({ url, card = false }: { url: string; card?: boolean }) {
+function AudioPlayer({ url, durationLabel, card = false }: { url: string; durationLabel?: string; card?: boolean }) {
   const [error, setError] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -536,7 +483,7 @@ function AudioPlayer({ url, card = false }: { url: string; card?: boolean }) {
           }}
           className="h-4 min-w-0 flex-1 accent-slate-500 disabled:opacity-50"
         />
-        <span className="w-8 shrink-0 text-[11px] tabular-nums text-slate-600">{formatAudioTime(duration)}</span>
+        <span className="w-8 shrink-0 text-[11px] tabular-nums text-slate-600">{duration ? formatAudioTime(duration) : durationLabel || formatAudioTime(0)}</span>
         <div
           className="relative flex shrink-0 items-center"
           onBlur={(event) => {
@@ -578,7 +525,7 @@ function AudioPlayer({ url, card = false }: { url: string; card?: boolean }) {
         className="sr-only"
         aria-hidden="true"
         tabIndex={-1}
-        preload="metadata"
+        preload="none"
         src={url}
         onLoadedMetadata={(event) => {
           event.currentTarget.volume = volume;
