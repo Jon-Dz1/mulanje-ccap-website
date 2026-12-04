@@ -27,14 +27,11 @@ export default function PageHeader({
       )}
     >
       {imageUrl ? (
-        <img
-          src={imageUrl}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full scale-105 object-cover object-center"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
+        <div
+          className="absolute inset-0 bg-cover bg-center scale-105"
+          style={{ backgroundImage: `url(${imageUrl})` }}
+          role="img"
+          aria-hidden
         />
       ) : null}
       <div

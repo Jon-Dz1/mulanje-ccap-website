@@ -181,38 +181,38 @@ async function main() {
   console.log("Seeded institution leadership roles.");
 
   const folders = [
-    ["worship-sermons", "Worship and sermons", "Lord's Day services, preaching, liturgy, and special worship gatherings.", "/hero-worship-1037.webp"],
+    ["worship-sermons", "Worship and sermons", "Lord's Day services, preaching, liturgy, and special worship gatherings.", "/hero-worship.png"],
     ["community-outreach", "Community and outreach", "Visits, mercy ministry, community projects, and regional witness.", "/mulanje-mission-hospital-campus.jpg"],
-    ["youth-families", "Youth and families", "Sunday school, youth events, guilds, and family fellowship.", "/mulanje-mission-primary-school-optimized.jpg"],
-    ["church-building-history", "Church building and history", "The church buildings, heritage, and story of Mulanje Mission.", "/our-story-1280.jpg"],
+    ["youth-families", "Youth and families", "Sunday school, youth events, guilds, and family fellowship.", "/mulanje-mission-primary-school.jpg"],
+    ["church-building-history", "Church building and history", "The church buildings, heritage, and story of Mulanje Mission.", "/our-story.png"],
   ] as const;
   const seededPhotos: Record<string, string[]> = {
     "worship-sermons": [
-      "/hero-worship-768.webp", "/hero-worship-1037.webp", "/hero-worship-768.jpg",
-      "/mulanje-rainbow-hero-1254.jpg", "/our-story-1280.jpg", "/mulanje-mission-hospital.jpg",
+      "/hero-worship.png", "/hero-worship-1037.webp", "/hero-worship-768.jpg",
+      "/mulanje-rainbow-hero-1254.jpg", "/our-story.png", "/mulanje-mission-hospital.jpg",
       "/mulanje-mission-hospital-campus.jpg", "/mulanje-mission-nursing-college.jpg",
-      "/mulanje-mission-secondary-school.jpg", "/mulanje-mission-primary-school-optimized.jpg",
+      "/mulanje-mission-secondary-school.jpg", "/mulanje-mission-primary-school.jpg",
       "/hero-worship-1037.jpg", "/mulanje-rainbow-hero-768.webp",
     ],
     "community-outreach": [
       "/mulanje-mission-hospital-campus.jpg", "/mulanje-mission-hospital.jpg",
       "/mulanje-mission-nursing-college-detail.jpg", "/mulanje-mission-nursing-college.jpg",
-      "/mulanje-rainbow-hero-1254.jpg", "/our-story-1280.jpg", "/hero-worship-768.webp",
-      "/mulanje-mission-primary-school-optimized.jpg", "/mulanje-mission-secondary-school.jpg",
+      "/mulanje-rainbow-hero-1254.jpg", "/our-story.png", "/hero-worship.png",
+      "/mulanje-mission-primary-school.jpg", "/mulanje-mission-secondary-school.jpg",
       "/hero-worship-768.jpg", "/hero-worship-1037.webp", "/mulanje-rainbow-hero-768.jpg",
     ],
     "youth-families": [
-      "/mulanje-mission-primary-school-optimized.jpg", "/mulanje-mission-secondary-school.jpg",
-      "/mulanje-mission-nursing-college.jpg", "/hero-worship-1037.webp",
-      "/our-story-1280.jpg", "/mulanje-rainbow-hero-1254.jpg",
+      "/mulanje-mission-primary-school.jpg", "/mulanje-mission-secondary-school.jpg",
+      "/mulanje-mission-nursing-college.jpg", "/hero-worship.png",
+      "/our-story.png", "/mulanje-rainbow-hero-1254.jpg",
       "/hero-worship-768.jpg", "/mulanje-mission-hospital-campus.jpg",
       "/mulanje-mission-hospital.jpg", "/mulanje-rainbow-hero-768.webp",
       "/hero-worship-1037.jpg", "/mulanje-mission-nursing-college-detail.jpg",
     ],
     "church-building-history": [
-      "/our-story-1280.jpg", "/hero-worship-768.webp", "/hero-worship-1037.webp",
+      "/our-story.png", "/hero-worship.png", "/hero-worship-1037.webp",
       "/hero-worship-768.jpg", "/mulanje-mission-hospital-campus.jpg",
-      "/mulanje-mission-hospital.jpg", "/mulanje-mission-primary-school-optimized.jpg",
+      "/mulanje-mission-hospital.jpg", "/mulanje-mission-primary-school.jpg",
       "/mulanje-mission-secondary-school.jpg", "/mulanje-mission-nursing-college.jpg",
       "/mulanje-mission-nursing-college-detail.jpg", "/mulanje-rainbow-hero-1254.jpg",
       "/mulanje-rainbow-hero-768.webp",

@@ -58,6 +58,42 @@ function calendarGridStart(month: Date) {
   return gridStart;
 }
 
+function weeklyWorshipEvents(startDate: Date, dayCount: number): ChurchEvent[] {
+  const firstSunday = new Date(startDate);
+  firstSunday.setDate(firstSunday.getDate() + ((7 - firstSunday.getDay()) % 7));
+  const services: ChurchEvent[] = [];
+
+  for (let dayOffset = 0; dayOffset < dayCount; dayOffset += 7) {
+    const date = new Date(firstSunday);
+    date.setDate(firstSunday.getDate() + dayOffset);
+    const dateKey = eventDateKey(date);
+    services.push(
+      {
+        id: `weekly-worship-english-${dateKey}`,
+        title: "Sunday Worship Service (English)",
+        date: dateKey,
+        time: "6:00–8:00 AM",
+        location: "Mulanje Mission CCAP",
+        description: "Weekly English-language worship service.",
+        category: "Worship",
+        imageUrl: "",
+      },
+      {
+        id: `weekly-worship-chichewa-${dateKey}`,
+        title: "Sunday Worship Service (Chichewa)",
+        date: dateKey,
+        time: "8:00–10:00 AM",
+        location: "Mulanje Mission CCAP",
+        description: "Weekly Chichewa-language worship service.",
+        category: "Worship",
+        imageUrl: "",
+      },
+    );
+  }
+
+  return services;
+}
+
 export default function Events() {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -98,7 +134,7 @@ export default function Events() {
 
   const eventsByDate = useMemo(() => {
     const grouped = new Map<string, ChurchEvent[]>();
-    for (const event of events) {
+    for (const event of [...events, ...weeklyWorshipEvents(calendarGridStart(month), 42)]) {
       const date = parseEventDate(event.date);
       if (!date) continue;
       const key = eventDateKey(date);
@@ -117,7 +153,7 @@ export default function Events() {
     });
   }, [month]);
   const selectedEvents = eventsByDate.get(eventDateKey(selectedDate)) ?? [];
-  const upcomingMobileEvents = events
+  const upcomingMobileEvents = [...events, ...weeklyWorshipEvents(today, 42)]
     .map((event) => ({ event, date: parseEventDate(event.date) }))
     .filter((entry): entry is { event: ChurchEvent; date: Date } => entry.date !== null && entry.date >= today)
     .sort((left, right) => left.date.getTime() - right.date.getTime());
@@ -169,7 +205,7 @@ export default function Events() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-lg bg-gradient-to-br from-orange-700 to-amber-900 p-8 text-white md:p-10">
               <p className="mb-3 inline-flex rounded-full bg-white px-3 py-1 text-sm text-orange-700">Featured event</p>
-              {featuredEvent.imageUrl ? <MediaImage src={featuredEvent.imageUrl} alt="" sizes="(max-width: 768px) 100vw, 1120px" className="mb-5 max-h-72 w-full rounded-lg object-cover" /> : null}
+              {featuredEvent.imageUrl ? <img src={featuredEvent.imageUrl} alt="" className="mb-5 max-h-72 w-full rounded-lg object-cover" /> : null}
               <h2 className="mb-4 text-3xl font-semibold md:text-4xl">{featuredEvent.title}</h2>
               <div className="mb-5 grid gap-3 md:grid-cols-3">
                 <p className="flex items-center gap-2"><CalendarDays size={18} aria-hidden />{formatEventDate(featuredEvent.date)}</p>
@@ -302,7 +338,7 @@ export default function Events() {
               <div className="grid gap-3">
                 {selectedEvents.map((event) => (
                   <article key={event.id} className="rounded-lg border border-slate-200 p-4">
-                    {event.imageUrl ? <MediaImage src={event.imageUrl} alt="" sizes="(max-width: 768px) 100vw, 33vw" className="mb-4 max-h-48 w-full rounded-md object-cover" /> : null}
+                    {event.imageUrl ? <img src={event.imageUrl} alt="" className="mb-4 max-h-48 w-full rounded-md object-cover" loading="lazy" /> : null}
                     <div className="flex items-start gap-3">
                       <span className={`mt-1.5 size-3 shrink-0 rounded-sm ${isWeeklyWorshipEvent(event) ? "bg-orange-200" : categoryColor()}`} aria-hidden />
                       <div className="min-w-0">

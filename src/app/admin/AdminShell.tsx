@@ -1,29 +1,13 @@
-import { useEffect, useState } from "react";
-import { Link, Outlet } from "react-router";
+import { useEffect } from "react";
+import { Outlet } from "react-router";
 import ScrollToTop from "../components/ScrollToTop";
 
 const DESKTOP_ADMIN_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
 
 export default function AdminShell() {
-  const [desktopAvailable, setDesktopAvailable] = useState(false);
-
   useEffect(() => {
     document.body.classList.add("admin-shell");
     return () => document.body.classList.remove("admin-shell");
-  }, []);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(DESKTOP_ADMIN_QUERY);
-    const updateDeviceAccess = () => setDesktopAvailable(mediaQuery.matches);
-    updateDeviceAccess();
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", updateDeviceAccess);
-      return () => mediaQuery.removeEventListener("change", updateDeviceAccess);
-    }
-
-    mediaQuery.addListener(updateDeviceAccess);
-    return () => mediaQuery.removeListener(updateDeviceAccess);
   }, []);
 
   return (

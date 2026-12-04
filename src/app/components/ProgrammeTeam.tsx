@@ -1,6 +1,5 @@
 import { UserRound } from "lucide-react";
 import { apiUrl } from "@/lib/apiBase";
-import MediaImage from "./MediaImage";
 import type { ProgrammePerson } from "../data/programmePeople";
 import { formatLeaderName } from "../data/leadership";
 
@@ -24,7 +23,7 @@ export default function ProgrammeTeam({ people, intro }: ProgrammeTeamProps) {
             <article key={`${person.role}-${person.name}`} className="grid gap-5 border-y border-orange-100 bg-white p-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center">
               <div className="flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden bg-orange-50 px-3 text-orange-700">
                 {person.imageUrl
-                  ? <MediaImage src={person.imageUrl.startsWith("/media/") ? apiUrl(person.imageUrl) : person.imageUrl} alt={person.name} sizes="(max-width: 640px) 25vw, 128px" className="h-full w-full object-cover" />
+                  ? <img src={person.imageUrl.startsWith("/media/") ? apiUrl(person.imageUrl) : person.imageUrl} alt={person.name} loading="lazy" className="h-full w-full object-cover" />
                   : <UserRound className="size-14" strokeWidth={1.25} aria-hidden />}
               </div>
               <div>

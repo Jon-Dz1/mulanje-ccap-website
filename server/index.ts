@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { createReadStream, createWriteStream } from "node:fs";
+import { createWriteStream } from "node:fs";
 import { randomBytes, randomInt } from "node:crypto";
 import { mkdir, stat, unlink } from "node:fs/promises";
 import { extname, resolve } from "node:path";
@@ -15,6 +15,7 @@ import multipart from "@fastify/multipart";
 import rateLimit from "@fastify/rate-limit";
 import fastifyStatic from "@fastify/static";
 import ffmpegPath from "ffmpeg-static";
+import sharp from "sharp";
 import { ZipArchive } from "archiver";
 import { z } from "zod";
 import { Prisma } from "./generated/prisma-v3";
@@ -24,7 +25,6 @@ import { hashPassword, verifyPassword } from "./lib/password";
 import { createOpaqueToken, hashToken } from "./lib/sessionToken";
 import { sanitizePlainText } from "./lib/sanitize";
 import { writeAudit } from "./lib/audit";
-import { createVideoPoster, optimizeImage, transcodeAudio, transcodeVideo } from "./lib/mediaProcessing";
 import { DEFAULT_PROGRAMME_PAGES } from "../src/app/data/programmeDefaults";
 import { normalizeLeaderName } from "../src/app/lib/leaderNames";
 import { isValidMalawiPhone } from "../src/app/lib/malawiPhone";
@@ -43,10 +43,8 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".m4a", ".wav", ".ogg", ".webm"]);
 const VIDEO_EXTENSIONS = new Set([".mp4", ".m4v", ".mov", ".webm", ".mkv"]);
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp"]);
 const NEWS_MEDIA_MAX_BYTES = 100_000_000;
-const SERMON_COVER_MAX_BYTES = 10_000_000;
+const SERMON_COVER_MAX_BYTES = 2_000_000;
 const LEADERSHIP_IMAGE_MAX_BYTES = 10_000_000;
-const GALLERY_IMAGE_MAX_BYTES = 10_000_000;
-const GALLERY_VIDEO_MAX_BYTES = 100_000_000;
 const LEADERSHIP_IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/webp"]);
 const require = createRequire(import.meta.url);
 const nodemailer = require("nodemailer") as {
@@ -383,8 +381,40 @@ function formatMediaDuration(seconds: number) {
 }
 
 async function probeAudio(source: string) {
-  const executable = ffmpegPath;
-  if (!executable) throw new Error("FFmpeg is unavailable");
+  if (!ffmpegPath) throw new Error("FFmpeg is unavailable");
+  await new Promise<void>((resolvePromise, reject) => {
+    const process = spawn(ffmpegPath, ["-hide_banner", "-i", source, "-t", "0.01", "-f", "null", "-"], { stdio: ["ignore", "ignore", "pipe"] });
+    let stderr = "";
+    process.stderr?.on("data", (chunk) => {
+      stderr += chunk.toString();
+      if (stderr.length > 20_000) stderr = stderr.slice(-20_000);
+    });
+    process.once("error", reject);
+    process.once("exit", (code) => code === 0 ? resolvePromise() : reject(new Error("The audio file could not be read")));
+  });
+  return new Promise<string>((resolvePromise, reject) => {
+    const process = spawn(ffmpegPath, ["-hide_banner", "-i", source], { stdio: ["ignore", "ignore", "pipe"] });
+    let stderr = "";
+    process.stderr?.on("data", (chunk) => { stderr += chunk.toString(); });
+    process.once("error", reject);
+    process.once("exit", (code) => {
+      if (code !== 0 && !stderr.includes("Duration:")) {
+        reject(new Error("The audio file could not be read"));
+        return;
+      }
+      const match = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(stderr);
+      if (!match) {
+        reject(new Error("The audio file could not be read"));
+        return;
+      }
+      const seconds = Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]);
+      resolvePromise(Number.isFinite(seconds) && seconds > 0 ? formatMediaDuration(seconds) : "");
+    });
+  });
+}
+
+async function transcodeVideo(source: string, destination: string, height: 480 | 720 | 1080) {
+  if (!ffmpegPath) throw new Error("FFmpeg is unavailable");
   await new Promise<void>((resolvePromise, reject) => {
     const process = spawn(executable, ["-hide_banner", "-i", source, "-t", "0.01", "-f", "null", "-"], { stdio: ["ignore", "ignore", "pipe"] });
     let stderr = "";
@@ -1136,24 +1166,50 @@ async function buildApp() {
     part.value.file.on("limit", () => { tooLarge = true; });
 
     try {
-      await pipelineAsync(part.value.file, createWriteStream(source));
-      if (part.value.file.truncated || tooLarge) {
-        await unlink(source).catch(() => undefined);
-        return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
-      }
-      uploadedBytes = Number((await stat(source)).size);
-      if (uploadedBytes > UPLOAD_MEDIA_MAX_BYTES) {
-        await unlink(source).catch(() => undefined);
-        return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
-      }
-      if (mediaType === "video") {
-        const variantUrls: string[] = [];
-        for (const height of [480, 720, 1080] as const) {
-          const variantName = `${stem}-${height}p.mp4`;
-          const variantPath = resolve(mediaRoot, variantName);
-          outputPaths.push(variantPath);
-          await transcodeVideo(source, variantPath, ffmpegPath, height);
-          variantUrls.push(mediaUploadUrl(variantName));
+      for await (const part of parts) {
+        if (part.type !== "file") continue;
+        const extension = extname(part.filename).toLowerCase();
+        if (AUDIO_EXTENSIONS.has(extension)) mediaType = "audio";
+        else if (VIDEO_EXTENSIONS.has(extension)) mediaType = "video";
+        else return reply.code(400).send({ error: "Unsupported media format" });
+
+        const filename = `${Date.now()}-${crypto.randomUUID()}${extension}`;
+        const destination = resolve(mediaRoot, filename);
+        await pipelineAsync(part.file, createWriteStream(destination));
+        if (part.file.truncated) {
+          await unlink(destination).catch(() => undefined);
+          return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
+        }
+        uploadedBytes = Number((await stat(destination)).size);
+        if (uploadedBytes > UPLOAD_MEDIA_MAX_BYTES) {
+          await unlink(destination).catch(() => undefined);
+          return reply.code(413).send({ error: "Media files must be 200 MB or smaller" });
+        }
+        const configuredBase = config.MEDIA_PUBLIC_BASE_URL.replace(/\/$/, "");
+        const base = configuredBase || `${req.protocol}://${req.headers.host}`;
+        if (mediaType === "video") {
+          const stem = filename.replace(extension, "");
+          const variantUrls = await Promise.all([480, 720, 1080].map(async (height) => {
+            const variantName = `${stem}-${height}p.mp4`;
+            const variantPath = resolve(mediaRoot, variantName);
+            try {
+              await transcodeVideo(destination, variantPath, height as 480 | 720 | 1080);
+            } catch (error) {
+              await unlink(variantPath).catch(() => undefined);
+              throw error;
+            }
+            return `${base}/media/${variantName}`;
+          }));
+          variants = { source: `${base}/media/${filename}`, video480pUrl: variantUrls[0], video720pUrl: variantUrls[1], video1080pUrl: variantUrls[2] };
+          uploadedUrl = variants.source;
+        } else {
+          try {
+            durationLabel = await probeAudio(destination);
+          } catch {
+            await unlink(destination).catch(() => undefined);
+            return reply.code(400).send({ error: "The audio file could not be read. Choose a valid MP3 or M4A file." });
+          }
+          uploadedUrl = `${base}/media/${filename}`;
         }
         variants = {
           source: mediaUploadUrl(sourceFilename),
@@ -1199,6 +1255,56 @@ async function buildApp() {
 
   app.post("/api/admin/sermon-cover-upload", { preHandler: adminPreHandler }, async (req, reply) => {
     const parts = req.parts({ limits: { fileSize: SERMON_COVER_MAX_BYTES, files: 1 } });
+    const part = await parts.next();
+    if (part.done || part.value.type !== "file") {
+      return reply.code(400).send({ error: "Choose a sermon cover image" });
+    }
+
+    const extension = extname(part.value.filename).toLowerCase();
+    if (![".jpg", ".jpeg", ".png", ".webp"].includes(extension)) {
+      return reply.code(400).send({ error: "Choose a JPG, PNG, or WebP image" });
+    }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(part.value.mimetype)) {
+      return reply.code(400).send({ error: "Choose a JPG, PNG, or WebP image" });
+    }
+
+    const filename = `sermon-cover-${Date.now()}-${crypto.randomUUID()}${extension}`;
+    const destination = resolve(mediaRoot, filename);
+    let tooLarge = false;
+    part.value.file.on("limit", () => { tooLarge = true; });
+    try {
+      await pipelineAsync(part.value.file, createWriteStream(destination));
+      if (part.value.file.truncated) {
+        await unlink(destination).catch(() => undefined);
+        return reply.code(413).send({ error: "Cover images must be 2 MB or smaller" });
+      }
+      const bytes = Number((await stat(destination)).size);
+      if (bytes > SERMON_COVER_MAX_BYTES) {
+        await unlink(destination).catch(() => undefined);
+        return reply.code(413).send({ error: "Cover images must be 2 MB or smaller" });
+      }
+
+      const base = config.MEDIA_PUBLIC_BASE_URL.replace(/\/$/, "") || `${req.protocol}://${req.headers.host}`;
+      const url = config.MEDIA_PUBLIC_BASE_URL ? `${base}/media/${filename}` : `/media/${filename}`;
+      const admin = (req as AuthedRequest).adminUser!;
+      await writeAudit(prisma, {
+        adminId: admin.id,
+        action: "upload",
+        entity: "SermonCover",
+        meta: JSON.stringify({ bytes }),
+        ip: req.ip,
+      });
+      return { url, mediaType: "image" as const };
+    } catch (error) {
+      req.log.error(error);
+      await unlink(destination).catch(() => undefined);
+      if (tooLarge) return reply.code(413).send({ error: "Cover images must be 2 MB or smaller" });
+      return reply.code(400).send({ error: "The cover image could not be uploaded" });
+    }
+  });
+
+  app.post("/api/admin/news-media-upload", { preHandler: adminPreHandler }, async (req, reply) => {
+    const parts = req.parts();
     const part = await parts.next();
     if (part.done || part.value.type !== "file") {
       return reply.code(400).send({ error: "Choose a sermon cover image" });
@@ -1689,6 +1795,7 @@ async function buildApp() {
     const [total, rows] = await Promise.all([
       prisma.sermonRecording.count(),
       prisma.sermonRecording.findMany({
+        where,
         orderBy: [{ dateLabel: "desc" }, { createdAt: "desc" }, { sortOrder: "desc" }],
         skip: (page - 1) * limit,
         take: limit,
@@ -1764,7 +1871,7 @@ async function buildApp() {
   app.get("/api/public/programmes", async () => {
     await ensureProgrammeDefaults();
     const items = await prisma.programmePage.findMany({
-      where: { deleted: false },
+      where: { published: true, deleted: false },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     });
     return { items: items.map(publicProgrammePage) };
@@ -1774,7 +1881,7 @@ async function buildApp() {
     await ensureProgrammeDefaults();
     const { slug } = req.params as { slug: string };
     const page = await prisma.programmePage.findFirst({
-      where: { slug, deleted: false },
+      where: { slug, published: true, deleted: false, status: { not: "Coming Soon" } },
     });
     if (!page) return reply.code(404).send({ error: "Programme not found" });
     return publicProgrammePage(page);
@@ -1927,6 +2034,10 @@ async function buildApp() {
 
   app.get("/api/public/announcements/archive", async () => ({
     items: (await prisma.announcement.findMany({
+      where: {
+        published: true,
+        publishedAt: { lte: new Date() },
+      },
       orderBy: [{ publishedAt: "desc" }, { sortOrder: "desc" }],
     })).map((item) => ({ ...item, mediaUrl: publicMediaUrl(item.mediaUrl) })),
   }));
@@ -2009,9 +2120,12 @@ async function buildApp() {
         if (mailTransporter) {
           const mainAdminId = await getMainAdminId();
           const pastoralMembers = await prisma.admin.findMany({
-            where: mainAdminId
-              ? { OR: [{ id: mainAdminId }, { isPastoralTeam: true }] }
-              : { isPastoralTeam: true },
+            where: {
+              OR: [
+                { id: mainAdminId },
+                { isPastoralTeam: true },
+              ],
+            },
             select: { email: true },
           });
           const recipients = [...new Set(pastoralMembers.map((member) => member.email.trim()).filter((email) => z.string().email().safeParse(email).success))];
@@ -2509,10 +2623,9 @@ async function buildApp() {
     if (!IMAGE_EXTENSIONS.has(extension) || !LEADERSHIP_IMAGE_MIME_TYPES.has(part.value.mimetype)) {
       return reply.code(400).send({ error: "Choose a JPG, PNG, GIF, or WebP image" });
     }
-    const stem = `leadership-${Date.now()}-${crypto.randomUUID()}`;
-    const filename = `${stem}.webp`;
+    const filename = `leadership-${Date.now()}-${crypto.randomUUID()}.webp`;
     const destination = resolve(mediaRoot, filename);
-    const source = resolve(mediaRoot, `${stem}.upload${extension}`);
+    const source = resolve(mediaRoot, `${filename}.upload${extension}`);
     let tooLarge = false;
     part.value.file.on("limit", () => { tooLarge = true; });
     try {
@@ -2526,9 +2639,9 @@ async function buildApp() {
         await unlink(source).catch(() => undefined);
         return reply.code(413).send({ error: "Leadership images must be 10 MB or smaller" });
       }
-      await optimizeImage(source, destination, { width: 800, height: 800, quality: 80, fit: "cover" });
+      await sharp(source).rotate().resize(800, 800, { fit: "cover" }).webp({ quality: 85 }).toFile(destination);
       await unlink(source);
-      const url = mediaUploadUrl(filename);
+      const url = `/media/${filename}`;
       const admin = (req as AuthedRequest).adminUser!;
       await writeAudit(prisma, { adminId: admin.id, action: "upload", entity: "LeadershipImage", meta: JSON.stringify({ bytes, optimizedBytes: Number((await stat(destination)).size) }), ip: req.ip });
       return { url, mediaType: "image" as const };

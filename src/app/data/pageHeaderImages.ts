@@ -11,8 +11,9 @@ export const PAGE_HEADER_IMAGES = {
   events:
     "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1440&h=480&q=70",
   ministries:
-    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1440&h=480&q=70",
-  gallery: "/hero-worship-1037.jpg",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=640&fit=crop&q=80",
+  gallery:
+    "/hero-worship.png",
   give:
     "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1440&h=480&q=70",
   contact:

@@ -402,7 +402,7 @@ export default function AdminSermons() {
 
   async function uploadCover(file: File) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG, or WebP image.");
-    if (file.size > 10 * 1024 * 1024) throw new Error("Cover images must be 10 MB or smaller.");
+    if (file.size > 2 * 1024 * 1024) throw new Error("Cover images must be 2 MB or smaller.");
     setUploading("cover");
     try {
       const body = new FormData();
@@ -655,7 +655,7 @@ export default function AdminSermons() {
           <div className="space-y-2 sm:col-span-2">
             <Label className="text-amber-100/90">Cover image or thumbnail (optional)</Label>
             <ImageUploadEditor accept="image/jpeg,image/png,image/webp" disabled={!!uploading || saving} ariaLabel="Upload sermon cover image" onFileReady={uploadCover} className="block w-full text-xs text-amber-200/75 file:mr-3 file:rounded-md file:border-0 file:bg-orange-700 file:px-3 file:py-2 file:text-white" />
-            <p className="text-xs text-amber-200/70">JPG, PNG, or WebP · up to 10 MB (optimized automatically)</p>
+            <p className="text-xs text-amber-200/70">JPG, PNG, or WebP · up to 2 MB</p>
             {form.coverImageUrl ? <div className="space-y-2"><img src={resolveMediaUrl(form.coverImageUrl)} alt="Sermon cover preview" className="max-h-48 w-full rounded-md border border-orange-900/40 object-cover" /><Button type="button" variant="destructiveOutline" size="sm" onClick={() => setForm((current) => ({ ...current, coverImageUrl: "" }))}>Remove cover image</Button></div> : null}
           </div>
         </div>

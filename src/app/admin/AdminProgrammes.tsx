@@ -191,13 +191,12 @@ export default function AdminProgrammes() {
       const response = await fetch(apiUrl("/api/admin/news-media-upload"), { method: "POST", credentials: "include", body });
       const result = await response.json().catch(() => ({})) as { url?: string; mediaType?: string; error?: string };
       if (!response.ok || !result.url || result.mediaType !== "image") throw new Error(result.error ?? "Image upload failed.");
-      const imageUrl = result.url;
       setForm((current) => {
-        if (target.type === "cover") return { ...current, image: imageUrl };
+        if (target.type === "cover") return { ...current, image: result.url! };
         if (target.type === "photo") {
-          return { ...current, photos: current.photos.map((photo, index) => index === target.index ? { ...photo, src: imageUrl } : photo) };
+          return { ...current, photos: current.photos.map((photo, index) => index === target.index ? { ...photo, src: result.url! } : photo) };
         }
-        return { ...current, team: current.team.map((person, index) => index === target.index ? { ...person, imageUrl } : person) };
+        return { ...current, team: current.team.map((person, index) => index === target.index ? { ...person, imageUrl: result.url! } : person) };
       });
       setMsg("Image uploaded. Save the programme to keep it.");
     } catch (cause) {

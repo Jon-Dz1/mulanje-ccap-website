@@ -2,18 +2,12 @@ import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, UserRound } from "lucide-react";
 import PageHeader from "../components/PageHeader";
-import MediaImage from "../components/MediaImage";
 import { Button } from "../components/ui/button";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
-import { formatLeaderName, getLeadershipDisplayTitle, getLeaderPhotoPositionClass } from "../data/leadership";
+import { formatLeaderName, getLeadershipPagePeople, getLeadershipDisplayTitle, getLeaderPhotoPositionClass, LEADERSHIP_ROLES } from "../data/leadership";
 import { apiUrl } from "@/lib/apiBase";
 
-type PublicLeader = {
-  id: string;
-  name: string;
-  title: string;
-  position: string;
-  imageUrl: string;
+type PublicLeader = typeof LEADERSHIP_ROLES[number] & {
   category?: string;
   contactEmail?: string;
   contactPhone?: string;
@@ -30,18 +24,14 @@ function getCategoryHeading(category: string): string {
 }
 
 export default function Leadership() {
-  const [people, setPeople] = useState<PublicLeader[]>([]);
-  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [people, setPeople] = useState<PublicLeader[]>(getLeadershipPagePeople(LEADERSHIP_ROLES));
 
   useEffect(() => {
     const controller = new AbortController();
     fetch(apiUrl("/api/public/leadership"), { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("leadership"))))
       .then((data: { items: PublicLeader[] }) => {
-        if (controller.signal.aborted) return;
-        if (!Array.isArray(data.items)) throw new Error("Invalid leadership response");
-        setPeople(data.items);
-        setStatus("ready");
+        if (data.items.length > 0) setPeople(getLeadershipPagePeople(data.items));
       })
       .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
     return () => controller.abort();
@@ -69,16 +59,13 @@ export default function Leadership() {
         }
       />
 
-      {status === "loading" ? <p role="status" className="bg-white py-12 text-center text-slate-600">Loading leadership...</p> : null}
-      {status === "unavailable" ? <p role="alert" className="bg-white py-12 text-center text-slate-600">Leadership information is temporarily unavailable.</p> : null}
-      {status === "ready" && groups.length === 0 ? (
+      {groups.length === 0 ? (
         <section className="bg-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-center text-slate-600">There are no leadership records to display.</p>
+            <p className="text-center text-slate-600">There are no additional leadership roles to display at this time.</p>
           </div>
         </section>
-      ) : null}
-      {status === "ready" ? groups.map(([category, group], index) => {
+      ) : groups.map(([category, group], index) => {
         const isLastGroup = index === groups.length - 1;
         return (
           <section key={category} className={`${index % 2 === 0 ? "bg-white" : "bg-[#FFF7ED]"} py-16`}>
@@ -93,7 +80,7 @@ export default function Leadership() {
                     className="flex w-full flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
                   >
                     <div className="flex h-[200px] items-center justify-center overflow-hidden bg-orange-50">
-                      {person.imageUrl ? <MediaImage src={person.imageUrl} alt={person.name || person.title} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className={`h-full w-full object-cover ${getLeaderPhotoPositionClass(person.name)}`} /> : <UserRound className="size-14 text-orange-400" strokeWidth={1.5} aria-hidden />}
+                      {person.imageUrl ? <img src={person.imageUrl} alt={person.name || person.title} className={`h-full w-full object-cover ${getLeaderPhotoPositionClass(person.name)}`} loading="lazy" /> : <UserRound className="size-14 text-orange-400" strokeWidth={1.5} aria-hidden />}
                     </div>
                     <div className="p-6 flex flex-col flex-1">
                       <h3 className="mb-1 text-xl font-semibold text-slate-900">{person.name ? formatLeaderName(person.name, person.title, person.position) : getLeadershipDisplayTitle(person.title)}</h3>
@@ -118,7 +105,7 @@ export default function Leadership() {
             </div>
           </section>
         );
-      }) : null}
+      })}
     </div>
   );
 }

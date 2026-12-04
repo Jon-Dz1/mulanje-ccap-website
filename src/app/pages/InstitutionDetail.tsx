@@ -454,18 +454,14 @@ export default function InstitutionDetail() {
                 src="/mulanje-mission-secondary-school.jpg"
                 alt="Mulanje Mission Community Day Secondary School"
                 className="h-full w-full object-cover"
-                loading="lazy"
-                decoding="async"
               />
             </div>
           ) : institutionSlug === "mulanje-mission-primary-school" ? (
             <div className="h-full overflow-hidden rounded-xl border border-orange-200 bg-orange-50">
               <img
-                src="/mulanje-mission-primary-school-optimized.jpg"
+                src="/mulanje-mission-primary-school.jpg"
                 alt="Mulanje Mission Primary School"
                 className="h-full w-full object-cover"
-                loading="lazy"
-                decoding="async"
               />
             </div>
           ) : institutionDetailsCard}

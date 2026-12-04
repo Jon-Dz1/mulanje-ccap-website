@@ -2,25 +2,20 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { apiUrl } from "@/lib/apiBase";
-import MediaImage from "../components/MediaImage";
 import PageHeader from "../components/PageHeader";
-import type { ProgrammePageContent } from "../data/programmeDefaults";
+import { DEFAULT_PROGRAMME_PAGES, type ProgrammePageContent } from "../data/programmeDefaults";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 
 export default function Programmes() {
-  const [programmes, setProgrammes] = useState<ProgrammePageContent[]>([]);
-  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [programmes, setProgrammes] = useState(DEFAULT_PROGRAMME_PAGES);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
     fetch(apiUrl("/api/public/programmes"), { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("programmes")))
-      .then((data: { items: ProgrammePageContent[] }) => {
-        if (controller.signal.aborted) return;
-        setProgrammes(data.items);
-        setStatus("ready");
-      })
-      .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
+      .then((data: { items: ProgrammePageContent[] }) => setProgrammes(data.items))
+      .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
   }, []);
 
@@ -32,8 +27,7 @@ export default function Programmes() {
         imageUrl={PAGE_HEADER_IMAGES.ministries}
         className="text-center [&_h1]:mx-auto [&_p]:mx-auto"
       />
-      {status === "loading" ? <p role="status" className="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Loading live projects…</p> : null}
-      {status === "unavailable" ? <p role="alert" className="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Projects are temporarily unavailable because the live project content could not be loaded. Please try again later.</p> : null}
+      {error ? <p role="status" className="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">Projects could not be refreshed. Showing the saved site copy for now.</p> : null}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
@@ -41,27 +35,37 @@ export default function Programmes() {
             <h2 className="text-3xl font-semibold text-slate-900">Programmes that change lives</h2>
           </div>
           <div>
-            {status === "ready" ? programmes.map((programme, index) => (
+            {programmes.filter((programme) => programme.status !== "Coming Soon").map((programme, index) => (
               <article key={programme.slug} className={`relative left-1/2 w-screen -translate-x-1/2 py-12 ${index % 2 === 1 ? "bg-[#FFF7ED]" : "bg-white"}`}>
                 <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
                   {programme.image ? (
                     <div className={`aspect-[5/3] max-h-[300px] overflow-hidden bg-slate-100 ${index % 2 === 1 ? "md:order-2" : ""}`}>
-                      <MediaImage src={programme.image.startsWith("/media/") ? apiUrl(programme.image) : programme.image} alt="" sizes="(max-width: 768px) 100vw, 50vw" className={`h-full w-full object-cover ${index === 0 ? "object-[center_20%]" : ""}`} />
+                      <img src={programme.image.startsWith("/media/") ? apiUrl(programme.image) : programme.image} alt="" loading="lazy" className={`h-full w-full object-cover ${index === 0 ? "object-[center_20%]" : ""}`} />
                     </div>
                   ) : null}
                   <div className={`${programme.status !== "Coming Soon" && index % 2 === 1 ? "md:order-1" : ""}`}>
-                    <h2 className="text-2xl font-semibold leading-snug text-slate-900 sm:text-3xl">{programme.title}</h2>
+                    <h2 className="text-2xl font-semibold leading-snug text-slate-900 sm:text-3xl">{({
+                      "Disability-Inclusive Livelihoods Programme": "Disability-inclusive livelihoods",
+                      "Widows' Enterprise Groups": "Widows' enterprise groups",
+                      "Beekeeping Training": "Beekeeping training",
+                    } as Record<string, string>)[programme.title] ?? programme.title}</h2>
                     <div className="mt-4 max-w-xl space-y-3 leading-relaxed text-slate-700">
-                      <p>{programme.summary || programme.description[0] || programme.subtitle}</p>
+                      {({
+                        "disability-inclusive-livelihoods": ["This programme provides accessible learning and practical livelihood support for Deaf and visually impaired people in Mulanje."],
+                        "widows-enterprise-groups": ["Widows form enterprise groups and receive start-up support to build small businesses that strengthen family livelihoods."],
+                        "beekeeping-training": ["Community groups receive practical beekeeping training and begin managing hives as a shared source of income."],
+                        "community-initiatives": ["New community initiatives are being developed. Details will be shared as plans are confirmed."],
+                      } as Record<string, string[]>)[programme.slug] ?? programme.description.slice(0, 1).map((paragraph) => paragraph)}
                     </div>
-                    <Link to={`/programmes/${programme.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-900">{programme.status === "Coming Soon" ? "Learn more" : "View programme"} <ArrowRight className="size-4" aria-hidden /></Link>
+                    {programme.status !== "Coming Soon" ? <Link to={`/programmes/${programme.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-900">View {({
+                      "disability-inclusive-livelihoods": "livelihoods programme",
+                      "widows-enterprise-groups": "widows' programme",
+                      "beekeeping-training": "beekeeping programme",
+                    } as Record<string, string>)[programme.slug] ?? "programme"} <ArrowRight className="size-4" aria-hidden /></Link> : null}
                   </div>
                 </div>
               </article>
-            )) : null}
-            {status === "ready" && programmes.length === 0
-              ? <p role="status" className="py-8 text-center text-slate-700">No published projects are available right now.</p>
-              : null}
+            ))}
           </div>
         </div>
       </section>

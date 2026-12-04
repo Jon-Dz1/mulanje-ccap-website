@@ -8,7 +8,7 @@ import { formatLeaderName } from "../data/leadership";
 import { apiUrl } from "@/lib/apiBase";
 import { useSiteSettings } from "../site";
 
-type InlineMedia = { id?: string; url: string; mediaType: "image" | "video" | "audio"; caption: string; afterParagraph?: number; posterUrl?: string };
+type InlineMedia = { id?: string; url: string; mediaType: "image" | "video" | "audio"; caption: string; afterParagraph?: number };
 type NewsItem = { title: string; authorName: string; authorRole: string; authorImageUrl: string; content: string; imageUrl: string; imageAlt: string; mediaType: "" | "image" | "video"; mediaUrl: string; inlineMedia: string; tags: string; serviceTitle: string; serviceDate: string; serviceWhatToBring: string; serviceLocation: string; publishedAt: string };
 type DiscoveryStory = { id: string; title: string; slug: string; publishedAt: string; imageUrl: string; mediaType: "" | "image" | "video"; mediaUrl: string };
 type NewsDiscovery = { relatedMinistryTag: string | null; relatedItems: DiscoveryStory[]; previousItem: DiscoveryStory | null; nextItem: DiscoveryStory | null };
@@ -104,10 +104,10 @@ export default function NewsDetail() {
     return (
       <figure key={media.url}>
         {media.mediaType === "video"
-          ? <video src={media.url} poster={media.posterUrl} controls preload="none" className="w-full" />
+          ? <video src={media.url} controls className="w-full" />
           : media.mediaType === "audio"
-            ? <audio src={media.url} controls preload="none" className="w-full" />
-            : <MediaImage src={media.url} alt={caption} sizes="(max-width: 768px) 100vw, 768px" className="w-full" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
+            ? <audio src={media.url} controls preload="metadata" className="w-full" />
+            : <img src={media.url} alt={caption} className="w-full" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
         {caption ? <figcaption className="mt-2 text-sm text-slate-500">{caption}</figcaption> : null}
       </figure>
     );
@@ -133,7 +133,7 @@ export default function NewsDetail() {
         if (node.tagName === "IMG") {
           const src = node.getAttribute("src") ?? "";
           return /^(https?:|\/)/i.test(src)
-            ? <MediaImage key={key} src={src} alt={node.getAttribute("alt") ?? ""} sizes="(max-width: 768px) 100vw, 768px" className="my-6 max-h-[36rem] max-w-full object-contain" />
+            ? <img key={key} src={src} alt={node.getAttribute("alt") ?? ""} className="my-6 max-h-[36rem] max-w-full object-contain" loading="lazy" />
             : null;
         }
         const props: Record<string, string> = {};
@@ -185,7 +185,7 @@ export default function NewsDetail() {
     <article className="bg-white py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="mb-6 text-sm text-orange-700">{new Date(item.publishedAt).toLocaleDateString()}</p>
-        {coverUrl ? item.mediaType === "video" ? <video src={coverUrl} poster={item.imageUrl || undefined} controls preload="none" className="mb-10 max-h-[36rem] w-full bg-slate-950 object-contain" /> : <MediaImage src={coverUrl} alt={item.imageAlt || item.title} sizes="(max-width: 768px) 100vw, 768px" className="mb-10 max-h-[36rem] w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}
+        {coverUrl ? item.mediaType === "video" ? <video src={coverUrl} controls className="mb-10 max-h-[36rem] w-full bg-slate-950 object-contain" /> : <img src={coverUrl} alt={item.imageAlt || item.title} className="mb-10 max-h-[36rem] w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null}
         <section className="mb-8 flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-label="Article author">
           {item.authorImageUrl ? <MediaImage src={item.authorImageUrl} alt="" sizes="56px" className="size-14 shrink-0 rounded-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-full bg-orange-100 text-lg font-semibold text-orange-800">{(item.authorName || "Parish team").split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</div>}
           <div>

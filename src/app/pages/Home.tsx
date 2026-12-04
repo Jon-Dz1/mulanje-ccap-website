@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Accessibility, ArrowRight, BookOpen, Building, Calendar, Clock3, Mail, Phone, Users, Images, MapPin, Hospital, GraduationCap } from "lucide-react";
 import { SITE, useSiteSettings } from "../site";
-import { formatLeaderName, isModeratorRole, type LeadershipRole } from "../data/leadership";
+import { formatLeaderName, isModeratorRole, LEADERSHIP_ROLES } from "../data/leadership";
 import { getDailyVerse } from "../data/dailyVerses";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import ProgrammeSpotlights from "../components/ProgrammeSpotlights";
-import MediaImage from "../components/MediaImage";
 import { apiUrl } from "@/lib/apiBase";
 import {
   type CarouselApi,
@@ -43,7 +42,7 @@ const HERO_SLIDES = [
     title: "A community rooted in Christ",
     subtitle: "Join us for Lord's Day worship, prayer, and service alongside neighbours and families.",
     image: {
-      src: "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1600&h=900&q=70",
+      src: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1920&h=1080&fit=crop&q=80",
     },
   },
 ] as const;
@@ -54,7 +53,6 @@ const SECTION_EYEBROW_CLASS = "eyebrow";
 
 type InlineNewsMedia = { url: string; mediaType: "image" | "video"; caption: string };
 type NewsItem = { id: string; title: string; slug: string; authorName: string; excerpt: string; content: string; imageUrl: string; imageAlt: string; mediaType: "" | "image" | "video"; mediaUrl: string; inlineMedia: string; publishedAt: string };
-type FeaturedLeader = LeadershipRole & { name: string };
 function parseInlineNewsMedia(value: string): InlineNewsMedia[] {
   try { const parsed = JSON.parse(value) as unknown; return Array.isArray(parsed) ? parsed as InlineNewsMedia[] : []; } catch { return []; }
 }
@@ -64,9 +62,7 @@ export default function Home() {
   const [api, setApi] = useState<CarouselApi>();
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   const [news, setNews] = useState<NewsItem[]>([]);
-  const [newsStatus, setNewsStatus] = useState<"loading" | "ready" | "unavailable">("loading");
-  const [featuredLeader, setFeaturedLeader] = useState<FeaturedLeader | null>(null);
-  const [leadershipUnavailable, setLeadershipUnavailable] = useState(false);
+  const [featuredLeader, setFeaturedLeader] = useState(LEADERSHIP_ROLES[0]);
   const [pageCopy, setPageCopy] = useState<{ title: string; content: string } | null>(null);
   const [today, setToday] = useState(() => new Date());
 
@@ -106,11 +102,8 @@ export default function Home() {
   useEffect(() => {
     fetch(apiUrl("/api/public/news"))
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("news")))
-      .then((data: { items: NewsItem[] }) => {
-        setNews(data.items);
-        setNewsStatus("ready");
-      })
-      .catch(() => setNewsStatus("unavailable"));
+      .then((data: { items: NewsItem[] }) => setNews(data.items))
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -157,7 +150,6 @@ export default function Home() {
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover object-center scale-105 motion-safe:transition-transform duration-700"
                         loading={index === activeHeroIndex ? "eager" : "lazy"}
-                        fetchPriority={index === activeHeroIndex ? "high" : "auto"}
                         decoding="async"
                       />
                     </picture>
@@ -240,15 +232,16 @@ export default function Home() {
           <p className={`${SECTION_EYEBROW_CLASS} mb-3 text-center`}>A word of welcome</p>
           <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1.4fr] gap-10 items-center">
             <div className="home-image-frame relative h-[280px] w-full overflow-hidden rounded-2xl shadow-lg shadow-orange-900/10 border border-orange-100 bg-slate-100 order-2 md:order-1 sm:h-[320px] lg:h-[360px]">
-              {featuredLeader?.imageUrl
-                ? <MediaImage src={featuredLeader.imageUrl} alt={featuredLeader.name || featuredLeader.title} sizes="(max-width: 768px) 100vw, 45vw" className="home-image-zoom absolute inset-0 h-full w-full object-cover object-center" />
-                : <div className="absolute inset-0 flex items-center justify-center bg-orange-100 text-orange-800"><Users className="size-20" aria-hidden /></div>}
+              <img
+                src={featuredLeader.imageUrl}
+                alt={featuredLeader.name || featuredLeader.title}
+                className="home-image-zoom absolute inset-0 h-full w-full object-cover object-center"
+                loading="lazy"
+              />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-4 text-white">
                 <div className="rounded-lg bg-black/25 px-3 py-2 backdrop-blur-[1px]">
-                  {featuredLeader ? <>
-                    <p className="text-2xl font-bold leading-tight tracking-tight">{featuredLeader.name ? formatLeaderName(featuredLeader.name, featuredLeader.title, featuredLeader.position) : featuredLeader.title}</p>
-                    <p className="mt-1 text-base font-medium text-orange-100">{featuredLeader.title}</p>
-                  </> : <p role={leadershipUnavailable ? "alert" : "status"} className="text-sm">{leadershipUnavailable ? "Leadership information is temporarily unavailable." : "No moderator profile is available."}</p>}
+                  <p className="text-2xl font-bold leading-tight tracking-tight">{featuredLeader.name ? formatLeaderName(featuredLeader.name, featuredLeader.title, featuredLeader.position) : featuredLeader.title}</p>
+                  <p className="mt-1 text-base font-medium text-orange-100">{featuredLeader.title}</p>
                 </div>
               </div>
             </div>
@@ -352,8 +345,8 @@ export default function Home() {
                     <article key={item.id} className="group relative z-0 aspect-[4/3] overflow-hidden border border-orange-100 bg-stone-900 shadow-sm transition duration-300 ease-out hover:z-10 hover:-translate-y-3 hover:scale-[1.15] hover:shadow-2xl hover:shadow-orange-950/35 motion-reduce:transition-none motion-reduce:hover:transform-none">
                       {coverUrl
                         ? item.mediaType === "video"
-                          ? <video src={coverUrl} poster={item.imageUrl || undefined} controls preload="none" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-                          : <MediaImage src={coverUrl} alt={item.imageAlt || item.title} sizes="(max-width: 640px) 100vw, 33vw" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                          ? <video src={coverUrl} controls className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                          : <img src={coverUrl} alt={item.imageAlt || item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[10] motion-reduce:transition-none motion-reduce:group-hover:scale-100" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
                         : <div className="absolute inset-0 bg-orange-950" />}
                       <div className="absolute inset-0 bg-black/55" />
                       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
@@ -368,7 +361,7 @@ export default function Home() {
                   );
                 })}
               </div>
-            ) : <p role={newsStatus === "unavailable" ? "alert" : "status"} className="text-center text-[#4b5563]">{newsStatus === "loading" ? "Loading news..." : newsStatus === "unavailable" ? "News is temporarily unavailable." : "There are no news records to display."}</p>}
+            ) : <p className="text-center text-[#4b5563]">Church news will appear here.</p>}
           </div>
         </div>
       </section>

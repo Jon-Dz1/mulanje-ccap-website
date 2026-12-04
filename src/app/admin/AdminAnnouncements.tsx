@@ -155,14 +155,13 @@ export default function AdminAnnouncements() {
       });
       const result = await response.json().catch(() => ({})) as {
         url?: string;
-        thumbUrl?: string;
         mediaType?: "image" | "video";
         error?: string;
       };
       if (!response.ok || !result.url || !result.mediaType) {
         throw new Error(result.error ?? "Flyer upload failed.");
       }
-      setForm((value) => ({ ...value, mediaUrl: result.mediaType === "image" ? result.thumbUrl || result.url! : result.url!, mediaType: result.mediaType! }));
+      setForm((value) => ({ ...value, mediaUrl: result.url!, mediaType: result.mediaType! }));
       setMsg("Flyer uploaded. Save the notice to keep it.");
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : "Flyer upload failed.";
