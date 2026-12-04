@@ -197,7 +197,7 @@ export default function AdminNews() {
     try {
       const body = new FormData(); body.append("file", file);
       const response = await fetch(apiUrl("/api/admin/news-media-upload"), { method: "POST", credentials: "include", body });
-      const result = await response.json().catch(() => ({})) as { url?: string; mediaType?: "image" | "video" | "audio"; error?: string };
+      const result = await response.json().catch(() => ({})) as { url?: string; thumbUrl?: string; mediaType?: "image" | "video" | "audio"; error?: string };
       if (!response.ok || !result.url || !result.mediaType) throw new Error(result.error ?? "Upload failed.");
       if (authorPortrait && result.mediaType !== "image") throw new Error("Author photos must be image files.");
       if (inline && inlineType && result.mediaType !== inlineType) throw new Error(`Choose a ${inlineType} file.`);

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Accessibility, ArrowRight, BookOpen, Building, Calendar, Clock3, Mail, Phone, Users, Images, MapPin, Hospital, GraduationCap } from "lucide-react";
 import { SITE, useSiteSettings } from "../site";
 import { formatLeaderName, isModeratorRole, LEADERSHIP_ROLES } from "../data/leadership";
+import type { LeadershipRole } from "../data/leadership";
 import { getDailyVerse } from "../data/dailyVerses";
 import { PAGE_HEADER_IMAGES } from "../data/pageHeaderImages";
 import ProgrammeSpotlights from "../components/ProgrammeSpotlights";
@@ -116,13 +117,13 @@ export default function Home() {
   useEffect(() => {
     fetch(apiUrl("/api/public/leadership"))
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("leadership")))
-      .then((data: { items: FeaturedLeader[] }) => {
+      .then((data: { items: LeadershipRole[] }) => {
         if (!Array.isArray(data.items)) throw new Error("Invalid leadership response");
         const moderator = data.items.find((person) => isModeratorRole(person) && Boolean(person.imageUrl))
           ?? data.items.find(isModeratorRole);
-        setFeaturedLeader(moderator ?? null);
+        setFeaturedLeader(moderator ?? data.items[0] ?? LEADERSHIP_ROLES[0]);
       })
-      .catch(() => setLeadershipUnavailable(true));
+      .catch((error: unknown) => console.error("Unable to load public leadership", error));
   }, []);
 
   return (

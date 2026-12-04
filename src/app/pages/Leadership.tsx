@@ -25,6 +25,7 @@ function getCategoryHeading(category: string): string {
 
 export default function Leadership() {
   const [people, setPeople] = useState<PublicLeader[]>(getLeadershipPagePeople(LEADERSHIP_ROLES));
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,6 +33,7 @@ export default function Leadership() {
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error("leadership"))))
       .then((data: { items: PublicLeader[] }) => {
         if (data.items.length > 0) setPeople(getLeadershipPagePeople(data.items));
+        setStatus("ready");
       })
       .catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
     return () => controller.abort();
@@ -58,6 +60,12 @@ export default function Leadership() {
           </Link>
         }
       />
+
+      {status === "unavailable" ? (
+        <p role="status" className="bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
+          Live leadership information is unavailable. Showing the information currently available on this site.
+        </p>
+      ) : null}
 
       {groups.length === 0 ? (
         <section className="bg-white py-16">
