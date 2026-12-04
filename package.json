@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
-    "server:dev": "tsx watch server/index.ts",
+    "server:dev": "npm run db:push:deploy && tsx watch server/index.ts",
     "server:start": "tsx server/index.ts",
     "db:generate": "prisma generate --schema=server/prisma/schema.prisma",
     "db:push": "prisma db push --schema=server/prisma/schema.prisma",
